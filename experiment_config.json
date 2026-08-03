@@ -1,0 +1,102 @@
+{
+  "description": "Single source of truth for the MoE fine-tuning + generalization-evaluation study. Read by both fine_tune/ and eval/.",
+  "backbones": {
+    "qwen": {
+      "model_name": "Qwen/Qwen1.5-MoE-A2.7B-Chat",
+      "num_experts": 60,
+      "num_moe_layers": 24,
+      "_note": "Values confirmed from prior OpenCompass run logs (router_layers_captured=24, router_num_experts=60)."
+    },
+    "huihui": {
+      "model_name": "huihui-ai/Huihui-MoE-12B-A4B-abliterated",
+      "num_experts": null,
+      "num_moe_layers": null,
+      "_note": "null => auto-detected at runtime from the captured router logits."
+    },
+    "deepseekmoe": {
+      "model_name": "deepseek-ai/deepseek-moe-16b-base",
+      "num_experts": 64,
+      "num_moe_layers": 27,
+      "_note": "DeepSeekMoE-16B: 28 layers, first_k_dense_replace=1 => 27 MoE layers; 64 routed + 2 shared experts, 6 active/token (~2.8B active). QLoRA NF4 required for single RTX 4090 (24GB). MoEGate is linearized at load so LoRA target 'gate' and router hooks work."
+    }
+  },
+  "seeds": [40, 41, 42, 43, 44, 45, 46],
+  "losses": ["ce", "proposed"],
+  "fine_tune_datasets": ["math", "boolq", "openbookqa", "race_middle", "race_high", "arc_easy", "arc_challenge"],
+  "eval_datasets": ["gsm8k", "race_middle", "race_high", "arc_easy", "arc_challenge"],
+  "pairing": {
+    "math": ["gsm8k"],
+    "boolq": ["race_middle", "race_high"],
+    "openbookqa": ["arc_easy", "arc_challenge"],
+    "race_middle": ["race_high"],
+    "race_high": ["race_middle"],
+    "arc_easy": ["arc_challenge"],
+    "arc_challenge": ["arc_easy"]
+  },
+  "same_family": {
+    "race_middle": "race_high",
+    "race_high": "race_middle",
+    "arc_easy": "arc_challenge",
+    "arc_challenge": "arc_easy"
+  },
+  "out_of_family": {
+    "race_middle": "boolq",
+    "race_high": "boolq",
+    "arc_easy": "openbookqa",
+    "arc_challenge": "openbookqa"
+  },
+  "training": {
+    "lora": {
+      "r": 32,
+      "alpha": 64,
+      "dropout": 0.1,
+      "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "gate"],
+      "_target_modules_note": "'gate' is the MoE router Linear (mlp.gate) on Qwen/Huihui — distinct from 'gate_proj' (per-expert SwiGLU). DeepSeek MoEGate is linearized to mlp.gate.gate_linear at load; add_lora() swaps 'gate'→'gate_linear' automatically so the router stays LoRA-trainable."
+    },
+    "learning_rate": 5e-4,
+    "weight_decay": 0.01,
+    "warmup_steps": 50,
+    "num_epochs": 1,
+    "gradient_accumulation_steps": 4,
+    "batch_size": 1,
+    "logging_steps": 25,
+    "max_seq_length_default": 512,
+    "max_seq_length_overrides": {
+      "race_middle": 1024,
+      "race_high": 1024
+    },
+    "quantization": "nf4-4bit",
+    "compute_dtype": "bfloat16",
+    "gradient_checkpointing": true
+  },
+  "proposed_loss": {
+    "default": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 400},
+    "per_dataset": {
+      "math": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 400},
+      "boolq": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 500},
+      "openbookqa": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 400},
+      "race_middle": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 600},
+      "race_high": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 600},
+      "arc_easy": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 250},
+      "arc_challenge": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 250}
+    },
+    "penalty_clip": 10.0,
+    "penalty_normalize": "num_experts_sq"
+  },
+  "evaluation": {
+    "decoding": "greedy",
+    "decoding_seed": 1234,
+    "ece_bins": 15,
+    "bootstrap_samples": 2000,
+    "bootstrap_ci": 0.95,
+    "gsm8k_max_new_tokens": 512,
+    "mcq_letters": ["A", "B", "C", "D"],
+    "router_stats_max_examples": 1000
+  },
+  "statistics": {
+    "primary_test": "wilcoxon_signed_rank",
+    "fallback_test": "mannwhitney_u",
+    "n_seeds": 7,
+    "_note": "n=7 paired => min two-tailed Wilcoxon p = 2/2^7 = 0.0156 < 0.05, so per-cell significance is reachable."
+  }
+}
