@@ -1,0 +1,194 @@
+"""Loss functions for fine-tuning.
+
+Two conditions:
+  - "ce"       : plain cross-entropy language-modeling loss (the model's built-in loss).
+  - "proposed" : CE + a Dirichlet-style expert-diversity penalty on the MoE router
+                 probabilities, linearly ramped over `ramp_steps` and weighted by
+                 `w_dir_base`.
+
+Single-dataset mode only (each training run uses exactly one dataset).
+Router logits are read natively from the model output (output_router_logits=True)
+when available (Qwen/Huihui). For DeepSeekMoE, which does not expose router_logits,
+a forward-hook fallback captures logits from the linearized MoE gate Linears.
+"""
+from __future__ import annotations
+
+import os
+import sys
+from typing import List, Optional, Tuple
+
+import torch
+import torch.nn.functional as F
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+from moe_backbone_utils import is_router_gate_module, supports_output_router_logits  # noqa: E402
+
+
+_WARNED = {"no_router": False, "detached_router": False}
+
+
+def _dirichlet_penalty_raw(
+    probs: torch.Tensor, alpha_t: torch.Tensor, eps: float
+) -> torch.Tensor:
+    """Per-row R(p) (summed over the expert dim, not yet averaged over tokens)."""
+    ap = torch.clamp(alpha_t * probs, min=eps)
+    k = ap.size(-1)
+    digamma_alpha = torch.digamma(alpha_t)
+    term1 = torch.lgamma(ap).sum(dim=-1) - k * torch.lgamma(alpha_t)
+    term2 = ((ap - alpha_t) * (torch.digamma(ap) - digamma_alpha)).sum(dim=-1)
+    return term1 + term2
+
+
+def dirichlet_penalty_from_probs(
+    router_probs: torch.Tensor,
+    alpha: float,
+    eps: float = 1e-8,
+    normalize: str = "num_experts_sq",
+) -> torch.Tensor:
+    """R(p) regularizer pulling routing toward a symmetric Dirichlet(alpha) prior.
+
+    router_probs: tensor whose last dim indexes experts (softmax over experts).
+
+    The raw penalty grows steeply with the number of experts k (roughly O(k^2) even at
+    uniform routing), so its magnitude is not comparable across backbones with different
+    expert counts (e.g. k=4 vs k=60). `normalize` rescales it into a k-independent range
+    so a single `w_dir_base`/`penalty_clip` behaves consistently across backbones:
+
+      - "num_experts_sq" (default): divide by k**2  (empirically equalizes k=4 and k=60)
+      - "num_experts":              divide by k
+      - "uniform":                  divide by the penalty at the uniform distribution
+      - "none":                     no rescaling (legacy behavior)
+
+    Returns a scalar (mean over all non-expert dims, then rescaled).
+    """
+    probs = router_probs.float()
+    alpha_t = torch.as_tensor(alpha, dtype=probs.dtype, device=probs.device)
+    k = probs.size(-1)
+    raw = _dirichlet_penalty_raw(probs, alpha_t, eps).mean()
+
+    if normalize in (None, "none"):
+        return raw
+    if normalize == "num_experts":
+        return raw / float(k)
+    if normalize == "num_experts_sq":
+        return raw / float(k * k)
+    if normalize == "uniform":
+        uni = torch.full((1, k), 1.0 / k, dtype=probs.dtype, device=probs.device)
+        denom = float(_dirichlet_penalty_raw(uni, alpha_t, eps).item())
+        if abs(denom) < eps:
+            return raw
+        return raw / denom
+    raise ValueError("unknown penalty normalize mode: {}".format(normalize))
+
+
+def _router_logits_from_output(outputs) -> Optional[List[torch.Tensor]]:
+    rl = getattr(outputs, "router_logits", None)
+    if rl is None and isinstance(outputs, dict):
+        rl = outputs.get("router_logits", None)
+    if rl is None:
+        return None
+    if isinstance(rl, (list, tuple)):
+        return [x for x in rl if x is not None]
+    return [rl]
+
+
+class _RouterLogitsHookCapture:
+    """Collect Linear-gate logits during a forward (DeepSeek / no router_logits)."""
+
+    def __init__(self, model):
+        self.logits: List[torch.Tensor] = []
+        self._handles = []
+        for name, module in model.named_modules():
+            if is_router_gate_module(name, module):
+                self._handles.append(module.register_forward_hook(self._make_hook()))
+
+    def _make_hook(self):
+        def hook(_module, _inp, out):
+            logits = out[0] if isinstance(out, (tuple, list)) else out
+            # Keep the tensor in the graph so the Dirichlet penalty can train the gate.
+            self.logits.append(logits)
+        return hook
+
+    def close(self):
+        for h in self._handles:
+            try:
+                h.remove()
+            except Exception:
+                pass
+        self._handles = []
+
+
+def compute_loss(
+    model,
+    batch: dict,
+    use_custom: bool,
+    loss_cfg: dict,
+    global_step: int,
+) -> Tuple[torch.Tensor, torch.Tensor, Optional[torch.Tensor]]:
+    """Returns (total_loss, ce_loss, penalty_loss_or_None)."""
+    capture = None
+    if use_custom:
+        # Prefer native router_logits when the backbone supports them; otherwise the
+        # hook capture below fills in (DeepSeek after MoEGate linearization).
+        capture = _RouterLogitsHookCapture(model)
+
+    try:
+        if use_custom and supports_output_router_logits(model):
+            outputs = model(**batch, output_router_logits=True)
+        else:
+            outputs = model(**batch)
+    finally:
+        hooked = capture.logits if capture is not None else []
+        if capture is not None:
+            capture.close()
+
+    ce_loss = outputs.loss
+    if not use_custom:
+        return ce_loss, ce_loss, None
+
+    router_logits = _router_logits_from_output(outputs)
+    if not router_logits and hooked:
+        router_logits = hooked
+    if not router_logits:
+        if not _WARNED["no_router"]:
+            print("WARNING: no router_logits exposed by model; proposed penalty is INACTIVE.")
+            _WARNED["no_router"] = True
+        return ce_loss, ce_loss, None
+
+    # Guard against the silent failure mode where router_logits are detached from the
+    # autograd graph (e.g. reentrant gradient checkpointing): the penalty would then
+    # contribute ZERO gradient and 'proposed' would be identical to 'ce'.
+    if torch.is_grad_enabled() and not any(getattr(x, "requires_grad", False) for x in router_logits):
+        if not _WARNED["detached_router"]:
+            print(
+                "WARNING: router_logits do not require grad; proposed penalty gradient is "
+                "ZERO (proposed == ce). Enable non-reentrant gradient checkpointing "
+                "(use_reentrant=False)."
+            )
+            _WARNED["detached_router"] = True
+
+    alpha = float(loss_cfg["alpha"])
+    w_dir_base = float(loss_cfg["w_dir_base"])
+    ramp_steps = int(loss_cfg["ramp_steps"])
+    clip = float(loss_cfg.get("penalty_clip", 1.0))
+    normalize = loss_cfg.get("penalty_normalize", "num_experts_sq")
+
+    ramp = min(1.0, global_step / float(ramp_steps)) if ramp_steps > 0 else 1.0
+    w_dir = w_dir_base * ramp
+
+    layer_pens = []
+    for logits in router_logits:
+        probs = F.softmax(logits.float(), dim=-1)
+        pen = dirichlet_penalty_from_probs(probs, alpha, normalize=normalize)
+        if torch.isnan(pen) or torch.isinf(pen):
+            continue
+        layer_pens.append(torch.clamp(pen, max=clip))
+
+    if not layer_pens:
+        return ce_loss, ce_loss, None
+
+    penalty = torch.stack(layer_pens).mean()
+    total = ce_loss + (w_dir * penalty).to(ce_loss.dtype)
+    return total, ce_loss, penalty.detach()
