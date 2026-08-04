@@ -58,7 +58,7 @@
     "warmup_steps": 50,
     "num_epochs": 1,
     "gradient_accumulation_steps": 4,
-    "batch_size": 1,
+    "batch_size": 4,
     "logging_steps": 25,
     "max_seq_length_default": 512,
     "max_seq_length_overrides": {

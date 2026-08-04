@@ -83,7 +83,7 @@ def main(
     adapter: str = None,
     output_root: str = os.path.join(HERE, "results"),
     limit: int = None,
-    batch_size: int = 4,
+    batch_size: int = 8,
 ):
     """Evaluate one (model, eval_dataset) cell.
 
@@ -140,11 +140,14 @@ def main(
         TextColumn("[bold blue]{task.description}"),
         BarColumn(),
         MofNCompleteColumn(),
-        TextColumn("•"),
+        TextColumn("• elapsed="),
         TimeElapsedColumn(),
-        TextColumn("•"),
+        TextColumn("• ETA="),
         TimeRemainingColumn(),
         TextColumn("• acc=[green]{task.fields[acc]:.3f}[/green]"),
+        # DeepSeek GSM8K batches often take longer than Rich's default 30-second
+        # speed window. Keep enough completed batches to calculate a stable ETA.
+        speed_estimate_period=3600.0,
     ) as progress:
         if module.KIND == "mcq":
             task = progress.add_task("Scoring MCQ", total=len(examples), acc=0.0)

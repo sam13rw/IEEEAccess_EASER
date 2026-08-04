@@ -15,6 +15,7 @@ from transformers import (
     AutoTokenizer,
     AutoConfig,
     BitsAndBytesConfig,
+    DynamicCache,
 )
 from peft import PeftModel
 
@@ -34,6 +35,32 @@ def _quant_config(compute_dtype=torch.bfloat16) -> BitsAndBytesConfig:
     )
 
 
+def _patch_deepseek_cache_compat() -> None:
+    """Restore the cache API expected by DeepSeek's Transformers 4.36 code."""
+    probe = DynamicCache()
+
+    if not hasattr(probe, "seen_tokens"):
+        # In an unlimited DynamicCache, the retained sequence length is also the
+        # number of tokens seen by DeepSeek's generation preparation code.
+        setattr(
+            DynamicCache,
+            "seen_tokens",
+            property(lambda cache: cache.get_seq_length()),
+        )
+
+    if not hasattr(probe, "get_max_length"):
+        # The old API represented an unlimited dynamic cache with None.
+        setattr(DynamicCache, "get_max_length", lambda cache: None)
+
+    if not hasattr(probe, "get_usable_length"):
+        # With no eviction limit, all previously cached tokens remain usable.
+        def get_usable_length(cache, new_seq_length, layer_idx=0):
+            del new_seq_length
+            return cache.get_seq_length(layer_idx)
+
+        setattr(DynamicCache, "get_usable_length", get_usable_length)
+
+
 def load_for_eval(model_name: str, adapter_path: Optional[str] = None):
     """Return (model, tokenizer) ready for inference.
 
@@ -41,6 +68,9 @@ def load_for_eval(model_name: str, adapter_path: Optional[str] = None):
     is used (it was saved alongside the adapter at fine-tuning time).
     """
     config = AutoConfig.from_pretrained(model_name, trust_remote_code=True)
+    if getattr(config, "model_type", None) == "deepseek":
+        _patch_deepseek_cache_compat()
+
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
         quantization_config=_quant_config(),
