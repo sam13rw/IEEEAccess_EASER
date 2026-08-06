@@ -66,6 +66,9 @@ def main(
     output_root: str = os.path.join(HERE, "runs"),
     output_dir: str = None,
     router_aux_loss_coef: float = 0.0,
+    max_seq_length: int = None,
+    max_train_samples: int = None,
+    max_steps: int = None,
 ):
     """Fine-tune a MoE backbone on one dataset (one grid cell).
 
@@ -82,6 +85,9 @@ def main(
                               0.01) makes the built-in router loss contribute to training
                               alongside CE/Di-Pen. When >0 the auto output dir gets an
                               '_aux{coef}' suffix so it won't clobber the coef=0 run.
+        max_seq_length:       Optional CLI override for sequence length.
+        max_train_samples:    Optional cap on the number of training examples.
+        max_steps:            Optional cap on optimizer steps.
     """
     if loss not in ("ce", "proposed"):
         raise ValueError("--loss must be 'ce' or 'proposed', got '{}'".format(loss))
@@ -95,7 +101,13 @@ def main(
     model_name = cfg["backbones"][backbone]["model_name"]
 
     tcfg = cfg["training"]
-    max_seq_length = int(tcfg["max_seq_length_overrides"].get(dataset, tcfg["max_seq_length_default"]))
+    default_max_seq_length = int(
+        tcfg["max_seq_length_overrides"].get(dataset, tcfg["max_seq_length_default"])
+    )
+    if max_seq_length is None:
+        max_seq_length = default_max_seq_length
+    else:
+        max_seq_length = int(max_seq_length)
     use_custom = loss == "proposed"
 
     loss_cfg = dict(cfg["proposed_loss"]["default"])
@@ -106,6 +118,12 @@ def main(
     seed_tag = "seed{}".format(seed)
     if float(router_aux_loss_coef) > 0.0:
         seed_tag = "{}_aux{}".format(seed_tag, router_aux_loss_coef)
+    if max_seq_length != default_max_seq_length:
+        seed_tag = "{}_len{}".format(seed_tag, max_seq_length)
+    if max_train_samples is not None:
+        seed_tag = "{}_n{}".format(seed_tag, int(max_train_samples))
+    if max_steps is not None:
+        seed_tag = "{}_steps{}".format(seed_tag, int(max_steps))
     out_dir = output_dir or os.path.join(output_root, backbone, dataset, loss, seed_tag)
     os.makedirs(out_dir, exist_ok=True)
 
@@ -117,6 +135,8 @@ def main(
             "backbone": backbone, "model_name": model_name,
             "dataset": dataset, "loss": loss, "seed": seed,
             "max_seq_length": max_seq_length,
+            "max_train_samples": int(max_train_samples) if max_train_samples is not None else None,
+            "max_steps": int(max_steps) if max_steps is not None else None,
             "router_aux_loss_coef": float(router_aux_loss_coef),
             "loss_cfg": loss_cfg if use_custom else None,
             "training": tcfg,
@@ -137,6 +157,13 @@ def main(
     log.info("Loading + tokenizing dataset: [bold]%s[/bold]", dataset)
     ds = get_loader(dataset)(tokenizer, max_seq_length)
     train_ds = ds["train"]
+    if max_train_samples is not None:
+        max_train_samples = int(max_train_samples)
+        if max_train_samples <= 0:
+            raise ValueError("--max_train_samples must be positive when provided")
+        n = min(max_train_samples, len(train_ds))
+        log.info("Using %d/%d training examples.", n, len(train_ds))
+        train_ds = train_ds.select(range(n))
 
     generator = torch.Generator()
     generator.manual_seed(seed)
@@ -153,7 +180,14 @@ def main(
     grad_accum = int(tcfg["gradient_accumulation_steps"])
     num_epochs = int(tcfg["num_epochs"])
     steps_per_epoch = math.ceil(len(train_loader) / grad_accum)
-    total_steps = steps_per_epoch * num_epochs
+    planned_total_steps = steps_per_epoch * num_epochs
+    if max_steps is not None:
+        max_steps = int(max_steps)
+        if max_steps <= 0:
+            raise ValueError("--max_steps must be positive when provided")
+        total_steps = min(planned_total_steps, max_steps)
+    else:
+        total_steps = planned_total_steps
 
     trainable = [p for p in model.parameters() if p.requires_grad]
     try:
@@ -231,6 +265,10 @@ def main(
                             "[%d/%d] loss=%.4f  lr=%.2e",
                             global_step, total_steps, last_loss, float(scheduler.get_last_lr()[0]),
                         )
+                    if global_step >= total_steps:
+                        break
+            if global_step >= total_steps:
+                break
 
     log.info("Saving adapter to [bold]%s[/bold]", out_dir)
     model.save_pretrained(out_dir, safe_serialization=True)
