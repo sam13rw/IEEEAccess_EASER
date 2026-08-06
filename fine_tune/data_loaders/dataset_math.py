@@ -16,9 +16,20 @@ DATASET_KEY = "math"
 def _final_answer(text: str) -> str:
     if not text:
         return ""
-    boxed = re.findall(r"\\boxed\{([^}]*)\}", text)
-    if boxed:
-        return boxed[-1].strip()
+    # Find the last \boxed{...} with proper brace balancing so nested braces
+    # like \boxed{\frac{1}{2}} are captured in full (not truncated at the first }).
+    starts = [m.end() for m in re.finditer(r"\\boxed\{", text)]
+    if starts:
+        start = starts[-1]
+        depth = 1
+        end = start
+        while end < len(text) and depth > 0:
+            if text[end] == "{":
+                depth += 1
+            elif text[end] == "}":
+                depth -= 1
+            end += 1
+        return text[start : end - 1].strip()
     nums = re.findall(r"[-+]?\d+(?:/\d+)?(?:\.\d+)?", text)
     return nums[-1] if nums else ""
 
