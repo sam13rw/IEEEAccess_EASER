@@ -69,7 +69,23 @@ def _resolve_adapter(condition, backbone, fine_tune_dataset, seed, runs_root, ad
         return adapter
     if not fine_tune_dataset or seed is None:
         raise ValueError("ce/proposed conditions require fine_tune_dataset and seed")
-    return os.path.join(runs_root, backbone, fine_tune_dataset, condition, "seed{}".format(seed))
+    exact = os.path.join(runs_root, backbone, fine_tune_dataset, condition, "seed{}".format(seed))
+    if os.path.isdir(exact):
+        return exact
+    base_dir = os.path.join(runs_root, backbone, fine_tune_dataset, condition)
+    if os.path.isdir(base_dir):
+        prefix = "seed{}_".format(seed)
+        matches = [
+            os.path.join(base_dir, d)
+            for d in os.listdir(base_dir)
+            if d.startswith(prefix) and os.path.isdir(os.path.join(base_dir, d))
+        ]
+        if len(matches) == 1:
+            return matches[0]
+        elif len(matches) > 1:
+            matches.sort(key=lambda p: os.path.getmtime(p), reverse=True)
+            return matches[0]
+    return exact
 
 
 def main(
@@ -83,7 +99,7 @@ def main(
     adapter: str = None,
     output_root: str = os.path.join(HERE, "results"),
     limit: int = None,
-    batch_size: int = 8,
+    batch_size: int = 2,
 ):
     """Evaluate one (model, eval_dataset) cell.
 
