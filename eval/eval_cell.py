@@ -99,7 +99,7 @@ def main(
     adapter: str = None,
     output_root: str = os.path.join(HERE, "results"),
     limit: int = None,
-    batch_size: int = 2,
+    batch_size: int = 8,
 ):
     """Evaluate one (model, eval_dataset) cell.
 
@@ -138,7 +138,12 @@ def main(
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     module = get_eval_module(eval_dataset)
-    examples = module.load()
+    if module.KIND == "generative":
+        num_shots = int(ecfg.get("gsm8k_num_shots", 8))
+        examples = module.load(num_shots=num_shots)
+        log.info("GSM8K using %d-shot Chain-of-Thought prompting", num_shots)
+    else:
+        examples = module.load()
     if limit:
         examples = examples[:limit]
     log.info(

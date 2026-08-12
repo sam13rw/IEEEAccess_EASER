@@ -20,18 +20,59 @@
       "_note": "DeepSeekMoE-16B: 28 layers, first_k_dense_replace=1 => 27 MoE layers; 64 routed + 2 shared experts, 6 active/token (~2.8B active). QLoRA NF4 required for single RTX 4090 (24GB). MoEGate is linearized at load so LoRA target 'gate' and router hooks work."
     }
   },
-  "seeds": [40, 41, 42, 43, 44, 45, 46],
-  "losses": ["ce", "proposed"],
-  "fine_tune_datasets": ["math", "boolq", "openbookqa", "race_middle", "race_high", "arc_easy", "arc_challenge"],
-  "eval_datasets": ["gsm8k", "race_middle", "race_high", "arc_easy", "arc_challenge"],
+  "seeds": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "losses": [
+    "ce",
+    "proposed"
+  ],
+  "fine_tune_datasets": [
+    "math",
+    "boolq",
+    "openbookqa",
+    "race_middle",
+    "race_high",
+    "arc_easy",
+    "arc_challenge"
+  ],
+  "eval_datasets": [
+    "gsm8k",
+    "race_middle",
+    "race_high",
+    "arc_easy",
+    "arc_challenge"
+  ],
   "pairing": {
-    "math": ["gsm8k"],
-    "boolq": ["race_middle", "race_high"],
-    "openbookqa": ["arc_easy", "arc_challenge"],
-    "race_middle": ["race_high"],
-    "race_high": ["race_middle"],
-    "arc_easy": ["arc_challenge"],
-    "arc_challenge": ["arc_easy"]
+    "math": [
+      "gsm8k"
+    ],
+    "boolq": [
+      "race_middle",
+      "race_high"
+    ],
+    "openbookqa": [
+      "arc_easy",
+      "arc_challenge"
+    ],
+    "race_middle": [
+      "race_high"
+    ],
+    "race_high": [
+      "race_middle"
+    ],
+    "arc_easy": [
+      "arc_challenge"
+    ],
+    "arc_challenge": [
+      "arc_easy"
+    ]
   },
   "same_family": {
     "race_middle": "race_high",
@@ -50,7 +91,16 @@
       "r": 32,
       "alpha": 64,
       "dropout": 0.1,
-      "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "gate"],
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj",
+        "gate"
+      ],
       "_target_modules_note": "'gate' is the MoE router Linear (mlp.gate) on Qwen/Huihui — distinct from 'gate_proj' (per-expert SwiGLU). DeepSeek MoEGate is linearized to mlp.gate.gate_linear at load; add_lora() swaps 'gate'→'gate_linear' automatically so the router stays LoRA-trainable."
     },
     "learning_rate": 5e-4,
@@ -70,15 +120,47 @@
     "gradient_checkpointing": true
   },
   "proposed_loss": {
-    "default": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 400},
+    "default": {
+      "alpha": 5.0,
+      "w_dir_base": 5e-4,
+      "ramp_steps": 400
+    },
     "per_dataset": {
-      "math": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 400},
-      "boolq": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 500},
-      "openbookqa": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 400},
-      "race_middle": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 600},
-      "race_high": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 600},
-      "arc_easy": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 250},
-      "arc_challenge": {"alpha": 5.0, "w_dir_base": 5e-4, "ramp_steps": 250}
+      "math": {
+        "alpha": 5.0,
+        "w_dir_base": 5e-4,
+        "ramp_steps": 400
+      },
+      "boolq": {
+        "alpha": 5.0,
+        "w_dir_base": 5e-4,
+        "ramp_steps": 500
+      },
+      "openbookqa": {
+        "alpha": 5.0,
+        "w_dir_base": 5e-4,
+        "ramp_steps": 400
+      },
+      "race_middle": {
+        "alpha": 5.0,
+        "w_dir_base": 5e-4,
+        "ramp_steps": 600
+      },
+      "race_high": {
+        "alpha": 5.0,
+        "w_dir_base": 5e-4,
+        "ramp_steps": 600
+      },
+      "arc_easy": {
+        "alpha": 5.0,
+        "w_dir_base": 5e-4,
+        "ramp_steps": 250
+      },
+      "arc_challenge": {
+        "alpha": 5.0,
+        "w_dir_base": 5e-4,
+        "ramp_steps": 250
+      }
     },
     "penalty_clip": 10.0,
     "penalty_normalize": "num_experts_sq"
@@ -90,7 +172,13 @@
     "bootstrap_samples": 2000,
     "bootstrap_ci": 0.95,
     "gsm8k_max_new_tokens": 512,
-    "mcq_letters": ["A", "B", "C", "D"],
+    "gsm8k_num_shots": 8,
+    "mcq_letters": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
     "router_stats_max_examples": 1000
   },
   "statistics": {
