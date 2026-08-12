@@ -99,7 +99,7 @@ def main(
     adapter: str = None,
     output_root: str = os.path.join(HERE, "results"),
     limit: int = None,
-    batch_size: int = 8,
+    batch_size: int = 2,
 ):
     """Evaluate one (model, eval_dataset) cell.
 
