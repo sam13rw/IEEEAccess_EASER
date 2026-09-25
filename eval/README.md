@@ -62,6 +62,10 @@ CUDA_VISIBLE_DEVICES=0 python eval_cell.py --backbone qwen --eval_dataset arc_ch
 ./run_eval.sh base qwen 4
 ./run_eval.sh grid qwen 4
 
+# DeepSeekMoE-16B (same CLI; prefer a 24GB RTX 4090)
+./run_eval.sh base deepseekmoe 1
+./run_eval.sh grid deepseekmoe 1
+
 # aggregate everything -> eval/analysis/
 python analyze.py
 ```

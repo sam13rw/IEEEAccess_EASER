@@ -15,14 +15,16 @@ from transformers import (
     AutoTokenizer,
     AutoConfig,
     BitsAndBytesConfig,
-    DynamicCache,
 )
 from peft import PeftModel
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
-from moe_backbone_utils import linearize_deepseek_moe_gates  # noqa: E402
+from moe_backbone_utils import (  # noqa: E402
+    linearize_deepseek_moe_gates,
+    patch_transformers_cache_for_deepseek,
+)
 
 
 def _quant_config(compute_dtype=torch.bfloat16) -> BitsAndBytesConfig:
@@ -35,32 +37,6 @@ def _quant_config(compute_dtype=torch.bfloat16) -> BitsAndBytesConfig:
     )
 
 
-def _patch_deepseek_cache_compat() -> None:
-    """Restore the cache API expected by DeepSeek's Transformers 4.36 code."""
-    probe = DynamicCache()
-
-    if not hasattr(probe, "seen_tokens"):
-        # In an unlimited DynamicCache, the retained sequence length is also the
-        # number of tokens seen by DeepSeek's generation preparation code.
-        setattr(
-            DynamicCache,
-            "seen_tokens",
-            property(lambda cache: cache.get_seq_length()),
-        )
-
-    if not hasattr(probe, "get_max_length"):
-        # The old API represented an unlimited dynamic cache with None.
-        setattr(DynamicCache, "get_max_length", lambda cache: None)
-
-    if not hasattr(probe, "get_usable_length"):
-        # With no eviction limit, all previously cached tokens remain usable.
-        def get_usable_length(cache, new_seq_length, layer_idx=0):
-            del new_seq_length
-            return cache.get_seq_length(layer_idx)
-
-        setattr(DynamicCache, "get_usable_length", get_usable_length)
-
-
 def load_for_eval(model_name: str, adapter_path: Optional[str] = None):
     """Return (model, tokenizer) ready for inference.
 
@@ -69,8 +45,7 @@ def load_for_eval(model_name: str, adapter_path: Optional[str] = None):
     """
     config = AutoConfig.from_pretrained(model_name, trust_remote_code=True)
     if getattr(config, "model_type", None) == "deepseek":
-        _patch_deepseek_cache_compat()
-
+        patch_transformers_cache_for_deepseek()
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
         quantization_config=_quant_config(),

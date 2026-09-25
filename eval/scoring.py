@@ -16,8 +16,41 @@ from typing import List, Optional, Tuple
 
 import numpy as np
 import torch
+from transformers import StoppingCriteria, StoppingCriteriaList
 
 _LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"]
+
+
+class _StopAfterMarker(StoppingCriteria):
+    """Stop generation ~lookahead tokens after the first '####' appears per row.
+
+    Greedy GSM8K decoding reliably reaches a real "#### <answer>" conclusion early,
+    then degenerates into repeating/escalating loops for the rest of the token
+    budget (confirmed empirically: 19/20 sampled generations ran to
+    gsm8k_max_new_tokens without emitting EOS -- see
+    scripts/inspect_gsm8k_generations.py). That wastes compute and, worse, pollutes
+    both the extracted answer (see extract_final_number) and the length-normalized
+    confidence (averaged over mostly-degenerate tokens). This bounds the runaway
+    instead of relying on EOS. Only tracks whole-batch completion (fine here since
+    the GSM8K eval path is always called with batch_size=1).
+    """
+
+    def __init__(self, tokenizer, prompt_len: int, lookahead: int = 24):
+        self.tok = tokenizer
+        self.prompt_len = prompt_len
+        self.lookahead = lookahead
+        self.marker_step: Optional[List[Optional[int]]] = None
+
+    def __call__(self, input_ids, scores, **kwargs) -> bool:
+        n, step = input_ids.shape[0], input_ids.shape[1]
+        if self.marker_step is None:
+            self.marker_step = [None] * n
+        for i in range(n):
+            if self.marker_step[i] is None:
+                text = self.tok.decode(input_ids[i, self.prompt_len :], skip_special_tokens=True)
+                if "####" in text:
+                    self.marker_step[i] = step
+        return all(m is not None and step - m >= self.lookahead for m in self.marker_step)
 
 
 @torch.no_grad()
@@ -121,12 +154,14 @@ def generate_gsm8k_batch(
     attn = enc["attention_mask"]
     prompt_len = enc["input_ids"].shape[1]  # left-padded => identical for all rows
 
+    stopping = StoppingCriteriaList([_StopAfterMarker(tokenizer, prompt_len)])
     gen_out = model.generate(
         **enc,
         max_new_tokens=max_new_tokens,
         do_sample=False,
         num_beams=1,
         pad_token_id=tokenizer.eos_token_id,
+        stopping_criteria=stopping,
     )
     gen_ids = gen_out[:, prompt_len:]  # [B, gen_len]
     gen_len = gen_ids.shape[1]

@@ -69,23 +69,27 @@ def _resolve_adapter(condition, backbone, fine_tune_dataset, seed, runs_root, ad
         return adapter
     if not fine_tune_dataset or seed is None:
         raise ValueError("ce/proposed conditions require fine_tune_dataset and seed")
-    exact = os.path.join(runs_root, backbone, fine_tune_dataset, condition, "seed{}".format(seed))
-    if os.path.isdir(exact):
-        return exact
-    base_dir = os.path.join(runs_root, backbone, fine_tune_dataset, condition)
-    if os.path.isdir(base_dir):
-        prefix = "seed{}_".format(seed)
-        matches = [
-            os.path.join(base_dir, d)
-            for d in os.listdir(base_dir)
-            if d.startswith(prefix) and os.path.isdir(os.path.join(base_dir, d))
-        ]
-        if len(matches) == 1:
-            return matches[0]
-        elif len(matches) > 1:
-            matches.sort(key=lambda p: os.path.getmtime(p), reverse=True)
-            return matches[0]
-    return exact
+    return os.path.join(runs_root, backbone, fine_tune_dataset, condition, "seed{}".format(seed))
+
+
+def _result_tag(condition, backbone, fine_tune_dataset, seed, runs_root, adapter_path, output_tag):
+    """Tag used in the output filename in place of 'seed{seed}'.
+
+    Explicit --output_tag always wins. Otherwise, if --adapter points somewhere other
+    than the default runs_root/.../seed{seed} location (e.g. a hyperparameter-sweep
+    directory like 'seed40_alpha70.0_w_dir_base0.002' produced by train.py's CLI
+    --alpha/--w_dir_base overrides), reuse that directory's basename so sweep results
+    never collide/overwrite each other under the same seed. Falls back to plain
+    'seed{seed}' when nothing distinguishes the run (unchanged legacy behavior).
+    """
+    if output_tag:
+        return output_tag
+    if condition == "base":
+        return None
+    default_path = os.path.join(runs_root, backbone, fine_tune_dataset, condition, "seed{}".format(seed))
+    if adapter_path and os.path.normpath(adapter_path) != os.path.normpath(default_path):
+        return os.path.basename(os.path.normpath(adapter_path))
+    return "seed{}".format(seed)
 
 
 def main(
@@ -98,6 +102,7 @@ def main(
     runs_root: str = DEFAULT_RUNS_ROOT,
     adapter: str = None,
     output_root: str = os.path.join(HERE, "results"),
+    output_tag: str = None,
     limit: int = None,
     batch_size: int = 4,
 ):
@@ -111,10 +116,21 @@ def main(
         seed:               Experimental seed (required for ce/proposed).
         config:             Path to experiment_config.json.
         runs_root:          Root of fine_tune/runs adapter outputs.
-        adapter:            Explicit adapter path (overrides runs_root lookup).
+        adapter:            Explicit adapter path (overrides runs_root lookup). Point this
+                             at a hyperparameter-sweep adapter dir (e.g. one produced by
+                             train.py's --alpha/--w_dir_base) to evaluate it.
         output_root:        Root directory for result JSONs.
+        output_tag:         Override the result filename's run-identifying tag (the part
+                             normally 'seed{seed}'). Auto-derived from --adapter's
+                             directory name when --adapter is passed, so sweep runs at the
+                             same seed write to distinct files by default; set explicitly
+                             for full control.
         limit:              Cap number of examples (debug only).
-        batch_size:         Number of dataset rows scored per forward pass (>=1).
+        batch_size:         Number of dataset rows scored per forward pass (>=1). Only
+                             applies to MCQ scoring and router-stats passes (both are
+                             batch-invariant by construction); GSM8K generative scoring
+                             always uses 1 internally regardless of this value, since
+                             its confidence is not batch-reproducible (see eval_cell.py).
     """
     if batch_size < 1:
         raise ValueError("batch_size must be >= 1")
@@ -138,12 +154,7 @@ def main(
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     module = get_eval_module(eval_dataset)
-    if module.KIND == "generative":
-        num_shots = int(ecfg.get("gsm8k_num_shots", 8))
-        examples = module.load(num_shots=num_shots)
-        log.info("GSM8K using %d-shot Chain-of-Thought prompting", num_shots)
-    else:
-        examples = module.load()
+    examples = module.load()
     if limit:
         examples = examples[:limit]
     log.info(
@@ -161,14 +172,11 @@ def main(
         TextColumn("[bold blue]{task.description}"),
         BarColumn(),
         MofNCompleteColumn(),
-        TextColumn("• elapsed="),
+        TextColumn("•"),
         TimeElapsedColumn(),
-        TextColumn("• ETA="),
+        TextColumn("•"),
         TimeRemainingColumn(),
         TextColumn("• acc=[green]{task.fields[acc]:.3f}[/green]"),
-        # DeepSeek GSM8K batches often take longer than Rich's default 30-second
-        # speed window. Keep enough completed batches to calculate a stable ETA.
-        speed_estimate_period=3600.0,
     ) as progress:
         if module.KIND == "mcq":
             task = progress.add_task("Scoring MCQ", total=len(examples), acc=0.0)
@@ -192,9 +200,23 @@ def main(
                 progress.update(task, advance=len(batch), acc=running_acc)
         else:  # generative (GSM8K)
             max_new = int(ecfg["gsm8k_max_new_tokens"])
+            # Force batch_size=1 for generative re-scoring regardless of the CLI value.
+            # Empirically (scripts/check_gsm8k_position_ids.py), the length-normalized
+            # sequence confidence used for ECE/Brier drifts by ~0.3-0.9% (relative)
+            # under left-padded batching and does NOT scale monotonically with batch
+            # size or padding length -- i.e. it's not a fixable offset, just unreliable
+            # whenever batch_size > 1. MCQ scoring is unaffected (right-padded, causal
+            # masking makes it batch-invariant by construction) so it keeps using the
+            # requested batch_size.
+            gen_batch_size = 1
+            if batch_size != 1:
+                log.warning(
+                    "Forcing batch_size=1 for GSM8K generative scoring (requested %d); "
+                    "batched confidence is not reproducible for this path.", batch_size
+                )
             task = progress.add_task("Generating (GSM8K)", total=len(examples), acc=0.0)
-            for start in range(0, len(examples), batch_size):
-                batch = examples[start : start + batch_size]
+            for start in range(0, len(examples), gen_batch_size):
+                batch = examples[start : start + gen_batch_size]
                 texts, confs = generate_gsm8k_batch(
                     model, tokenizer, [ex["prompt"] for ex in batch], max_new, device
                 )
@@ -257,10 +279,11 @@ def main(
         "router": router,
     }
 
+    tag = _result_tag(condition, backbone, fine_tune_dataset, seed, runs_root, adapter_path, output_tag)
     out_dir = os.path.join(output_root, backbone, eval_dataset)
     os.makedirs(out_dir, exist_ok=True)
     fname = "base.json" if condition == "base" else \
-        "{}__ft-{}__seed{}.json".format(condition, fine_tune_dataset, seed)
+        "{}__ft-{}__{}.json".format(condition, fine_tune_dataset, tag)
     out_path = os.path.join(out_dir, fname)
     with open(out_path, "w") as f:
         json.dump(result, f, indent=2)
