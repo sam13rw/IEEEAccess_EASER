@@ -26,7 +26,7 @@ if _ROOT not in sys.path:
 from moe_backbone_utils import is_router_gate_module, supports_output_router_logits  # noqa: E402
 
 
-_WARNED = {"no_router": False, "detached_router": False}
+_WARNED = {"no_router": False, "detached_router": False, "alpha_lt_k": False}
 
 
 def _dirichlet_penalty_raw(
@@ -126,8 +126,16 @@ def compute_loss(
     use_custom: bool,
     loss_cfg: dict,
     global_step: int,
+    attention_mask: Optional[torch.Tensor] = None,
 ) -> Tuple[torch.Tensor, torch.Tensor, Optional[torch.Tensor]]:
-    """Returns (total_loss, ce_loss, penalty_loss_or_None)."""
+    """Returns (total_loss, ce_loss, penalty_loss_or_None).
+
+    `attention_mask` (the [B, T] real-vs-padding mask fed to the model) is used to
+    drop padded positions from the Dirichlet penalty. The router fires on every
+    position regardless of the CE label mask, so without this, padded rows (which
+    are architecture-dependent noise, not real routing decisions) dilute/contaminate
+    the penalty signal. If not passed explicitly, falls back to batch["attention_mask"].
+    """
     capture = None
     if use_custom:
         # Prefer native router_logits when the backbone supports them; otherwise the
@@ -178,9 +186,30 @@ def compute_loss(
     ramp = min(1.0, global_step / float(ramp_steps)) if ramp_steps > 0 else 1.0
     w_dir = w_dir_base * ramp
 
+    mask = attention_mask if attention_mask is not None else batch.get("attention_mask")
+    flat_mask = mask.reshape(-1).bool() if mask is not None else None
+
     layer_pens = []
     for logits in router_logits:
-        probs = F.softmax(logits.float(), dim=-1)
+        k = logits.shape[-1]
+        # Theorem 2 (Dirichlet-guided Regularizer, paper) only proves strong convexity
+        # of R(p) for alpha >= k; below that, alpha*p_ij collapses toward the Gamma/
+        # digamma singularity at 0 and the penalty has no correctness guarantee.
+        if alpha < k and not _WARNED["alpha_lt_k"]:
+            print(
+                "WARNING: proposed_loss alpha={} < num_experts={}; the Dirichlet penalty's "
+                "strong-convexity guarantee (Theorem 2) does not hold in this regime and "
+                "Gamma/digamma are evaluated near their singularity at 0. Increase alpha "
+                "to >= {} in experiment_config.json.".format(alpha, k, k)
+            )
+            _WARNED["alpha_lt_k"] = True
+
+        flat_logits = logits.float().reshape(-1, k)
+        if flat_mask is not None and flat_mask.numel() == flat_logits.shape[0]:
+            flat_logits = flat_logits[flat_mask.to(flat_logits.device)]
+        if flat_logits.shape[0] == 0:
+            continue
+        probs = F.softmax(flat_logits, dim=-1)
         pen = dirichlet_penalty_from_probs(probs, alpha, normalize=normalize)
         if torch.isnan(pen) or torch.isinf(pen):
             continue

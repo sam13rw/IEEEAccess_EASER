@@ -41,8 +41,12 @@ CUDA_VISIBLE_DEVICES=0 python train.py --backbone qwen --dataset arc_easy --loss
 # or via the launcher
 ./run.sh single qwen arc_easy proposed 40 0
 
+# DeepSeekMoE-16B (prefer a 24GB RTX 4090; NF4 QLoRA)
+./run.sh single deepseekmoe arc_easy proposed 40 0
+
 # full grid for a backbone, packed across 4 GPUs (98 cells)
 ./run.sh grid qwen 4
+./run.sh grid deepseekmoe 1
 ```
 
 ## Output of one run
