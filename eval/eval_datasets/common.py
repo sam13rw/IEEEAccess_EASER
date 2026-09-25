@@ -38,14 +38,26 @@ def normalize_choices(choices_field, answer_key) -> Tuple[List[str], int]:
 
 
 def extract_final_number(text: str) -> Optional[str]:
-    """Pull the last number out of a string (for GSM8K answer matching)."""
+    """Pull the answer number out of a string (for GSM8K answer matching).
+
+    Anchors to the FIRST number right after the FIRST '####' marker when present.
+    Greedy GSM8K generation routinely degenerates into repetition/looping after the
+    real answer (confirmed via scripts/inspect_gsm8k_generations.py: 19/20 sampled
+    generations ran to the token cap), during which the "last number in the text"
+    can drift to an unrelated escalating/cycling value or a mid-token-truncated
+    fragment. Falls back to "last number in the whole string" when no marker is
+    present (used for GSM8K gold parsing, which is pre-sliced to start right after
+    the dataset's single '####').
+    """
     if not text:
         return None
-    cleaned = text.replace(",", "")
+    marker = text.find("####")
+    window = text[marker : marker + 200] if marker != -1 else text
+    cleaned = window.replace(",", "")
     nums = re.findall(r"-?\d+(?:\.\d+)?", cleaned)
     if not nums:
         return None
-    val = nums[-1]
+    val = nums[0] if marker != -1 else nums[-1]
     # normalize trailing '.0'
     try:
         f = float(val)
