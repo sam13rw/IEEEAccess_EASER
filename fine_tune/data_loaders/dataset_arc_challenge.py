@@ -32,7 +32,9 @@ def load(tokenizer, max_seq_length: int):
         for q, ch, key in zip(questions, choices, answer_keys):
             options, gold_idx = normalize_choices(ch, key)
             prompt = build_mcq_prompt(q, options)
-            texts.append("{} {}".format(prompt, LETTERS[gold_idx]))
+            # See dataset_arc_easy.py: supervise letter + option text, not just the
+            # bare letter, to avoid collapsing to a content-independent constant answer.
+            texts.append("{} {}. {}".format(prompt, LETTERS[gold_idx], options[gold_idx]))
             prompts.append(prompt)
         return tokenize_causal(tokenizer, texts, max_seq_length, prompts=prompts)
 

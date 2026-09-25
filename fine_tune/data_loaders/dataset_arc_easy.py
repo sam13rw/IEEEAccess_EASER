@@ -32,7 +32,15 @@ def load(tokenizer, max_seq_length: int):
         for q, ch, key in zip(questions, choices, answer_keys):
             options, gold_idx = normalize_choices(ch, key)
             prompt = build_mcq_prompt(q, options)
-            texts.append("{} {}".format(prompt, LETTERS[gold_idx]))
+            # Supervise the letter AND the chosen option's text, not just the bare
+            # letter. A single-token target (letter only, from a tiny 4-8 symbol
+            # vocabulary) gives the model a trivial content-independent shortcut:
+            # always emit the globally most-favorable letter. Confirmed empirically
+            # (probing the fine-tuned adapter) -- it collapsed to predicting the same
+            # letter for 100% of a 30-example held-out sample, tanking accuracy to
+            # chance level. Including the option text forces per-example,
+            # content-dependent gradient signal.
+            texts.append("{} {}. {}".format(prompt, LETTERS[gold_idx], options[gold_idx]))
             prompts.append(prompt)
         return tokenize_causal(tokenizer, texts, max_seq_length, prompts=prompts)
 

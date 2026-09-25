@@ -13,23 +13,32 @@ from .common import tokenize_causal
 DATASET_KEY = "math"
 
 
+def _last_boxed(text: str) -> str:
+    """Brace-balanced extraction of the last \\boxed{...} span.
+
+    A naive `\\boxed\{([^}]*)\}` regex stops at the FIRST '}', which truncates any
+    answer containing nested braces (e.g. \\boxed{\\frac{1}{4}} -> "\\frac{1"). That
+    silently corrupts the '#### <final>' supervision target for a large share of
+    algebra answers (fractions, exponents, coordinates, ...). This walks brace depth
+    instead, so nested braces are handled correctly.
+    """
+    idx = text.rfind(r"\boxed{")
+    if idx == -1:
+        return ""
+    i, depth = idx + len(r"\boxed{"), 1
+    start = i
+    while i < len(text) and depth > 0:
+        depth += 1 if text[i] == "{" else -1 if text[i] == "}" else 0
+        i += 1
+    return text[start : i - 1].strip() if depth == 0 else ""
+
+
 def _final_answer(text: str) -> str:
     if not text:
         return ""
-    # Find the last \boxed{...} with proper brace balancing so nested braces
-    # like \boxed{\frac{1}{2}} are captured in full (not truncated at the first }).
-    starts = [m.end() for m in re.finditer(r"\\boxed\{", text)]
-    if starts:
-        start = starts[-1]
-        depth = 1
-        end = start
-        while end < len(text) and depth > 0:
-            if text[end] == "{":
-                depth += 1
-            elif text[end] == "}":
-                depth -= 1
-            end += 1
-        return text[start : end - 1].strip()
+    boxed = _last_boxed(text)
+    if boxed:
+        return boxed
     nums = re.findall(r"[-+]?\d+(?:/\d+)?(?:\.\d+)?", text)
     return nums[-1] if nums else ""
 

@@ -30,7 +30,11 @@ def load(tokenizer, max_seq_length: int):
             gold_letter = str(ans).strip()
             if gold_letter not in LETTERS:
                 gold_letter = LETTERS[0]
-            texts.append("{} {}".format(prompt, gold_letter))
+            gold_idx = LETTERS.index(gold_letter)
+            option_text = options[gold_idx] if gold_idx < len(options) else ""
+            # See dataset_arc_easy.py: supervise letter + option text, not just the
+            # bare letter, to avoid collapsing to a content-independent constant answer.
+            texts.append("{} {}. {}".format(prompt, gold_letter, option_text))
             prompts.append(prompt)
         return tokenize_causal(tokenizer, texts, max_seq_length, prompts=prompts)
 
