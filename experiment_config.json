@@ -20,59 +20,18 @@
       "_note": "DeepSeekMoE-16B: 28 layers, first_k_dense_replace=1 => 27 MoE layers; 64 routed + 2 shared experts, 6 active/token (~2.8B active). QLoRA NF4 required for single RTX 4090 (24GB). MoEGate is linearized at load so LoRA target 'gate' and router hooks work."
     }
   },
-  "seeds": [
-    40,
-    41,
-    42,
-    43,
-    44,
-    45,
-    46
-  ],
-  "losses": [
-    "ce",
-    "proposed"
-  ],
-  "fine_tune_datasets": [
-    "math",
-    "boolq",
-    "openbookqa",
-    "race_middle",
-    "race_high",
-    "arc_easy",
-    "arc_challenge"
-  ],
-  "eval_datasets": [
-    "gsm8k",
-    "race_middle",
-    "race_high",
-    "arc_easy",
-    "arc_challenge"
-  ],
+  "seeds": [40, 41, 42, 43, 44, 45, 46],
+  "losses": ["ce", "proposed"],
+  "fine_tune_datasets": ["math", "boolq", "openbookqa", "race_middle", "race_high", "arc_easy", "arc_challenge"],
+  "eval_datasets": ["gsm8k", "race_middle", "race_high", "arc_easy", "arc_challenge"],
   "pairing": {
-    "math": [
-      "gsm8k"
-    ],
-    "boolq": [
-      "race_middle",
-      "race_high"
-    ],
-    "openbookqa": [
-      "arc_easy",
-      "arc_challenge"
-    ],
-    "race_middle": [
-      "race_high"
-    ],
-    "race_high": [
-      "race_middle"
-    ],
-    "arc_easy": [
-      "arc_challenge"
-    ],
-    "arc_challenge": [
-      "arc_easy"
-    ]
+    "math": ["gsm8k"],
+    "boolq": ["race_middle", "race_high"],
+    "openbookqa": ["arc_easy", "arc_challenge"],
+    "race_middle": ["race_high"],
+    "race_high": ["race_middle"],
+    "arc_easy": ["arc_challenge"],
+    "arc_challenge": ["arc_easy"]
   },
   "same_family": {
     "race_middle": "race_high",
@@ -91,24 +50,19 @@
       "r": 32,
       "alpha": 64,
       "dropout": 0.1,
-      "target_modules": [
-        "q_proj",
-        "k_proj",
-        "v_proj",
-        "o_proj",
-        "gate_proj",
-        "up_proj",
-        "down_proj",
-        "gate"
-      ],
+      "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "gate"],
       "_target_modules_note": "'gate' is the MoE router Linear (mlp.gate) on Qwen/Huihui — distinct from 'gate_proj' (per-expert SwiGLU). DeepSeek MoEGate is linearized to mlp.gate.gate_linear at load; add_lora() swaps 'gate'→'gate_linear' automatically so the router stays LoRA-trainable."
     },
-    "learning_rate": 5e-4,
+    "learning_rate": 1e-4,
+    "_learning_rate_note": "Lowered from 5e-4 (Sept 2026 finding): with ~2.2-3k narrow, single-format examples and 1 epoch, 5e-4 sits above every stable-range recommendation for small-dataset QLoRA (2026 guides: 5e-5-1e-4 for <2k samples, 1e-4-3e-4 general; the ce_loss curve at 5e-4 oscillated 0.1-0.65 all epoch instead of converging -- the textbook LR-too-high signature). 1e-4 is the conservative end of the general band and matches the 'small/narrow dataset' guidance.",
+    "router_lr_multiplier": 0.1,
+    "_router_lr_multiplier_note": "Router (mlp.gate / gate_linear) LoRA params get learning_rate * this multiplier, applied as a separate optimizer param group in train.py. MoE fine-tuning literature (2025-2026: MixLoRA, 'Advancing Expert Specialization' NeurIPS'25, MoE fine-tuning guides) consistently treats the router as the most sensitive part of the model and recommends an order-of-magnitude lower LR than expert/attention weights to avoid destabilizing routing on a short, narrow fine-tune. This is likely the single biggest lever: the CE-only condition (no Dirichlet penalty at all) already drops arc_challenge accuracy from 0.74 (base) to 0.49 after fine-tuning only on sibling dataset arc_easy, which is a router/general-capability forgetting signature, not a proposed-loss problem.",
+    "lr_scheduler": "cosine",
     "weight_decay": 0.01,
     "warmup_steps": 50,
     "num_epochs": 1,
     "gradient_accumulation_steps": 4,
-    "batch_size": 4,
+    "batch_size": 1,
     "logging_steps": 25,
     "max_seq_length_default": 512,
     "max_seq_length_overrides": {
@@ -120,47 +74,18 @@
     "gradient_checkpointing": true
   },
   "proposed_loss": {
-    "default": {
-      "alpha": 5.0,
-      "w_dir_base": 5e-4,
-      "ramp_steps": 400
-    },
+    "_alpha_note": "Theorem 2 (paper, Sec. Dirichlet-guided Regularizer) proves strong convexity of R(p) only for alpha >= k (num_experts). Qwen k=60, DeepSeekMoE k=64, so alpha must be >= 64 for the theoretical guarantee to hold for either backbone; below that, Gamma/digamma are evaluated near their singularity at 0 (alpha*p_ij ~ alpha/k), which explains noisy/ineffective router gradients. alpha=70 keeps a small margin above the largest known k. compute_loss() also asserts this at runtime against the backbone's actual num_experts.",
+    "_w_dir_note": "Measured directly off runs/qwen/math/proposed/seed40/metrics.csv: with w_dir_base=5e-4, w_dir*penalty was <0.4% of ce_loss even at full ramp -- the regularizer was contributing essentially nothing (confirmed by simulation to be equally true at the old alpha=5). w_dir_base=1e-2 (~20x) targets a ~10-15% relative contribution at full ramp so the penalty can plausibly move outcomes; treat as a starting point to iterate on, not a proven-optimal value. ramp_steps is now capped in train.py to <=20% of the run's actual total_steps so full-strength penalty covers most of training instead of only the last few percent.",
+    "_sept2026_diagnosis": "Sept 2026: sweeping w_dir_base=0.01->0.001 (10x) and alpha=70->100 on qwen/arc_easy/proposed changed arc_challenge accuracy by <1pp (0.2654/0.2654/0.2671) while base=0.7415 and ce(no penalty)=0.4932 -- i.e. the penalty's own hyperparameters are NOT the dominant lever on accuracy; CE-only fine-tuning is already catastrophically forgetting (0.74->0.49) before the penalty is even added. The penalty measurably pushes router entropy_norm_mean up (0.842 base -> 0.885 ce -> ~0.95 proposed variants), i.e. toward MORE uniform routing; 2025-2026 MoE-specialization literature ('Advancing Expert Specialization', NeurIPS'25) finds that uniformity-promoting router losses hinder specialization and degrade downstream performance -- consistent with entropy_norm and accuracy moving in opposite directions across all 3 fine-tuned cells here. Fix the underlying CE recipe first (learning_rate, router_lr_multiplier above) before re-tuning alpha/w_dir_base; re-run this sweep after that fix to see if the penalty's effect direction/magnitude changes.",
+    "default": {"alpha": 70.0, "w_dir_base": 1e-2, "ramp_steps": 400},
     "per_dataset": {
-      "math": {
-        "alpha": 5.0,
-        "w_dir_base": 5e-4,
-        "ramp_steps": 400
-      },
-      "boolq": {
-        "alpha": 5.0,
-        "w_dir_base": 5e-4,
-        "ramp_steps": 500
-      },
-      "openbookqa": {
-        "alpha": 5.0,
-        "w_dir_base": 5e-4,
-        "ramp_steps": 400
-      },
-      "race_middle": {
-        "alpha": 5.0,
-        "w_dir_base": 5e-4,
-        "ramp_steps": 600
-      },
-      "race_high": {
-        "alpha": 5.0,
-        "w_dir_base": 5e-4,
-        "ramp_steps": 600
-      },
-      "arc_easy": {
-        "alpha": 5.0,
-        "w_dir_base": 5e-4,
-        "ramp_steps": 250
-      },
-      "arc_challenge": {
-        "alpha": 5.0,
-        "w_dir_base": 5e-4,
-        "ramp_steps": 250
-      }
+      "math": {"alpha": 70.0, "w_dir_base": 1e-2, "ramp_steps": 400},
+      "boolq": {"alpha": 70.0, "w_dir_base": 1e-2, "ramp_steps": 500},
+      "openbookqa": {"alpha": 70.0, "w_dir_base": 1e-2, "ramp_steps": 400},
+      "race_middle": {"alpha": 70.0, "w_dir_base": 3e-3, "ramp_steps": 600},
+      "race_high": {"alpha": 70.0, "w_dir_base": 3e-3, "ramp_steps": 600},
+      "arc_easy": {"alpha": 70.0, "w_dir_base": 1e-2, "ramp_steps": 250},
+      "arc_challenge": {"alpha": 70.0, "w_dir_base": 1e-2, "ramp_steps": 250}
     },
     "penalty_clip": 10.0,
     "penalty_normalize": "num_experts_sq"
@@ -172,13 +97,7 @@
     "bootstrap_samples": 2000,
     "bootstrap_ci": 0.95,
     "gsm8k_max_new_tokens": 512,
-    "gsm8k_num_shots": 8,
-    "mcq_letters": [
-      "A",
-      "B",
-      "C",
-      "D"
-    ],
+    "mcq_letters": ["A", "B", "C", "D"],
     "router_stats_max_examples": 1000
   },
   "statistics": {

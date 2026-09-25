@@ -145,6 +145,41 @@ def _deepseek_moe_forward_safe(self, hidden_states):
     return y
 
 
+def patch_transformers_cache_for_deepseek() -> None:
+    """Back-compat: DeepSeek modeling_deepseek.py (transformers~4.36) calls
+    `past_key_values.get_usable_length(seq_length)`, which was removed from
+    `DynamicCache` in newer transformers. Provide a shim so eval/generate works
+    with the project env (transformers>=4.5x).
+    """
+    try:
+        from transformers.cache_utils import Cache, DynamicCache
+    except Exception:
+        return
+
+    def _get_usable_length(self, new_seq_length, layer_idx=0):
+        previous = self.get_seq_length(layer_idx)
+        # Newer Cache dropped get_max_length; get_max_cache_shape() returns -1 for
+        # "unlimited" on DynamicCache — do NOT treat negatives as a real max.
+        max_length = None
+        if hasattr(self, "get_max_cache_shape"):
+            try:
+                max_length = self.get_max_cache_shape()
+            except Exception:
+                max_length = None
+        if max_length is None and hasattr(self, "get_max_length"):
+            try:
+                max_length = self.get_max_length()
+            except Exception:
+                max_length = None
+        if max_length is not None and max_length > 0 and previous + new_seq_length > max_length:
+            return max_length - new_seq_length
+        return previous
+
+    for cls in (Cache, DynamicCache):
+        if not hasattr(cls, "get_usable_length"):
+            cls.get_usable_length = _get_usable_length
+
+
 def linearize_deepseek_moe_gates(model) -> int:
     """Convert DeepSeek MoEGate Parameter projections into nn.Linear submodules.
 
@@ -215,6 +250,27 @@ def is_gate_linear(module) -> bool:
 def is_router_gate_module(name: str, module) -> bool:
     """True if this named module is a MoE router scoring Linear (any backbone)."""
     return name.split(".")[-1] in GATE_LINEAR_LEAF_NAMES and is_gate_linear(module)
+
+
+def is_router_lora_param_name(param_name: str) -> bool:
+    """True if a PEFT parameter name belongs to a LoRA adapter on the MoE router gate.
+
+    PEFT names router LoRA weights like
+    '...mlp.gate.lora_A.default.weight' (Qwen/Huihui) or
+    '...mlp.gate.gate_linear.lora_A.default.weight' (DeepSeek, post-linearization).
+    In both cases the leaf module immediately preceding the 'lora_A'/'lora_B'
+    component is 'gate' or 'gate_linear'. Used to give the router a separate
+    (much lower) learning rate than the rest of the LoRA-adapted modules: the
+    router is the most sensitive part of an MoE and the same aggressive LR that
+    is fine for attention/expert-FFN LoRA weights can destabilize routing and
+    cause catastrophic forgetting of general routing behavior within a single
+    short, narrow fine-tune (see fine_tune/README.md).
+    """
+    parts = param_name.split(".")
+    for i, p in enumerate(parts):
+        if p.startswith("lora_"):
+            return i > 0 and parts[i - 1] in GATE_LINEAR_LEAF_NAMES
+    return False
 
 
 def supports_output_router_logits(model) -> bool:
