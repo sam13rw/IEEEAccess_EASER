@@ -10,7 +10,7 @@
 #       Evaluate the un-fine-tuned backbone on all 5 eval datasets (retention baseline).
 #
 #   ./run_eval.sh grid <backbone> [num_gpus]
-#       Evaluate ALL fine-tuned cells: 9 (ft,eval) pairs x 2 losses x 7 seeds = 126 cells.
+#       Evaluate ALL fine-tuned cells: 9 (ft,eval) pairs x 3 losses x 7 seeds = 189 cells.
 #
 # NOTE: arrays below mirror experiment_config.json. Keep them in sync if you edit the JSON.
 
@@ -29,7 +29,7 @@ PAIRS=(
   "arc_challenge:arc_easy"
 )
 EVAL_DATASETS=(gsm8k race_middle race_high arc_easy arc_challenge)
-LOSSES=(ce proposed)
+LOSSES=(ce switch proposed)
 SEEDS=(40 41 42 43 44 45 46)
 
 print_usage() {

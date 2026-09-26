@@ -2,7 +2,7 @@
 
 A cell is identified by (backbone, eval_dataset, condition, fine_tune_dataset, seed):
   - condition "base": the un-fine-tuned backbone (retention baseline; no adapter, no seed)
-  - condition "ce"/"proposed": a fine-tuned adapter from fine_tune/runs/...
+  - condition "ce"/"switch"/"proposed": a fine-tuned adapter from fine_tune/runs/...
 
 Outputs deterministic accuracy + ECE + Brier (with bootstrap CIs) and per-layer router
 entropy/CV captured during an eval-domain forward pass.
@@ -68,7 +68,7 @@ def _resolve_adapter(condition, backbone, fine_tune_dataset, seed, runs_root, ad
     if adapter:
         return adapter
     if not fine_tune_dataset or seed is None:
-        raise ValueError("ce/proposed conditions require fine_tune_dataset and seed")
+        raise ValueError("ce/switch/proposed conditions require fine_tune_dataset and seed")
     return os.path.join(runs_root, backbone, fine_tune_dataset, condition, "seed{}".format(seed))
 
 
@@ -111,9 +111,9 @@ def main(
     Args:
         backbone:           Key in experiment_config.json backbones (e.g. qwen, huihui, deepseekmoe).
         eval_dataset:       Eval dataset key (e.g. arc_challenge, gsm8k).
-        condition:          'base', 'ce', or 'proposed'.
-        fine_tune_dataset:  Fine-tune dataset key (required for ce/proposed).
-        seed:               Experimental seed (required for ce/proposed).
+        condition:          'base', 'ce', 'switch', or 'proposed'.
+        fine_tune_dataset:  Fine-tune dataset key (required for fine-tuned conditions).
+        seed:               Experimental seed (required for fine-tuned conditions).
         config:             Path to experiment_config.json.
         runs_root:          Root of fine_tune/runs adapter outputs.
         adapter:            Explicit adapter path (overrides runs_root lookup). Point this
@@ -134,13 +134,15 @@ def main(
     """
     if batch_size < 1:
         raise ValueError("batch_size must be >= 1")
-    if condition not in ("base", "ce", "proposed"):
-        raise ValueError("condition must be 'base', 'ce', or 'proposed'")
+    if condition not in ("base", "ce", "switch", "proposed"):
+        raise ValueError("condition must be 'base', 'ce', 'switch', or 'proposed'")
 
     with open(config) as f:
         cfg = json.load(f)
 
     model_name = cfg["backbones"][backbone]["model_name"]
+    top_k = cfg["backbones"][backbone].get("num_experts_per_tok")
+    expected_num_experts = cfg["backbones"][backbone].get("num_experts")
     ecfg = cfg["evaluation"]
     decoding_seed = int(ecfg["decoding_seed"])
     set_seed(decoding_seed)
@@ -151,6 +153,25 @@ def main(
 
     log.info("Loading model [bold]%s[/bold]  adapter=%s", model_name, adapter_path)
     model, tokenizer = load_for_eval(model_name, adapter_path)
+    if top_k is None:
+        top_k = getattr(model.config, "num_experts_per_tok", None)
+    if top_k is None:
+        raise ValueError(
+            "Could not determine num_experts_per_tok for backbone '{}'".format(backbone)
+        )
+    runtime_num_experts = getattr(model.config, "num_experts", None)
+    if runtime_num_experts is None:
+        runtime_num_experts = getattr(model.config, "n_routed_experts", None)
+    if (
+        expected_num_experts is not None
+        and runtime_num_experts is not None
+        and int(runtime_num_experts) != int(expected_num_experts)
+    ):
+        raise RuntimeError(
+            "Routed-expert mismatch: configured N={}, model reports N={}".format(
+                expected_num_experts, runtime_num_experts
+            )
+        )
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     module = get_eval_module(eval_dataset)
@@ -233,7 +254,7 @@ def main(
         router_max = int(ecfg.get("router_stats_max_examples", 1000))
         router_examples = examples[:router_max]
         router_task = progress.add_task("Router stats", total=len(router_examples), acc=0.0)
-        collector = RouterStatsCollector(model).attach()
+        collector = RouterStatsCollector(model, top_k=int(top_k)).attach()
         prev_side = tokenizer.padding_side
         tokenizer.padding_side = "right"
         try:

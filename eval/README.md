@@ -13,7 +13,7 @@ aggregates across seeds and pairs.
 | `model_utils.py`  | Loads the 4-bit base model and optionally attaches a trained LoRA adapter (PEFT).                       |
 | `scoring.py`      | MCQ log-prob option scoring (deterministic) and GSM8K greedy generation with sequence confidence.       |
 | `metrics.py`      | Accuracy, ECE, Brier, and bootstrap CIs (resampling eval examples).                                     |
-| `router_hooks.py` | Stateless forward hooks on the MoE gates; per-layer routing **entropy** and **CV** during eval.         |
+| `router_hooks.py` | Stateless gate hooks; soft entropy/CV plus hard top-k load, unused-expert, and max/mean metrics.      |
 | `stats.py`        | Across-seed aggregation, paired Wilcoxon signed-rank (fallback Mann-Whitney U), sign test, effect size. |
 | `plots.py`        | Per-backbone router heatmaps (separate grids for entropy and CV).                                       |
 | `analyze.py`      | Aggregates all result JSONs → CSV tables, significance tests, and heatmaps.                             |
@@ -43,7 +43,10 @@ confidence = max class prob; Brier = multi-class.
 length-normalized sequence probability of the generated answer; Brier = binary.
 - **Router stats**: a separate deterministic forward pass over eval-domain prompts; hooks
 on each `mlp.gate` accumulate routing probabilities → per-layer entropy (normalized to
-`log(num_experts)`) and expert-usage CV.
+`log(num_experts)`) and expert-usage CV. Existing soft metric keys retain their
+semantics. Hard metrics count native top-k assignments (`K=4` for Qwen, `K=6`
+for DeepSeek), normalize frequencies by `T*K`, and exclude padding. DeepSeek's
+two shared experts are not present in routed gate logits and are therefore not counted.
 
 All metrics get bootstrap CIs. Decoding is deterministic (`decoding_seed` in the config).
 
@@ -55,10 +58,14 @@ conda activate moe_diri
 # one fine-tuned cell
 CUDA_VISIBLE_DEVICES=0 python eval_cell.py --backbone qwen --eval_dataset arc_challenge --condition proposed --fine_tune_dataset arc_easy --seed 40
 
+# shared Switch-style condition
+CUDA_VISIBLE_DEVICES=0 python eval_cell.py --backbone qwen --eval_dataset arc_challenge --condition switch --fine_tune_dataset arc_easy --seed 40
+
 # one base-model cell (retention baseline)
 CUDA_VISIBLE_DEVICES=0 python eval_cell.py --backbone qwen --eval_dataset arc_challenge --condition base
 
 # all base cells + full fine-tuned grid, packed across 4 GPUs
+# 9 train/eval pairs x 3 losses x 7 seeds = 189 cells per backbone
 ./run_eval.sh base qwen 4
 ./run_eval.sh grid qwen 4
 
@@ -75,12 +82,13 @@ python analyze.py
 ```
 results/<backbone>/<eval_dataset>/
 ├── base.json
-└── <ce|proposed>__ft-<dataset>__seed<seed>.json
+└── <ce|switch|proposed>__ft-<dataset>__seed<seed>.json
 
 analysis/
 ├── summary_metrics.csv      # mean/sd across seeds for every cell
 ├── significance_tests.csv   # proposed vs CE paired test per (backbone, eval, ft)
+├── pairwise_statistics.csv  # switch/CE/proposed strict matched-seed comparisons
 ├── sign_test.json           # proposed vs CE sign test across the 9 pairs (per backbone)
-└── heatmaps/<backbone>_<eval>_<entropy_norm|cv>.png
+└── heatmaps/                 # soft and hard per-layer router metric plots
 ```
 

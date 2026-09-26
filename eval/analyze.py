@@ -4,6 +4,7 @@ Reads:  eval/results/{backbone}/{eval_dataset}/*.json   (written by eval_cell.py
 Writes: eval/analysis/
           summary_metrics.csv      mean/sd across seeds for every cell
           significance_tests.csv   proposed-vs-CE paired test per (backbone,eval,ft)
+          pairwise_statistics.csv  all strict seed-paired condition comparisons
           sign_test.json           proposed-vs-CE sign test across the 9 pairs
           heatmaps/<backbone>_<eval>_<metric>.png
 """
@@ -79,6 +80,15 @@ def main():
         r = c.get("router", {})
         router_layers[key]["entropy_norm"].append(r.get("entropy_norm_per_layer", []))
         router_layers[key]["cv"].append(r.get("cv_per_layer", []))
+        router_layers[key]["hard_load_cv"].append(
+            r.get("hard_load_cv_per_layer", [])
+        )
+        router_layers[key]["unused_expert_fraction"].append(
+            r.get("unused_expert_fraction_per_layer", [])
+        )
+        router_layers[key]["max_to_mean_load"].append(
+            r.get("max_to_mean_load_per_layer", [])
+        )
 
     # ---- summary_metrics.csv ----
     summary_path = os.path.join(ANALYSIS_ROOT, "summary_metrics.csv")
@@ -120,6 +130,59 @@ def main():
                 sign_inputs[(backbone, m)][ft + "->" + eval_ds] = improvement
     print("Wrote {}".format(sig_path))
 
+    # ---- pairwise_statistics.csv (strict matched-seed comparisons) ----
+    pairwise_path = os.path.join(ANALYSIS_ROOT, "pairwise_statistics.csv")
+    comparisons = [
+        ("switch", "ce"),
+        ("proposed", "ce"),
+        ("proposed", "switch"),
+    ]
+    with open(pairwise_path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow([
+            "backbone", "eval_dataset", "fine_tune_dataset", "metric",
+            "comparator", "reference", "test", "mean_comparator",
+            "mean_reference", "p_value", "effect_size", "n_pairs",
+        ])
+        combos = set(
+            (k[0], k[1], k[3])
+            for k in point.keys()
+            if k[2] in ("ce", "switch", "proposed") and k[3] is not None
+        )
+        for backbone, eval_ds, ft in sorted(
+            combos, key=lambda t: tuple(str(x) for x in t)
+        ):
+            for comparator, reference in comparisons:
+                for m in METRICS:
+                    comparator_d = point[
+                        (backbone, eval_ds, comparator, ft)
+                    ][m]
+                    reference_d = point[
+                        (backbone, eval_ds, reference, ft)
+                    ][m]
+                    seeds = sorted(
+                        set(comparator_d.keys()) & set(reference_d.keys())
+                    )
+                    if not seeds:
+                        continue
+                    comparator_vals = [comparator_d[s] for s in seeds]
+                    reference_vals = [reference_d[s] for s in seeds]
+                    res = paired_test(
+                        comparator_vals,
+                        reference_vals,
+                        higher_is_better=HIGHER_IS_BETTER[m],
+                    )
+                    w.writerow([
+                        backbone, eval_ds, ft, m, comparator, reference,
+                        res["test"],
+                        "{:.5f}".format(res["mean_proposed"]),
+                        "{:.5f}".format(res["mean_ce"]),
+                        "{:.5g}".format(res["p_value"]),
+                        "{:.4f}".format(res["effect_size"]),
+                        len(seeds),
+                    ])
+    print("Wrote {}".format(pairwise_path))
+
     # ---- sign_test.json (across the (fine-tune, eval) pairs) ----
     sign_out = {}
     for (backbone, m), pairmap in sign_inputs.items():
@@ -135,7 +198,13 @@ def main():
     # ---- router heatmaps (per backbone, per eval_dataset; separate grids) ----
     be_pairs = set((k[0], k[1]) for k in router_layers.keys())
     for backbone, eval_ds in sorted(be_pairs):
-        for metric_name, metric_label in [("entropy_norm", "normalized entropy"), ("cv", "expert-usage CV")]:
+        for metric_name, metric_label in [
+            ("entropy_norm", "normalized entropy"),
+            ("cv", "soft expert-usage CV"),
+            ("hard_load_cv", "hard top-k load CV"),
+            ("unused_expert_fraction", "unused expert fraction"),
+            ("max_to_mean_load", "maximum / mean hard load"),
+        ]:
             col_labels, columns = [], []
             # base column
             base_key = (backbone, eval_ds, "base", None)
@@ -145,9 +214,9 @@ def main():
                     col_labels.append("base")
                     columns.append(arr)
             # fine-tuned columns
-            fts = sorted(set(k[3] for k in router_layers if k[0] == backbone and k[1] == eval_ds and k[2] in ("ce", "proposed") and k[3]))
+            fts = sorted(set(k[3] for k in router_layers if k[0] == backbone and k[1] == eval_ds and k[2] in ("ce", "switch", "proposed") and k[3]))
             for ft in fts:
-                for cond in ("ce", "proposed"):
+                for cond in ("ce", "switch", "proposed"):
                     key = (backbone, eval_ds, cond, ft)
                     if key in router_layers:
                         arr = _mean_layer_arrays(router_layers[key][metric_name])
