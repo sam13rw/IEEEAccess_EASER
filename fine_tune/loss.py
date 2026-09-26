@@ -213,7 +213,10 @@ def compute_loss(
         pen = dirichlet_penalty_from_probs(probs, alpha, normalize=normalize)
         if torch.isnan(pen) or torch.isinf(pen):
             continue
-        layer_pens.append(torch.clamp(pen, max=clip))
+        # Model-parallel runs can place router layers on both GPUs. Move each
+        # scalar penalty to the CE-loss device before reducing, preserving its
+        # autograd connection back to the router on its original device.
+        layer_pens.append(torch.clamp(pen, max=clip).to(ce_loss.device))
 
     if not layer_pens:
         return ce_loss, ce_loss, None

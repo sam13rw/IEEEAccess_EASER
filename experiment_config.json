@@ -79,7 +79,7 @@
     "_sept2026_diagnosis": "Sept 2026: sweeping w_dir_base=0.01->0.001 (10x) and alpha=70->100 on qwen/arc_easy/proposed changed arc_challenge accuracy by <1pp (0.2654/0.2654/0.2671) while base=0.7415 and ce(no penalty)=0.4932 -- i.e. the penalty's own hyperparameters are NOT the dominant lever on accuracy; CE-only fine-tuning is already catastrophically forgetting (0.74->0.49) before the penalty is even added. The penalty measurably pushes router entropy_norm_mean up (0.842 base -> 0.885 ce -> ~0.95 proposed variants), i.e. toward MORE uniform routing; 2025-2026 MoE-specialization literature ('Advancing Expert Specialization', NeurIPS'25) finds that uniformity-promoting router losses hinder specialization and degrade downstream performance -- consistent with entropy_norm and accuracy moving in opposite directions across all 3 fine-tuned cells here. Fix the underlying CE recipe first (learning_rate, router_lr_multiplier above) before re-tuning alpha/w_dir_base; re-run this sweep after that fix to see if the penalty's effect direction/magnitude changes.",
     "default": {"alpha": 70.0, "w_dir_base": 1e-2, "ramp_steps": 400},
     "per_dataset": {
-      "math": {"alpha": 70.0, "w_dir_base": 1e-2, "ramp_steps": 400},
+      "math": {"alpha": 70.0, "w_dir_base": 3e-3, "ramp_steps": 400},
       "boolq": {"alpha": 70.0, "w_dir_base": 1e-2, "ramp_steps": 500},
       "openbookqa": {"alpha": 70.0, "w_dir_base": 1e-2, "ramp_steps": 400},
       "race_middle": {"alpha": 70.0, "w_dir_base": 3e-3, "ramp_steps": 600},

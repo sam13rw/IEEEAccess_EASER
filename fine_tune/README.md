@@ -8,7 +8,7 @@ Each run produces a LoRA adapter under `runs/<backbone>/<dataset>/<loss>/seed<se
 | File | Purpose |
 |------|---------|
 | `train.py` | Entry point. Trains a single grid cell and saves the adapter + tokenizer + local logs. |
-| `model_utils.py` | Loads the 4-bit base model (NF4 QLoRA) on the single visible GPU and wraps it with LoRA. |
+| `model_utils.py` | Loads the 4-bit base model (NF4 QLoRA) on one GPU or balances it across two visible GPUs, then wraps it with LoRA. |
 | `loss.py` | `ce` (built-in cross-entropy) and `proposed` (CE + ramped, clipped Dirichlet expert-diversity penalty on router probabilities). |
 | `logger.py` | Local CSV/JSON logger (replaces WandB). Writes `metrics.csv`, `metrics.jsonl`, `run_meta.json`. |
 | `run.sh` | Launch a single cell or pack the full grid across GPUs. |
@@ -27,27 +27,118 @@ Each run produces a LoRA adapter under `runs/<backbone>/<dataset>/<loss>/seed<se
 | `dataset_race_middle.py` | `ehovy/race` (middle) | Reading-comprehension MCQ, **max_seq_length=1024**. |
 | `dataset_race_high.py` | `ehovy/race` (high) | Reading-comprehension MCQ, **max_seq_length=1024**. |
 
-All knobs (LoRA rank, LR, seeds, sequence lengths, penalty schedule) live in
-`../experiment_config.json`.
+All training defaults (LoRA rank, learning rate, batch size, sequence lengths, and
+penalty schedule) live in `../experiment_config.json`. Command-line flags override
+the relevant setting for one run and are recorded in that run's metadata.
 
-## Commands
+## Running Fine-Tuning
+
+Run commands from this directory after activating the project environment:
 
 ```bash
-conda activate moe_diri
-
-# one cell (pin a GPU with CUDA_VISIBLE_DEVICES)
-CUDA_VISIBLE_DEVICES=0 python train.py --backbone qwen --dataset arc_easy --loss proposed --seed 40
-
-# or via the launcher
-./run.sh single qwen arc_easy proposed 40 0
-
-# DeepSeekMoE-16B (prefer a 24GB RTX 4090; NF4 QLoRA)
-./run.sh single deepseekmoe arc_easy proposed 40 0
-
-# full grid for a backbone, packed across 4 GPUs (98 cells)
-./run.sh grid qwen 4
-./run.sh grid deepseekmoe 1
+conda activate diri
+cd fine_tune
 ```
+
+One invocation of `train.py` trains exactly one experiment cell:
+
+```text
+backbone x dataset x loss condition x seed
+```
+
+Valid backbones, datasets, losses, and seeds are defined in
+`../experiment_config.json`. A cell saves its adapter and logs below
+`runs/<backbone>/<dataset>/<loss>/seed<seed>/`.
+
+### One GPU
+
+Use this when the selected model and settings fit on one GPU. `CUDA_VISIBLE_DEVICES`
+selects the physical GPU; inside the process it is exposed as `cuda:0`.
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python train.py \
+  --backbone qwen --dataset arc_easy --loss proposed --seed 40
+
+# Equivalent convenience launcher for a single-GPU cell.
+./run.sh single qwen arc_easy proposed 40 0
+```
+
+### Two GPUs for One Memory-Constrained Run
+
+`--model_parallel True` balances whole model layers across two visible GPUs in one
+Python process. It reduces per-GPU VRAM use; it is not DDP and does not duplicate the
+model on both cards. Use it for a DeepSeekMoE cell that does not fit on one RTX 4090.
+
+```bash
+CUDA_VISIBLE_DEVICES=0,1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+python train.py \
+  --backbone deepseekmoe --dataset math --loss proposed --seed 40 \
+  --model_parallel True
+```
+
+The run prints the balanced device map at startup. Do not use `run.sh grid` for this
+mode because that launcher starts independent, single-GPU processes.
+
+For current DeepSeek `proposed` runs, the hook-based router penalty disables
+activation checkpointing at model load so its gradients remain valid. This raises the
+memory requirement even when `training.gradient_checkpointing` is `true`, making the
+two-GPU model-parallel command the recommended DeepSeek path when one GPU OOMs.
+
+Start with a small isolated smoke test before a long run:
+
+```bash
+CUDA_VISIBLE_DEVICES=0,1 python train.py \
+  --backbone deepseekmoe --dataset math --loss proposed --seed 40 \
+  --model_parallel True --max_train_samples 8 \
+  --output_dir runs/deepseekmoe/math/proposed/seed40_mp_smoke
+```
+
+### Capping a Dataset
+
+`race_middle` and `race_high` use their full training splits by default. They are not
+limited to 3,000 examples in `experiment_config.json`; that file only assigns them a
+sequence length of 1024. Use `--max_train_samples` to take a reproducible,
+seed-shuffled subset. The cap changes the number of optimization and scheduler steps,
+so it is not the same as stopping an uncapped run early.
+
+```bash
+CUDA_VISIBLE_DEVICES=0,1 python train.py \
+  --backbone deepseekmoe --dataset race_middle --loss proposed --seed 40 \
+  --model_parallel True --max_train_samples 3000
+```
+
+The automatic output name adds `_max_train_samples3000`, preventing an accidental
+overwrite of the uncapped cell. Use `--output_dir` when you need a specific path.
+
+### Full Grid
+
+`run.sh grid` runs the 7 datasets x 2 losses x 7 seeds grid (98 cells) and keeps at
+most the requested number of independent jobs active. Every job must fit on one GPU.
+
+```bash
+./run.sh grid qwen 2
+```
+
+For a DeepSeek grid, use this launcher only after validating that each individual
+cell fits on one GPU. It cannot pass `--model_parallel` or `--max_train_samples` to
+the jobs; launch those cells with `train.py` directly.
+
+### Useful Per-Run Overrides
+
+```bash
+# Keep the same effective batch size while changing the physical batch.
+--batch_size 1 --gradient_accumulation_steps 4
+
+# Override the learning-rate recipe for this run only.
+--learning_rate 1e-4 --router_lr_multiplier 0.1
+
+# Use a separate adapter/log directory.
+--output_dir runs/deepseekmoe/math/proposed/seed40_trial
+```
+
+Avoid starting two processes with the same automatic output directory. They would
+write the same adapter and log files. Check GPU availability with `nvidia-smi` before
+launching a memory-heavy run.
 
 ## Output of one run
 

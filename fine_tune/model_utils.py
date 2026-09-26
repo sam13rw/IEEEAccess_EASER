@@ -1,7 +1,7 @@
 """Model + tokenizer loading utilities for fine-tuning (QLoRA 4-bit + LoRA).
 
-Each training job is single-GPU: pin a GPU with CUDA_VISIBLE_DEVICES before launch
-so several jobs can run in parallel, one per GPU.
+Training normally uses one visible GPU. Set ``model_parallel=True`` with two visible
+GPUs to balance whole decoder layers across them in a single training process.
 """
 from __future__ import annotations
 
@@ -60,8 +60,9 @@ def load_base_model(
     gradient_checkpointing: bool = True,
     for_training: bool = True,
     router_aux_loss_coef: float = 0.0,
+    model_parallel: bool = False,
 ):
-    """Load the base MoE model in 4-bit on the single visible GPU.
+    """Load the base MoE model in 4-bit on one or two visible GPUs.
 
     router_aux_loss_coef controls the model's *inherent* MoE load-balancing loss:
       - 0.0 (default): disabled, so only our Di-Pen / CE objective drives training.
@@ -76,6 +77,18 @@ def load_base_model(
     `add_lora` does not re-enable checkpointing after DeepSeek proposed-loss runs
     force it off (hook-captured gate logits must remain in the autograd graph).
     """
+    if model_parallel:
+        if not torch.cuda.is_available():
+            raise RuntimeError("--model_parallel requires CUDA.")
+        if torch.cuda.device_count() < 2:
+            raise RuntimeError(
+                "--model_parallel requires two visible GPUs. Launch with "
+                "CUDA_VISIBLE_DEVICES=0,1."
+            )
+        device_map = "balanced"
+    else:
+        device_map = {"": 0}
+
     want_router_logits = bool(enable_router_logits) or float(router_aux_loss_coef) > 0.0
     config = AutoConfig.from_pretrained(model_name, trust_remote_code=True)
     if getattr(config, "model_type", None) == "deepseek":
@@ -95,7 +108,7 @@ def load_base_model(
             quantization_config=_quant_config(),
             torch_dtype=torch.bfloat16,
             trust_remote_code=True,
-            device_map={"": 0},
+            device_map=device_map,
             config=config,
             attn_implementation="sdpa",
         )
@@ -110,7 +123,7 @@ def load_base_model(
             quantization_config=_quant_config(),
             torch_dtype=torch.bfloat16,
             trust_remote_code=True,
-            device_map={"": 0},
+            device_map=device_map,
             config=config,
         )
 
@@ -121,6 +134,8 @@ def load_base_model(
 
     # DeepSeek MoEGate -> inner Linear so LoRA target "gate_linear" and router hooks work.
     n_gates = linearize_deepseek_moe_gates(model)
+    if model_parallel:
+        print("Model-parallel device map: {}".format(getattr(model, "hf_device_map", {})))
     use_gc = bool(gradient_checkpointing)
     if n_gates:
         print("Linearized {} DeepSeek MoEGate modules for LoRA/router hooks.".format(n_gates))

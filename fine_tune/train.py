@@ -1,7 +1,9 @@
 """Fine-tune one MoE backbone on one dataset, with one loss condition and one seed.
 
 This is the atomic unit of the experiment grid. Launch many of these in parallel,
-one per GPU, via CUDA_VISIBLE_DEVICES (see run.sh).
+one per GPU, via CUDA_VISIBLE_DEVICES (see run.sh). For a memory-constrained
+DeepSeek run, one process can balance the model across two visible GPUs with
+--model_parallel True.
 
 Example:
     CUDA_VISIBLE_DEVICES=0 python train.py \
@@ -84,6 +86,7 @@ def main(
     batch_size: int = None,
     gradient_accumulation_steps: int = None,
     gradient_checkpointing: bool = None,
+    model_parallel: bool = False,
 ):
     """Fine-tune a MoE backbone on one dataset (one grid cell).
 
@@ -150,6 +153,9 @@ def main(
                               testing at your validated batch_size/grad_accum combo
                               before committing to a long run (may not fit in the
                               freed-up headroom at seq_len=1024).
+        model_parallel:        Balance the quantized model across two visible GPUs
+                              in one process. Use ``CUDA_VISIBLE_DEVICES=0,1``;
+                              this is model parallelism for memory relief, not DDP.
         w_dir_base:           Override proposed_loss.w_dir_base from experiment_config.json
                               (only used when --loss proposed). This is the base weight on
                               the Dirichlet penalty term before the ramp is applied. Ignored
@@ -245,6 +251,7 @@ def main(
             "dataset": dataset, "loss": loss, "seed": seed,
             "max_seq_length": max_seq_length,
             "router_aux_loss_coef": float(router_aux_loss_coef),
+            "model_parallel": bool(model_parallel),
             "loss_cfg": loss_cfg if use_custom else None,
             "training": tcfg,
         },
@@ -258,6 +265,7 @@ def main(
         gradient_checkpointing=bool(tcfg["gradient_checkpointing"]),
         for_training=True,
         router_aux_loss_coef=float(router_aux_loss_coef),
+        model_parallel=bool(model_parallel),
     )
     model = add_lora(model, tcfg["lora"], gradient_checkpointing=bool(tcfg["gradient_checkpointing"]))
 
@@ -346,7 +354,9 @@ def main(
             optimizer, num_warmup_steps=int(tcfg["warmup_steps"]), num_training_steps=total_steps
         )
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    # Inputs must start on the embedding device; Accelerate dispatch hooks move
+    # activations between the layer shards in model-parallel mode.
+    device = model.get_input_embeddings().weight.device
     logging_steps = int(tcfg.get("logging_steps", 25))
 
     model.train()
