@@ -1,7 +1,7 @@
 # MoE Fine-tuning + Generalization Evaluation
 
-Parameter-efficient (QLoRA) fine-tuning of Mixture-of-Experts LLMs with an optional
-**Dirichlet expert-diversity penalty**, and a custom evaluation pipeline that measures
+Parameter-efficient (QLoRA) fine-tuning of Mixture-of-Experts LLMs with shared
+**Switch-style** and proposed **Dirichlet** objectives, plus an evaluation pipeline that measures
 accuracy, calibration, and router behavior — with a focus on **generalization** (how a
 model fine-tuned on one dataset performs on a related, held-out dataset).
 
@@ -22,11 +22,12 @@ Three MoE backbones (`Qwen/Qwen1.5-MoE-A2.7B-Chat`,
 `huihui-ai/Huihui-MoE-12B-A4B-abliterated`, and
 `deepseek-ai/deepseek-moe-16b-base`) are fine-tuned on **7 datasets**
 (MATH, BoolQ, OpenBookQA, RACE-middle, RACE-high, ARC-Easy, ARC-Challenge) under
-**2 loss conditions** (`ce` = cross-entropy only, `proposed` = CE + Dirichlet penalty),
+**3 loss conditions** (`ce` = cross-entropy only, `switch` = CE + shared top-k
+load-balancing loss, `proposed` = CE + Dirichlet penalty),
 each repeated over **7 seeds**. Models are then evaluated on the **9 (fine-tune → eval)
 pairs** below plus the **base (un-fine-tuned) backbone** on all 5 eval datasets, with
 deterministic decoding. We report % correct, ECE, and Brier (each with bootstrap CIs),
-plus per-layer router entropy and coefficient-of-variation captured during eval.
+plus soft and hard per-layer router behavior captured during eval.
 
 | Fine-tune dataset | Eval dataset(s)               | Framing                         |
 |-------------------|-------------------------------|---------------------------------|
@@ -58,7 +59,7 @@ conda activate moe_diri
 ```bash
 conda activate moe_diri
 
-# 1) Fine-tune the full grid for a backbone (98 cells: 7 datasets x 2 losses x 7 seeds)
+# 1) Fine-tune the full grid for a backbone (147 cells: 7 datasets x 3 losses x 7 seeds)
 cd fine_tune
 ./run.sh grid qwen 4          # 4 = number of GPUs to pack jobs onto
 cd ..
@@ -66,7 +67,7 @@ cd ..
 # 2) Evaluate base backbone + all fine-tuned cells
 cd eval
 ./run_eval.sh base qwen 4     # retention baseline (5 cells)
-./run_eval.sh grid qwen 4     # 126 cells: 9 pairs x 2 losses x 7 seeds
+./run_eval.sh grid qwen 4     # 189 cells: 9 pairs x 3 losses x 7 seeds
 
 # 3) Aggregate -> tables, significance tests, router heatmaps
 python analyze.py
