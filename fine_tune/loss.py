@@ -1,7 +1,8 @@
 """Loss functions for fine-tuning.
 
-Two conditions:
+Three conditions:
   - "ce"       : plain cross-entropy language-modeling loss (the model's built-in loss).
+  - "switch"   : CE + a shared top-k Switch-style load-balancing objective.
   - "proposed" : CE + a Dirichlet-style expert-diversity penalty on the MoE router
                  probabilities, linearly ramped over `ramp_steps` and weighted by
                  `w_dir_base`.
@@ -27,6 +28,87 @@ from moe_backbone_utils import is_router_gate_module, supports_output_router_log
 
 
 _WARNED = {"no_router": False, "detached_router": False, "alpha_lt_k": False}
+
+
+def switch_load_balancing_loss(
+    router_logits,
+    top_k: int,
+    attention_mask: Optional[torch.Tensor] = None,
+) -> torch.Tensor:
+    """Return the raw shared top-k Switch loss, averaged over non-empty layers.
+
+    For each layer, with ``N`` routed experts and ``T`` valid tokens:
+
+      f_i = sum_t 1[i in topk(t)] / (T * K)
+      P_i = sum_t softmax(logits[t])_i / T
+      L_layer = N * sum_i f_i * P_i
+
+    Probabilities and the loss are computed in float32. Hard top-k frequencies
+    are detached by construction; gradients flow only through ``P_i``.
+    """
+    if isinstance(router_logits, torch.Tensor):
+        layers = [router_logits]
+    elif isinstance(router_logits, (list, tuple)):
+        layers = [x for x in router_logits if x is not None]
+    else:
+        raise TypeError("router_logits must be a Tensor or a list/tuple of Tensors")
+    if not layers:
+        raise RuntimeError("Switch loss received no router logits")
+
+    k_select = int(top_k)
+    flat_mask = attention_mask.reshape(-1).bool() if attention_mask is not None else None
+    layer_losses = []
+    detached_layers = []
+
+    for layer_idx, logits in enumerate(layers):
+        if not isinstance(logits, torch.Tensor):
+            raise TypeError("router_logits[{}] is not a Tensor".format(layer_idx))
+        if logits.ndim < 2:
+            raise ValueError(
+                "router_logits[{}] must have at least 2 dimensions, got {}".format(
+                    layer_idx, tuple(logits.shape)
+                )
+            )
+        num_experts = int(logits.shape[-1])
+        if k_select < 1 or k_select > num_experts:
+            raise ValueError(
+                "top_k must satisfy 1 <= K <= N; got K={} and N={} at layer {}".format(
+                    k_select, num_experts, layer_idx
+                )
+            )
+
+        flat_logits = logits.float().reshape(-1, num_experts)
+        if flat_mask is not None and flat_mask.numel() == flat_logits.shape[0]:
+            flat_logits = flat_logits[flat_mask.to(flat_logits.device)]
+        if flat_logits.shape[0] == 0:
+            continue
+
+        if not logits.requires_grad:
+            detached_layers.append(layer_idx)
+        probs = F.softmax(flat_logits, dim=-1)
+        topk_idx = torch.topk(probs, k=k_select, dim=-1, sorted=False).indices
+        hard_counts = torch.zeros(
+            num_experts, dtype=torch.float32, device=probs.device
+        )
+        hard_counts.scatter_add_(
+            0,
+            topk_idx.reshape(-1),
+            torch.ones(topk_idx.numel(), dtype=torch.float32, device=probs.device),
+        )
+        token_count = flat_logits.shape[0]
+        f_i = (hard_counts / float(token_count * k_select)).detach()
+        p_i = probs.mean(dim=0)
+        layer_losses.append(float(num_experts) * torch.sum(f_i * p_i))
+
+    if not layer_losses:
+        raise RuntimeError("Switch loss had no valid non-padding router tokens")
+    if torch.is_grad_enabled() and detached_layers:
+        raise RuntimeError(
+            "Switch router logits are detached at layer(s) {} and cannot provide "
+            "gradients; use non-reentrant checkpointing or disable checkpointing for "
+            "hook capture".format(detached_layers)
+        )
+    return torch.stack(layer_losses).mean()
 
 
 def _dirichlet_penalty_raw(
@@ -123,12 +205,12 @@ class _RouterLogitsHookCapture:
 def compute_loss(
     model,
     batch: dict,
-    use_custom: bool,
+    mode: str,
     loss_cfg: dict,
     global_step: int,
     attention_mask: Optional[torch.Tensor] = None,
 ) -> Tuple[torch.Tensor, torch.Tensor, Optional[torch.Tensor]]:
-    """Returns (total_loss, ce_loss, penalty_loss_or_None).
+    """Returns ``(total_loss, ce_loss, raw_auxiliary_loss_or_None)``.
 
     `attention_mask` (the [B, T] real-vs-padding mask fed to the model) is used to
     drop padded positions from the Dirichlet penalty. The router fires on every
@@ -136,14 +218,17 @@ def compute_loss(
     are architecture-dependent noise, not real routing decisions) dilute/contaminate
     the penalty signal. If not passed explicitly, falls back to batch["attention_mask"].
     """
+    if mode not in ("ce", "switch", "proposed"):
+        raise ValueError("unknown loss mode: {}".format(mode))
+    needs_router = mode in ("switch", "proposed")
     capture = None
-    if use_custom:
+    if needs_router:
         # Prefer native router_logits when the backbone supports them; otherwise the
         # hook capture below fills in (DeepSeek after MoEGate linearization).
         capture = _RouterLogitsHookCapture(model)
 
     try:
-        if use_custom and supports_output_router_logits(model):
+        if needs_router and supports_output_router_logits(model):
             outputs = model(**batch, output_router_logits=True)
         else:
             outputs = model(**batch)
@@ -153,13 +238,17 @@ def compute_loss(
             capture.close()
 
     ce_loss = outputs.loss
-    if not use_custom:
+    if mode == "ce":
         return ce_loss, ce_loss, None
 
     router_logits = _router_logits_from_output(outputs)
     if not router_logits and hooked:
         router_logits = hooked
     if not router_logits:
+        if mode == "switch":
+            raise RuntimeError(
+                "Switch loss captured no router logits; refusing to continue as CE-only"
+            )
         if not _WARNED["no_router"]:
             print("WARNING: no router_logits exposed by model; proposed penalty is INACTIVE.")
             _WARNED["no_router"] = True
@@ -168,14 +257,51 @@ def compute_loss(
     # Guard against the silent failure mode where router_logits are detached from the
     # autograd graph (e.g. reentrant gradient checkpointing): the penalty would then
     # contribute ZERO gradient and 'proposed' would be identical to 'ce'.
-    if torch.is_grad_enabled() and not any(getattr(x, "requires_grad", False) for x in router_logits):
-        if not _WARNED["detached_router"]:
+    if torch.is_grad_enabled():
+        if mode == "switch" and not all(
+            getattr(x, "requires_grad", False) for x in router_logits
+        ):
+            raise RuntimeError(
+                "Switch router logits are detached; refusing a zero-gradient Switch loss. "
+                "Use non-reentrant checkpointing or disable checkpointing for DeepSeek hooks."
+            )
+        if (
+            mode == "proposed"
+            and not any(getattr(x, "requires_grad", False) for x in router_logits)
+            and not _WARNED["detached_router"]
+        ):
             print(
                 "WARNING: router_logits do not require grad; proposed penalty gradient is "
                 "ZERO (proposed == ce). Enable non-reentrant gradient checkpointing "
                 "(use_reentrant=False)."
             )
             _WARNED["detached_router"] = True
+
+    mask = attention_mask if attention_mask is not None else batch.get("attention_mask")
+    if mode == "switch":
+        expected_num_layers = loss_cfg.get("num_moe_layers")
+        if expected_num_layers is not None and len(router_logits) != int(expected_num_layers):
+            raise RuntimeError(
+                "Switch MoE-layer mismatch: configured {} layers, captured {}".format(
+                    expected_num_layers, len(router_logits)
+                )
+            )
+        raw_switch = switch_load_balancing_loss(
+            router_logits,
+            top_k=int(loss_cfg["top_k"]),
+            attention_mask=mask,
+        )
+        expected_num_experts = loss_cfg.get("num_experts")
+        if expected_num_experts is not None:
+            observed = {int(x.shape[-1]) for x in router_logits}
+            if observed != {int(expected_num_experts)}:
+                raise RuntimeError(
+                    "Switch routed-expert mismatch: configured N={}, observed N={} in router "
+                    "logits".format(expected_num_experts, sorted(observed))
+                )
+        weighted = float(loss_cfg["lambda_switch"]) * raw_switch
+        total = ce_loss + weighted.to(ce_loss.dtype)
+        return total, ce_loss, raw_switch.detach()
 
     alpha = float(loss_cfg["alpha"])
     w_dir_base = float(loss_cfg["w_dir_base"])
@@ -186,7 +312,6 @@ def compute_loss(
     ramp = min(1.0, global_step / float(ramp_steps)) if ramp_steps > 0 else 1.0
     w_dir = w_dir_base * ramp
 
-    mask = attention_mask if attention_mask is not None else batch.get("attention_mask")
     flat_mask = mask.reshape(-1).bool() if mask is not None else None
 
     layer_pens = []
@@ -213,10 +338,7 @@ def compute_loss(
         pen = dirichlet_penalty_from_probs(probs, alpha, normalize=normalize)
         if torch.isnan(pen) or torch.isinf(pen):
             continue
-        # Model-parallel runs can place router layers on both GPUs. Move each
-        # scalar penalty to the CE-loss device before reducing, preserving its
-        # autograd connection back to the router on its original device.
-        layer_pens.append(torch.clamp(pen, max=clip).to(ce_loss.device))
+        layer_pens.append(torch.clamp(pen, max=clip))
 
     if not layer_pens:
         return ce_loss, ce_loss, None

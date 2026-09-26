@@ -49,6 +49,10 @@ class LocalLogger:
             self.meta["summary"] = summary
         self._flush_meta()
 
+    def update_meta(self, values: Dict) -> None:
+        self.meta.update(values)
+        self._flush_meta()
+
     def _flush_meta(self) -> None:
         with open(self.meta_path, "w") as f:
             json.dump(self.meta, f, indent=2)

@@ -6,7 +6,7 @@
 #       e.g. ./run.sh single qwen arc_easy proposed 40 0
 #
 #   ./run.sh grid <backbone> [num_gpus]
-#       Launches the FULL grid (7 datasets x 2 losses x 7 seeds = 98 jobs) for one
+#       Launches the FULL grid (7 datasets x 3 losses x 7 seeds = 147 jobs) for one
 #       backbone, packing them across GPUs (default 4), one job per GPU at a time.
 #
 # NOTE: arrays below mirror experiment_config.json. Keep them in sync if you edit the JSON.
@@ -15,7 +15,7 @@ set -u
 export TOKENIZERS_PARALLELISM=false
 
 DATASETS=(math boolq openbookqa race_middle race_high arc_easy arc_challenge)
-LOSSES=(ce proposed)
+LOSSES=(ce switch proposed)
 SEEDS=(40 41 42 43 44 45 46)
 
 print_usage() {
