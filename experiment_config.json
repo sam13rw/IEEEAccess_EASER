@@ -1,0 +1,228 @@
+{
+  "description": "Single source of truth for the MoE fine-tuning + generalization study (fine_tune/ and eval/). One training recipe per backbone, shared by every loss condition; only the regulariser weight is selected, on validation data.",
+  "backbones": {
+    "qwen": {
+      "model_name": "Qwen/Qwen1.5-MoE-A2.7B-Chat",
+      "num_experts": 60,
+      "num_experts_per_tok": 4,
+      "num_moe_layers": 24,
+      "batch_size": 8,
+      "gradient_accumulation_steps": 1,
+      "gradient_checkpointing": true,
+      "_note": "60 routed experts, top-4, norm_topk_prob=false, 1 shared expert (not in router logits).",
+      "micro_batch_overrides": {
+        "race_high": {
+          "batch_size": 4,
+          "gradient_accumulation_steps": 2
+        }
+      },
+      "_micro_batch_note": "race_high at micro-batch 8 runs out of memory in the fp32 logits (8 x ~1000 tokens x 152k vocabulary); 4 x 2 keeps the effective batch of 8, and the usage window doubles to 16 micro-batches so it spans the same 64 sequences."
+    },
+    "deepseekmoe": {
+      "model_name": "deepseek-ai/deepseek-moe-16b-base",
+      "num_experts": 64,
+      "num_experts_per_tok": 6,
+      "num_moe_layers": 27,
+      "batch_size": 4,
+      "gradient_accumulation_steps": 2,
+      "gradient_checkpointing": true,
+      "_note": "28 layers, first_k_dense_replace=1 => 27 MoE layers; 64 routed + 2 shared experts, top-6, norm_topk_prob=false. MoEGate linearized at load; router logits captured by hooks (compatible with non-reentrant checkpointing). Effective batch 8 (4 x 2) to match Qwen."
+    }
+  },
+  "seeds": [
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "selection_seed": 100,
+  "losses": [
+    "ce",
+    "switch",
+    "dipen_uniform",
+    "dipen_anchor",
+    "dipen_token"
+  ],
+  "final_losses": [
+    "ce",
+    "switch",
+    "dipen_anchor"
+  ],
+  "proposed_variant": "dipen_anchor",
+  "_proposed_variant_note": "Chosen from the ARC smoke test (eval/analysis/smoke_selected, seeds 40-42): dipen_anchor was the only variant best on accuracy, ECE and Brier in a pair (arc_easy -> arc_challenge). final_losses = ce, switch, dipen_anchor.",
+  "fine_tune_datasets": [
+    "math",
+    "boolq",
+    "openbookqa",
+    "race_middle",
+    "race_high",
+    "arc_easy",
+    "arc_challenge"
+  ],
+  "eval_datasets": [
+    "gsm8k",
+    "race_middle",
+    "race_high",
+    "arc_easy",
+    "arc_challenge"
+  ],
+  "pairing": {
+    "math": [
+      "gsm8k"
+    ],
+    "boolq": [
+      "race_middle",
+      "race_high"
+    ],
+    "openbookqa": [
+      "arc_easy",
+      "arc_challenge"
+    ],
+    "race_middle": [
+      "race_high"
+    ],
+    "race_high": [
+      "race_middle"
+    ],
+    "arc_easy": [
+      "arc_challenge"
+    ],
+    "arc_challenge": [
+      "arc_easy"
+    ]
+  },
+  "same_family": {
+    "race_middle": "race_high",
+    "race_high": "race_middle",
+    "arc_easy": "arc_challenge",
+    "arc_challenge": "arc_easy"
+  },
+  "splits": {
+    "split_seed": 2026,
+    "val_max": 500,
+    "carve_val_frac": 0.2,
+    "_note": "val = official validation split (ARC, RACE, OpenBookQA, BoolQ) capped at val_max rows, or a fixed slice carved from train (MATH, GSM8K). Train = remaining train rows capped at max_train_samples. All subsampling uses split_seed, never the training seed. Definitions are frozen in splits/<dataset>.json."
+  },
+  "training": {
+    "lora": {
+      "r": 32,
+      "alpha": 64,
+      "dropout": 0.1,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj",
+        "gate"
+      ],
+      "exclude_routed_experts": true,
+      "_note": "LoRA on attention, shared experts, dense MLPs and the router; routed-expert FFNs stay frozen. Measured on Qwen/ARC-Easy (batch 8, 4090): 8.5 s/step with routed-expert LoRA vs 4.9 s/step without (checkpointing on); the routed experts account for 4320 of the LoRA modules. Freezing them also isolates routing changes from expert drift."
+    },
+    "learning_rate": 0.0001,
+    "router_lr_multiplier": 0.1,
+    "lr_scheduler": "cosine",
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "num_epochs": 1,
+    "max_train_samples": 3000,
+    "logging_steps": 10,
+    "max_seq_length_default": 512,
+    "max_seq_length_overrides": {
+      "race_middle": 1024,
+      "race_high": 1024
+    },
+    "native_router_aux_loss_coef": 0.0,
+    "quantization": "nf4-4bit",
+    "compute_dtype": "bfloat16",
+    "padding": "dynamic (per batch)",
+    "upcast_fp32": false,
+    "fast_moe": true,
+    "_speed_note": "fast_moe: frozen NF4 routed experts run as stacked blocked bmm (fast_moe.py), requires exclude_routed_experts. upcast_fp32=false keeps frozen non-quantized weights in bf16. Measured on .150: Qwen ARC-C run 710 s -> 130 s; metrics within one question."
+  },
+  "router_regularizer": {
+    "usage_window": 8,
+    "ramp_frac": 0.2,
+    "_note": "usage_window: number of microbatches (current + 7 detached) in the shared usage estimator used by switch and Di-Pen batch modes. ramp_frac: Di-Pen weight ramps linearly to lambda_base over this fraction of the run's optimizer steps."
+  },
+  "dipen": {
+    "alpha": 70.0,
+    "token_smoothing": 0.01,
+    "anchor_max_batches": 200,
+    "_note": "Matched-total Dirichlet KL; alpha is the prior concentration (stiffness). Anchor prior m_l = base-model mean routing on the fine-tune train rows (adapter disabled), cached in fine_tune/runs/priors."
+  },
+  "switch": {
+    "_note": "Top-K extension of Switch load balancing; no capacity limit, no token dropping; complete routed softmax; native aux loss 0."
+  },
+  "selection": {
+    "rule": "max transfer-val accuracy; configs within tolerance_pp of the best are tied and the lowest transfer-val ECE wins",
+    "tolerance_pp": 0.5,
+    "grids": {
+      "ce": [
+        null
+      ],
+      "switch": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "dipen_uniform": [
+        0.0001,
+        0.001,
+        0.01
+      ],
+      "dipen_anchor": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "dipen_token": [
+        0.0001,
+        0.001,
+        0.01
+      ]
+    },
+    "_grid_note": "Values are lambda_switch for switch and lambda_base for dipen_*. Near balance the matched-total KL has curvature alpha^2 psi'(alpha/N) ~ 6.5e3 per usage coordinate versus ~N = 60 for Switch, so lambda_dipen ~ lambda_sw / 100 gives an equal local restoring force."
+  },
+  "evaluation": {
+    "decoding": "greedy",
+    "decoding_seed": 1234,
+    "ece_bins": 15,
+    "bootstrap_samples": 1000,
+    "bootstrap_ci": 0.95,
+    "gsm8k_max_new_tokens": 512,
+    "mcq_batch_size": {
+      "default": 8,
+      "race_middle": 4,
+      "race_high": 4
+    },
+    "router_stats_max_examples": 1000,
+    "router_stats_batch_size": 16,
+    "gsm8k_batch_size": 32,
+    "_gsm8k_note": "Batched greedy generation (left padding). Batch 32 changes a few answers through bf16 padding effects (64-question check: 44 vs 45 correct at batch 1); accepted for the ~8x speedup.",
+    "retention_batch_size": 32,
+    "_retention_note": "Retention benchmarks (MMLU, HellaSwag, WinoGrande): batch 32, one eval process per GPU (two per GPU ran out of memory on DeepSeek: ~16 GB peak per process on long MMLU prompts). Same settings for base and every run."
+  },
+  "statistics": {
+    "n_seeds": 5,
+    "primary_metric": "accuracy",
+    "secondary_metrics": [
+      "ece",
+      "brier"
+    ],
+    "comparisons": [
+      [
+        "proposed",
+        "ce"
+      ],
+      [
+        "proposed",
+        "switch"
+      ]
+    ],
+    "_note": "Per cell: mean +/- SD over 5 seeds (a two-sided Wilcoxon over 5 seeds cannot reach p<0.05, minimum 0.0625). Inference: example-level paired bootstrap per cell, and a pair-level Wilcoxon over the 9 fine-tune->eval pairs on seed-averaged differences, Holm-corrected across metrics and comparisons."
+  }
+}

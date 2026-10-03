@@ -1,0 +1,36 @@
+name: diri
+channels:
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - torch==2.5.1+cu121
+      - torchvision==0.20.1+cu121
+      - torchaudio==2.5.1+cu121
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - transformers==4.55.4
+      - tokenizers==0.21.4
+      - datasets==4.0.0
+      - accelerate==1.10.1
+      - peft==0.18.0
+      - bitsandbytes==0.47.0
+      - safetensors==0.6.2
+      - sentencepiece==0.2.1
+      - einops==0.8.1
+      - tiktoken==0.11.0
+      - blobfile==3.0.0
+      - numpy==2.1.2
+      - pandas==2.3.2
+      - scipy==1.15.3
+      - scikit-learn==1.7.1
+      - matplotlib==3.9.2
+      - tqdm==4.67.1
+      - rich==14.0.0
+      - fire==0.7.0
+      - huggingface-hub==0.34.4
+      - hf-xet==1.1.9
+# Notes:
+# - flash-attn is intentionally omitted (needs a long CUDA build). The code runs without it.
+#   To enable it later: pip install flash-attn==2.8.3 --no-build-isolation
+# - WandB is intentionally NOT included: this scheme logs locally (CSV/JSON) instead.

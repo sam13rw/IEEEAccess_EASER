@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+build.out
+missfont.log
+fine_tune/runs/**/adapter_model.safetensors
+fine_tune/runs/**/*.bin
+logs/
+results_debug/

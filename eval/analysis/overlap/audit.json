@@ -1,0 +1,980 @@
+[
+ {
+  "reference": "arc_challenge:train",
+  "evaluated": "arc_challenge:val",
+  "items": [
+   {
+    "row": 92,
+    "ref_row": 1117,
+    "containment": 0.938,
+    "stem_containment": 1.0,
+    "options_shared": 2,
+    "n_options": 4,
+    "category": "duplicate",
+    "reviewed": "duplicate",
+    "review_note": "",
+    "eval_stem": "Screech owls have two color variations: red and grey. What advantage does the grey screech owl have over the red screech owl in a habitat that is made up of trees with dark-colored bark?",
+    "eval_options": [
+     "nesting",
+     "feeding",
+     "breeding",
+     "hiding"
+    ],
+    "ref_stem": "Screech owls have two color variations-red and grey. What advantage does the grey screech owl have over the red screech owl in a habitat that is made up of trees with dark-colored bark?",
+    "ref_options": [
+     "nesting",
+     "feeding",
+     "reproduction",
+     "camouflage"
+    ]
+   }
+  ],
+  "passages": []
+ },
+ {
+  "reference": "arc_challenge:train",
+  "evaluated": "arc_easy:test",
+  "items": [
+   {
+    "row": 80,
+    "ref_row": 435,
+    "containment": 0.538,
+    "stem_containment": 0.0,
+    "options_shared": 4,
+    "n_options": 4,
+    "category": "partial",
+    "reviewed": "partial",
+    "review_note": "",
+    "eval_stem": "The cycle of night and day on Earth is a result of",
+    "eval_options": [
+     "the Moon revolving around Earth.",
+     "Earth revolving around the Sun.",
+     "the Moon rotating on its axis.",
+     "Earth rotating on its axis."
+    ],
+    "ref_stem": "The early Greeks are credited with many valid concepts in astronomy. Some of their theories were correct; some were later proven incorrect. One theory was that Earth was the center of the universe and that other planets circled Earth. The Greeks thought Earth did not move because its movement was not obvious from the surface of the planet. The Greeks also believed that an invisible sphere surrounding our planet contained the stars. This sphere rotated, explaining the apparent movement of constellations over time. Which celestial motion is responsible for the phases of the moon?",
+    "ref_options": [
+     "the moon revolving around Earth",
+     "Earth revolving around the sun",
+     "the moon rotating on its axis",
+     "Earth rotating on its axis"
+    ]
+   },
+   {
+    "row": 179,
+    "ref_row": 982,
+    "containment": 0.734,
+    "stem_containment": 0.921,
+    "options_shared": 0,
+    "n_options": 4,
+    "category": "shared template",
+    "reviewed": "shared template",
+    "review_note": "",
+    "eval_stem": "Use the information to answer the question. Over the last 150 years, the use of fossil fuels has increased, resulting in more carbon dioxide and other greenhouse gases in the atmosphere. Some scientists think that these atmospheric gases will result in global warming. Scientists have recorded data on global temperature changes and have predicted possible changes in sea level that may affect Maryland residents. Which action helps reduce global warming?",
+    "eval_options": [
+     "developing highways",
+     "driving large vehicles",
+     "using renewable power sources",
+     "using electricity from coal burning power plants"
+    ],
+    "ref_stem": "Use the information to answer the question. Over the last 150 years, the use of fossil fuels has increased, resulting in more carbon dioxide and other greenhouse gases in the atmosphere. Some scientists think that these atmospheric gases will result in global warming. Scientists have recorded data on global temperature changes and have predicted possible changes in sea level that may affect Maryland residents. Which result of global warming will most negatively affect coastal residents in Maryland?",
+    "ref_options": [
+     "loss of shore land",
+     "erosion of mountains",
+     "decrease in average temperature",
+     "increase in the size of the polar ice caps"
+    ]
+   },
+   {
+    "row": 1754,
+    "ref_row": 982,
+    "containment": 0.648,
+    "stem_containment": 0.77,
+    "options_shared": 0,
+    "n_options": 4,
+    "category": "shared template",
+    "reviewed": "shared template",
+    "review_note": "",
+    "eval_stem": "Use the information to answer the question. Over the last 150 years, the use of fossil fuels has increased, resulting in more carbon dioxide and other greenhouse gases in the atmosphere. Some scientists think that these atmospheric gases will result in global warming. Scientists have recorded data on global temperature changes and have predicted possible changes in sea level that may affect Maryland residents. Using fossil fuels in the United States will most likely contribute to rising sea levels globally by",
+    "eval_options": [
+     "increasing oxygen levels",
+     "decreasing oxygen levels",
+     "increasing carbon dioxide levels",
+     "decreasing carbon dioxide levels"
+    ],
+    "ref_stem": "Use the information to answer the question. Over the last 150 years, the use of fossil fuels has increased, resulting in more carbon dioxide and other greenhouse gases in the atmosphere. Some scientists think that these atmospheric gases will result in global warming. Scientists have recorded data on global temperature changes and have predicted possible changes in sea level that may affect Maryland residents. Which result of global warming will most negatively affect coastal residents in Maryland?",
+    "ref_options": [
+     "loss of shore land",
+     "erosion of mountains",
+     "decrease in average temperature",
+     "increase in the size of the polar ice caps"
+    ]
+   },
+   {
+    "row": 1771,
+    "ref_row": 435,
+    "containment": 0.5,
+    "stem_containment": 0.752,
+    "options_shared": 0,
+    "n_options": 4,
+    "category": "shared template",
+    "reviewed": "shared template",
+    "review_note": "",
+    "eval_stem": "The early Greeks are credited with many valid concepts in astronomy. Some of their theories were correct; some were later proven incorrect. One theory was that Earth was the center of the universe and that other planets circled Earth. The Greeks thought Earth did not move because its movement was not obvious from the surface of the planet. The Greeks also believed that an invisible sphere surrounding our planet contained the stars. This sphere rotated, explaining the apparent movement of constellations over time. Early Greeks also developed theories about the relationship between the moon and Earth. Why is the same side of the moon always visible from Earth?",
+    "eval_options": [
+     "The far side of the moon does not reflect sunlight.",
+     "The moon stays in one location while Earth revolves around it.",
+     "The period of rotation and the period of revolution for the moon are about the same.",
+     "The moon rotates clockwise on its axis while Earth rotates counterclockwise on its axis."
+    ],
+    "ref_stem": "The early Greeks are credited with many valid concepts in astronomy. Some of their theories were correct; some were later proven incorrect. One theory was that Earth was the center of the universe and that other planets circled Earth. The Greeks thought Earth did not move because its movement was not obvious from the surface of the planet. The Greeks also believed that an invisible sphere surrounding our planet contained the stars. This sphere rotated, explaining the apparent movement of constellations over time. Which celestial motion is responsible for the phases of the moon?",
+    "ref_options": [
+     "the moon revolving around Earth",
+     "Earth revolving around the sun",
+     "the moon rotating on its axis",
+     "Earth rotating on its axis"
+    ]
+   }
+  ],
+  "passages": []
+ },
+ {
+  "reference": "arc_challenge:train",
+  "evaluated": "arc_easy:val",
+  "items": [
+   {
+    "row": 175,
+    "ref_row": 112,
+    "containment": 0.667,
+    "stem_containment": 0.723,
+    "options_shared": 0,
+    "n_options": 4,
+    "category": "shared template",
+    "reviewed": "shared template",
+    "review_note": "",
+    "eval_stem": "A student is investigating changes in the states of matter. The student fills a graduated cylinder with 50 milliliters of packed snow. The graduated cylinder has a mass of 50 grams when empty and 95 grams when filled with the snow. During which process in the water cycle does snow fall to the ground?",
+    "eval_options": [
+     "classification",
+     "condensation",
+     "evaporation",
+     "precipitation"
+    ],
+    "ref_stem": "A student is investigating changes in the states of matter. The student fills a graduated cylinder with 50 milliliters of packed snow. The graduated cylinder has a mass of 50 grams when empty and 95 grams when filled with the snow. The packed snow changes to liquid water when the snow is put in a warm room. Which statement best describes this process?",
+    "ref_options": [
+     "Cooling causes the snow to melt.",
+     "Cooling causes the snow to freeze.",
+     "Heating causes the snow to freeze.",
+     "Heating causes the snow to melt."
+    ]
+   }
+  ],
+  "passages": []
+ },
+ {
+  "reference": "arc_challenge:val",
+  "evaluated": "arc_challenge:test",
+  "items": [
+   {
+    "row": 634,
+    "ref_row": 171,
+    "containment": 0.946,
+    "stem_containment": 1.0,
+    "options_shared": 2,
+    "n_options": 4,
+    "category": "duplicate",
+    "reviewed": "duplicate",
+    "review_note": "",
+    "eval_stem": "In Australia, mid-day temperatures can soar to over 110\u00b0F (43\u00b0C). In order to keep their bodies cool, kangaroos lick their arms, coating them with a thick layer of saliva. As the saliva evaporates, it acts as a cooling mechanism and lowers the kangaroo's body temperature. Which term best describes this activity?",
+    "eval_options": [
+     "natural selection",
+     "defense mechanism",
+     "structural adaptation",
+     "behavioral adaptation"
+    ],
+    "ref_stem": "In Australia, mid-day temperatures can soar to over 110\u00b0F (43\u00b0C). In order to keep their bodies cool, kangaroos lick their arms, coating them with a thick layer of saliva. As the saliva evaporates, it acts as a cooling mechanism and lowers the kangaroo's body temperature. Which term best describes this activity?",
+    "ref_options": [
+     "natural selection",
+     "defense mechanism",
+     "structural adaptations",
+     "behavioral adaptations"
+    ]
+   }
+  ],
+  "passages": []
+ },
+ {
+  "reference": "arc_easy:train",
+  "evaluated": "arc_challenge:val",
+  "items": [
+   {
+    "row": 132,
+    "ref_row": 2055,
+    "containment": 0.568,
+    "stem_containment": 0.808,
+    "options_shared": 0,
+    "n_options": 4,
+    "category": "shared template",
+    "reviewed": "shared template",
+    "review_note": "",
+    "eval_stem": "Students are learning about the natural resources in Maryland. One group of students researches information about renewable natural resources in the state. The other group researches information about nonrenewable natural resources in the state. The resources the students investigate include plants, animals, soil, minerals, water, coal, and oil. Which of the following human activities negatively affects a natural resource?",
+    "eval_options": [
+     "fishing in a lake",
+     "using water to produce electricity",
+     "planting native plants along a lakeshore",
+     "directing runoff from cropland into a lake"
+    ],
+    "ref_stem": "Students are learning about the natural resources in Maryland. One group of students researches information about renewable natural resources in the state. The other group researches information about nonrenewable natural resources in the state. The resources the students investigate include plants, animals, soil, minerals, water, coal, and oil. Which nonrenewable natural resource heats homes?",
+    "ref_options": [
+     "sunlight",
+     "aluminum",
+     "natural gas",
+     "ocean waves"
+    ]
+   }
+  ],
+  "passages": []
+ },
+ {
+  "reference": "arc_easy:train",
+  "evaluated": "arc_easy:val",
+  "items": [
+   {
+    "row": 36,
+    "ref_row": 1010,
+    "containment": 0.5,
+    "stem_containment": 0.0,
+    "options_shared": 4,
+    "n_options": 4,
+    "category": "partial",
+    "reviewed": "duplicate",
+    "review_note": "paraphrased stem, identical options",
+    "eval_stem": "Which word best describes the physical state of an ice cube?",
+    "eval_options": [
+     "gas",
+     "solid",
+     "liquid",
+     "plasma"
+    ],
+    "ref_stem": "When liquid water freezes, it forms ice. What is the physical state of an ice cube?",
+    "ref_options": [
+     "gas",
+     "solid",
+     "liquid",
+     "plasma"
+    ]
+   }
+  ],
+  "passages": []
+ },
+ {
+  "reference": "race_high:train",
+  "evaluated": "race_high:val",
+  "items": [],
+  "passages": [
+   {
+    "containment": 0.54,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "Early this morning, I got up to make cookies for my neighbor. But actually she hardly greeted me when we saw each other.\nLast Monday, she called the firefighters when my house began to fog up while I was out. Luckily, nothing serious had happened. When I thanked her and apologized for causing the trouble, she just asked if my cats were all right and stepped into her house. I felt strangely safe, knowing that even though we don't get along, she'd done the right thing. So, the yummy cookies.\nLast winter, my neighbor carelessly let it out that she was holding a _ towards me because of an incident we'd had four years ago. I had particularly apologized and asked if there was anything I could do to improve our relationship. She would not accept my apology.\nIt had taken me a lot of courage to apologize and ask that question. Her refusal to make amends   really saddened me. After that, I decided I'd just leave her be. So I was really scared she was going to refuse my offer again. I know some people have a hard time understanding how the possibility of rejection can make an adult so afraid, but that's just the way I felt.\nThen, I reminded myself of how good I had felt yesterday when I'd done some acts of kindness after telling myself: Feel the fear, and do it anyway! So I put the cookies on a beautiful plate, opened my apartment door--and there she was, standing in the hallway. But when she saw me, she went back inside. I went after her and quickly said, \"I'm sorry, I've got something for you! I just wanted to tell you how grateful I am that you were paying attention on Monday.\" When she heard me speaking, she turned around. As I held the plate towards her, her eyebrows winged up and she took the plate. I was so happy and excited.\nBack in my place, I did a \"happy dance\", because I had dared to be kind even though I hadn't been sure my kindness would be welcome. I do hope that our relationship will slowly get better. I know I was and still am biased   towards her at times, but even if we don't make amends, I want to be able to be kind without depending on other people's behaviors and reactions.",
+    "ref_passage": "Early this morning, I got up to make a batch of Rice Krispie Treats for my neighbor across the hall. She barely greets me when we see each other, and her sweet little boy, who's now four,  has picked up her mother's manner and will not talk to me, either.\nLast Monday, she had called the firefighters when a pan I'd forgotten on the stove caused my flat to fog up while I was out taking a walk. When I came home, the street in front of our apartment house was blocked by a police car, a fire truck and an ambulance! The instant I saw them, I remembered the pan! Luckily, nothing serious had happened, and all my neighbors agreed with the firefighter who said, \"It could have happened to anyone.\" When I thanked the neighbor who had called the firefighters-let's call her Ivy-and apologized for causing the trouble, she just asked if my cats were all right.When I said they were fine, she said, \"Well, that's ok then,\" and turned into her flat.l felt strangely safe, knowing that even though we don't get along, she'd done the right thing and didn't blame me.So, the Rice Krispie Treats.\nLast Christmas, my neighbor carelessly let it out that she was holding a grudge   towards me because of an incident we'd had four years ago.I had particularly apologized and asked if there was anything I could do to improve our relationship. She would not accept my apology.\nIt had taken me a lot of courage to apologize and ask that question instead of insisting that we both shared responsibility for what had happened.Her flat-out refusal to make amends  really shocked and saddened me.After that, I decided I'd just leave her be-a relationship takes two to work.So, you see, I was really scared she was going to refuse my offer again, leaving me standing on her doorstep, facing the closed door and holding my plate of treats. I know some people have a hard time understanding how the possibility of rejection can make an adult so afraid, but that's just the way I felt.\nThen, I reminded myself of how loving and good I had felt yesterday when I'd done some random acts of kindness (thanks to helpothers.org), after telling myself: Feet the fear,  and do it anyway! So I put the squares of Rice Krispie Treats on a beautiful plate, opened my apartment  door-and there she was, standing in the hallway.I smiled and said, \"Hi,\" but when she saw me, she turned on her heels and went back inside, even though she seemed to have just stepped out.I went after her, regardless, and quickly said, \"I'm sorry, I've got something for you ! I just wanted to tell you how grateful I am that you were paying attention on Monday.\" When she heard me speaking, she turned around. As I held the plate towards her, explaining these were very sweet American treats, and that she could just try and see whether she and her family would like them, her eyebrows winged up-and she took the plate.l was so happy and excited.We then talked a bit about how she'd become aware of the smoke in my flat, and parted ways.\nBack in my place, I did a \"happy dance\", because I had dared to be kind even though I hadn't been sure at all my kindness would be welcome.I do hope that our relationship will slowly get better; I know I was and still am biased towards her at times, but even if we don't make amends, I want to be able to be kind without depending on other people's behaviors and reactions ."
+   },
+   {
+    "containment": 0.676,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "Most city parks are places where you can escape from big,ugly structures of metal and stone.The Manhattan High Line is different.Raised 25 feet above the ground,this massive metal structure once supported a rail line.The line opened in 1934 but it was hardly used after the 1960s,and much of it was torn down.However,one stretch remained in a region of Manhattan.The railway structure was ugly and everyone knew that at some time,it would have to be removed.\nBut the High Line was not destroyed.In fact.now the old rail line serves as one of the most peaceful places in the city.The idea to change the rail line into a park came from Joshua David and Robert Hammond.In 1999,they attended a community meeting to decide the fate of the High Line.David and Hammond were the only people at the meeting interested in saving the historical structure. Later on,when they asked railway officials to take them up to look at the High Line,they saw a mile and a half of wild flowers growing in the middle of the city,and they realized that the High Line had potential to become a park.There was growing interest in improving urban centers,and so the project quickly gathered funds for construction.\nThe first section of the High Line opened in 2009 and immediately became popular with tourists and locals alike.Each part of the park has a different atmosphere.Some areas are like balconies with wonderful city views.Other sections have wide lawns and walkways planted with wild flowers.Only the final section remains the way it has been for the last fifty years--a railway line overgrown with weeds.",
+    "ref_passage": "Most city parks are places where you can escape from big, ugly structures of metal and stone. The Manhattan High Line is different. Raised 25 feet above the ground, this large metal structure once supported a rail line. The line opened in 1934 to bring trains directly into factories. It was hardly used after the 1960s, and much of it was torn down. However, one part remained in a region of Manhattan called Chelsea. Chelsea was becoming high-class as restaurants, art galleries and apartments were built, but the ugly railway structure remained as _ . Everyone knew that at some time, it would have to be removed.\nBut the High Line was not destroyed. In fact, now the old rail line serves as one of the most peaceful places in the city. It holds an elevated  park, with beautiful gardens and great views of the city. The idea to turn the rail line into a park came from Joshua David and Robert Hammond. In 1999, they attended a meeting to decide how to deal with the High Line. David and Hammond were the only people at the meeting interested in saving the historical structure. Later on, when they asked railway officials to take them up to look at the High Line, they saw a mile and a half of wild flowers growing in the middle of the city, and they realized that the High Line had potential  to become a park. There was growing interest in improving city centers, and so the project quickly developed and money for construction was easily collected.\nThe first section of the High Line opened in 2009 and immediately became popular with tourists and locals alike. Each part of the park has a different atmosphere. Some areas are like balconies  with wonderful city views. Where the rail line goes between buildings, trees are thickly planted. Other sections have wide lawns  and walkways planted with wild flowers. Only the final section remains the way it has been for the last fifty years."
+   },
+   {
+    "containment": 0.724,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "Who are these people rushing by you in the street? More than 215 million people now call America \"home'',but most of them can trace their families back to other parts of the world.If you look at the names on shop windows,you will see that Americans come from many different lands.The idea that these people,who once were strangers to the United States, have lost the customs and cultures of their original countries and have become \"American''is really not true. In fact,what exists in America is more often a kind of \"side-by-side'' living in which groups of people from other countries often have kept many of their customs and habits. They join the general American society only in certain areas of their lives--such as in schools,business,and sports-but they keep many of their own native customs and manners socially and at home.This living \"side-by-side\"has both advantages and disadvantages.Sometimes it may cause disagreements to develop between  groups whose ways of life are very different from one another.However, there are also great advantages that come from the variety of cultures brought by settlers from other lands.There is great freedom of choice among ideas and dress,food,and social customs in America.Everyone can find some part of his or her familiar world in the United States, in Churches,music,food,national groups,or newspapers.",
+    "ref_passage": "Who are these people rushing by you on the street? More than 250 million people now call America\" home\" , but most of them can trace their families back to other parts of the world. If you, look at the names on shop windows, you will see that Americans come from many different lands. The idea that these people, who once were strangers to the United States,have lost the customs and cultures of their original countries and have become \"Americans\"is really not true. In fact, what exists in America is - more often a kind of \" side - by - side\" living in which groups of people from other countries often have kept many of their own customs and habits. They join the general American society only in certain areas of their lives such as in schools,business,and sportsbut they keep many of their own native customs and manners socially and at home. This \" side - by - side\" living has both advantages and disadvantages. Sometimes it may cause disagreements to develop between groups whose ways of life are very different from one another. However, there are also great advantages that come from the variety of cultures brought by settlers from other lands. There is great freedom of choice among ideas ' dress, food, and social customs in America. Everyone can find some part of his or her own familiar world in the United States, in churches, music, food, national groups, or newspaper."
+   },
+   {
+    "containment": 0.977,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "We know the famous ones--the Thomas Edisons and the Alexander Graham Bells--but what about the less famous inventors? What about the people who invented the traffic light and the windshield wiper ? Shouldn't we know who they are?\nJoan Mclean thinks so.In fact,Mclean,a professor of physics at Mountain University in Range,feels so strongly about this matter that she's developed a course on the topic.In addition to learning\"who\"invented\"what\",however,Mclean also likes her students to learn the answers to the\"why''and''how\"questions.According to Mclean.\"When students learn the answers to these questions,they are better prepared to recognize opportunities for inventing and more motivated to give inventing a try.''\nHer students agree.One young man with a patent for an unbreakable umbrella is walking  proof of McLean's statement.\"If I had not heard the story of the windshield wiper's  invention,\"said Tommy Lee, a senior physics major,\"I never would have dreamed of turning  my bad experience during a rainstorm into something so constructive.\"Lee is currently  negotiating to sell his patent to an umbrella producer.\nSo,just what is the story behind the windshield wiper Well,Mary Anderson came up  with the idea in 1902 after a visit to New York City.The day was cold and stormy,but  Anderson still wanted to see the sights,so she jumped aboard a streetcar.Noticing that the driver was struggling to see through the snow covering the windshield,she found herself wondering why there couldn't be a built--in device for cleaning the window.Still wondering about this when she returned home to Birmingham,Alabama, Anderson started drafting out solutions.One of her ideas,a lever on the inside of a vehicle that would control an arm on the outside,became the first windshield wiper.\nToday we benefit from countless inventions and innovations.It's hard to imagine driving  without Garrett A.Morgan's traffic light.It's equally impossible to picture a world without  Katherine J.Blodgett's innovation that makes glass invisible.Can you picture life without  clear windows and eyeglasses?",
+    "ref_passage": "We know the famous ones--the Thomas Edisons and the Alexander Graham Bells --but what about the less famous inventors? What about the people who invented the traffic light and the windshield wiper    ?  Shouldn' t we know who they are?\nJoan Mclean thinks so. In fact, Mclean, a professor of physics at Mountain University in Range, feels so strongly about this matter that she' s developed a course on the topic.  In addition to learning \"who\" invented \"what\" , however, Mclean also likes her students to learn the answers to the \"why\" and \"how\" questions. According to Mclean, \"When students learn the answers to these questions, they are better prepared to recognize opportunities for inventing and more motivated to give inventing a try. \"\nHer students agree. One young man with a patent for an unbreakable umbrella is walking proof of McLean's statement.  \"If I had not heard the story of the windshield wiper' s invention,\" said Tommy Lee, a senior physics major.  \"I never would have dreamed of turning my bad experience during a rain storm into something so constructive. \" Lee is currently negotiating to sell his patent to an umbrella producer.\nSo, just what is the story behind the windshield wiper? Well, Mary Anderson came up with the idea in 1902 after a visit to New York City.  The day was cold and stormy, but Anderson still wanted to see the sights, so she jumped aboard a streetcar. Noticing that the driver was struggling to see through the snow covering the windshield,  she found herself wondering why there couldn' t be a built - in device for cleaning the window. Still wondering about this when she returned home to Birmingham, Alabama, Anderson started drafting out solutions.  One of her ideas, a lever   on the inside of a vehicle that would control an arm on the outside, became the first windshield wiper.\nToday we benefit from countless inventions and innovations.  It' s hard to imagine driving without Garrett A. Morgan' s traffic light.  It' s equally impossible to picture a world without Katherine J. Blodgett' s innovation that makes glass invisible. Can you picture life without clear windows and eyeglasses?"
+   },
+   {
+    "containment": 0.922,
+    "n_questions": 3,
+    "duplicate_questions": 0,
+    "eval_passage": "Due to the increasing number of violence acts produced in schools all over the world,more and more parents prefer to have their children educated at home rather than at school. This way they can assure their safety and well-being,although teachers and school representatives are trying to improve the situation in schools by increasing the number of the persons in charge with the safety of the students.\nThe main reason for violence acts are the films and cartoons that fill the children's time.They want to do everything.they watch on TV and never think at the consequences,and they may hurt a classmate or a teacher.\nOn the other hand, parents are not fully satisfied with the children's results obtained in classes and they consider private classes would have better results.\nWhen a teacher has to watch 30 students in class he can't probably see what each of them is doing,how he is writing,or if he understands the explanations.At home the teacher can explain in details everything the child doesn't understand as many times as he considers proper.\nAnd many times.the child grows fond of the teacher at home,who becomes his best friend,and who helps him whenever he needs someone to talk to.\nHowever, the best solution would be a mixture between the education received at school and that at home,because school makes children communicate and socialize.Keeping a child at home for fear there might happen something bad to him.only makes the child's character weak and prevents him from knowing what real life is.Staying in _ only does harm to the child.\nAll in all.schools have been created to help children,not to harm them,so it's best to keep children in these special places,where they learn,laugh,have fun and make new friends.",
+    "ref_passage": "Due to the increasing number of violence acts produced in schools all over the world, more and more parents prefer to have their children educated at home rather than at school. This way they can ensure their safety and well-being, although teachers and school representatives are trying to improve the situation in schools by increasing the number of the persons in charge of the safety of the students.\nThe main reason for violence acts are the films and cartoons that fill the children's time. They want to do everything they watch on TV and never think of the consequences, and they may hurt a classmate or a teacher.\nOn the other hand, parents are not fully satisfied with the children's results obtained in classes and they consider private classes would have better results. When a teacher has to watch 30 students in class he can't probably see what each of them is doing, how he is writing, or if he understands the explanations. At home the teacher can explain in details everything the child doesn't understand as many times as he considers proper. And many times the child grows fond of the teacher at home, who becomes his best friend, and who helps him whenever he needs someone to talk to.\nHowever, the best solution would be a mixture between the education received at school and that at home, because school makes children communicate and socialize. Keeping a child at home for fear there might happen something bad to him only makes the child's character weak and prevents him from knowing what real life is. Staying in _ only does harm to the child.\nAll in all, schools have been created to help children, not to harm them, so it's best to keep children in these special places, where they learn, laugh, have fun and make new friends"
+   },
+   {
+    "containment": 0.684,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "Most earthquakes occur within the upper 15 miles of the earth's surface. But earthquakes can and do occur at all depths to about 460 miles. Their number decreases as the depth increases. At about 460 miles one earthquake occurs only every few years. Near the surface earthquakes may run as high as 100 in a month, but the yearly average does not vary much. In comparison with the total number of earthquakes each year, the number of disastrous earthquakes is very small.[JP]\nThe extent of the disaster in an earthquake depends on many factors. If you carefully build a toy house with an erect set, it will still stand no matter how much you shake the table. But if you build a toy house with a pack of cards, a slight shake of the table will make it fall. An earthquake in prefix = st1 /Agadir,Morocco, was not strong enough to be recorded on distant instruments, but it completely destroyed the city. Many stronger earthquakes have done comparatively little damage. If a building is well constructed and built on solid ground, it will resist an earthquake. Most deaths in earthquakes have been due to faulty building construction or poor building sites. A third and very serious factor is panic. When people rush out into narrow streets, more deaths will result.\nThe United Nations has played an important part in reducing the damage done by earthquakes. It has sent a team of experts to all countries known to be affected by earthquakes. Working with local geologists and engineers, the experts have studied the nature of the ground and the type of most practical building code for the local area. If followed, these suggestions will make disastrous earthquakes almost a thing of the past.\nThere is one type of earthquake disaster that little can be done about. This is the disaster caused by seismic sea waves, or tsunamis. (These are often called tidal waves, but the name is incorrect. They have nothing to do with tides.) \nIn certain areas, earthquakes take place beneath the sea. These submarine earthquakes sometimes give rise to seismic sea waves. The waves are not noticeable out at sea because of their long wave length. But when they roll into harbors, they pile up into walls of water 6 to 60 feet high. The Japanese call them \"tsunamis\", meaning \"harbor waves\", because they reach a sizable height only in harbors.\nTsunamis travel fairly slowly, at speeds up to 500 miles an hour. An adequate warning system is in use to warn all shores likely to be reached by the waves.\nBut this only enables people to leave the threatened shores for higher ground. There is no way to stop the oncoming wave.",
+    "ref_passage": "Most earthquakes occur within the upper 15 miles of the earth's surface, but earthquakes can and do occur at all depths to about 460 miles. Their number decreases as the depth increases. At about 460 miles one earthquake occurs only every few years. Near the surface earthquakes may run as high as 100 in a month, but the yearly average does not vary much.\nThe extent of the disaster in an earthquake depends on many factors. If you carefully build a toy house with an erect set  , it will still stand no matter how much you shake the table. But if you build a toy house with a pack of cards, a slight shake of the table will make it fall. An earthquake in Agadir was not strong, but it completely destroyed the city. Many stronger earthquakes have done comparatively little damage. If a building is well constructed and built on solid ground, it will resist an earthquake. Most deaths in earthquakes have been due to faulty building construction or poor building sites. A third and very serious factor is panic. When people rush out into narrow streets, more deaths will result.\nThere is one type of earthquake disaster that little can be done about. This is the disaster caused by seismic   sea waves, or tsunamis  . These are often called tidal waves, but the name is incorrect. They had nothing to do with tides. In certain areas, earthquakes take place beneath the sea. These submarine earthquakes sometimes give rise to seismic sea waves. The waves are not noticeable out at sea because of their long wave length. But when they roll into harbors, they pile up into walls of water 6 to 60 feet high. The Japanese call them \"tsunamis\" meaning \"harbor waves\", because they reach a sizable   height only in harbors.\nTsunamis travel fairly slowly, at speeds up to 500 miles an hour. An earthquake warning system is in use to warn all shores likely to be reached by the waves. But this only enables people to leave the threatened shores for higher ground: There is no way to stop the oncoming wave."
+   },
+   {
+    "containment": 0.964,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "Here is the tour that's voted \"3rdbest tour in London\" on the Best Things to Do--TripAdvisor! Hairy Goat is the best and most original tour company in London.\nDo you like walking around a city and discovering something that makes a great photo? London is full of interesting photo chances and maybe you need someone to lead you to them. The tour is perfect for team events,\nfamilies, groups of friends and school or college classes.\nBring: A fully charged camera and plenty of memory cards or film, a drink and wear comfortable walking shoes. Dress for three hours' walking outside.\nPrice: PS45 per adult (18yrs and over), PS40 per child (12-15yrs) and full-time students (student ID required). Some tours to be booked and paid in advance. Please call or email for details. Please follow the links on the website or call Corinna at +44(0)7540832771.\nMeet: Meet in front of the Royal Exchange Building at Bank Underground Station. Take Exit 3 or 4 from the underground station.\nWhen: See the website for scheduled dates.\nDuration: Three hours, at a comfortable walking pace.\nFinish: By an underground station within the city. Location varies daily.",
+    "ref_passage": "Here is the tour that's voted \"3rdbest tour in London\" on the Best Things to Do-TripAdvisor! Hairy Goat is the best and most original tour company in London.\nDo you like walking around a city and discovering something that makes a great photo? London is full of interesting photo chances and maybe you need someone to lead you to them.The tour is perfect for team events,families,groups of friends and school or college classes.\nBring A fully charged camera and plenty of memory cards or film,a drink and wear comfortable walking shoes.Dress for three hours' walking outside.\nPrice PS45 per adult (18yrs and over),PS40 per child (12-15yrs) and full-time students (student ID required).Some tours to be booked and paid in advance.Please call or email for details.Please follow the links on the website or call Corinna at +44(0)7540832771.\nMeet in front of the Royal Exchange Building at Bank Underground Station.Take Exit 3 or 4 from the underground station.\nWhen See the website for scheduled dates.\nDuration Three hours,at a comfortable walking pace.\nFinish By an underground station within the city.Location varies daily."
+   },
+   {
+    "containment": 0.958,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "Most people go to a doctor in their own town or suburb . But people in the Australian outback can't get to a doctor quickly. The nearest doctor is sometimes hundreds of kilometers away so they have to call him on a two-way radio. This special doctor is called the \"flying doctor\". He visits sick people by plane.\nWhen someone is very sick, the doctor has to fly to the person's home. His plane lands on a flat piece of ground near the person's house. Sometimes the doctor has to take the patient to hospital. Flying doctors take about 8,600 people to hospital each year.\nHowever, most of the time the person isn't very sick, and the doctor doesn't have to visit. He can give advice on the radio from the office at the flying doctor center. He can tell the patient to use some medicine from a special medicine chest  . There is one of these chests in every home in the outback. Each bottle, tube and packet in the chest has a number. The doctor often says something like this,\" take two tablets  from bottle 5 every four hours.\"",
+    "ref_passage": "Most people go to a doctor in their own town or suburb  .  But people in the Australian _ can't get to a doctor quickly. The nearest doctor is sometimes hundreds of kilometers away so they have to call him on a two-way radio. This special doctor is called the \"flying doctor\". He visits sick people by plane.\nWhen someone is very sick, the doctor has to fly to the person's home. His plane lands on a flat piece of ground near the person's house. Sometimes the doctor has to take the patient to hospital. Flying doctors take about 8,600 people to hospital each year.\nHowever, most of the time the person isn't very sick, and the doctor doesn't have to visit. He can give advice on the radio from the office at the flying doctor center. He can tell the patient to use some medicine from a special medicine chest  . There is one of these chests in every home in the outback. Each bottle, tube   and packet   in the chest has a number. The doctor often says something like this,\" take two tablets   from bottle 5 every four hours.\""
+   },
+   {
+    "containment": 0.825,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "Quit while you're ahead\nI am one of those people who are terrible at saying no.I take on too many projects at once, and spend too much of my time doing things I'd rather not be doing.I get work done, but it's not always the best I can do, or the best way I could spend my time.\nThat's why my newest goal, both as a professional and a person, is to be a quitter.\nBeing a quitter isn't being someone who gives up, who doesn't see important things through to the end.I aspire   to be the opposite of that.The quitter I want to be is someone who gets out when there's no value in what he's doing, or when that value comes at the expense of something more important.\nA friend of mine once told me, \"I knew I was an adult when I could stop reading a book, even after getting 500 pages into it.\" Strange though it sounds, we all tend to do this.We get involved in something, realize we don't want to be a part of it, but keep on going.We say \"Well, I've already invested so much time in this, I might as well stick it out.\"\nI propose the opposite: quit as often as possible, regardless of project status or time invested.If you're reading a book, and don't like it, stop reading.Cut your losses, realize that the smartest thing to do is to stop before your losses grow even more, and quit.Instead of reading an entire book you hate, read half of a bad one and half of a good one.Isn't that a better use of your time?\nStep back for a second.Let's learn how to say \"no\" at the beginning, or in the middle, and free up more of our time to do the things we'd like to be doing, and the things actually worth doing. Saying no is hard, and admitting a mistaken yes is even harder.If we do both, we'll start to make sure that we're spending our time creating value, rather than increasing our losses.Let's be quitters together.",
+    "ref_passage": "I am one of those people who are terrible at saying no. I take on too many projects at once, and spend too much of my time doing things I'd rather not be doing. I get stuff done, but it's not always the best I can do, or the best way I could spend my time.\nThat's why my newest goal, both as a professional and a person, is to be a quitter.\nBeing a quitter isn't being someone who gives up, who doesn't see important things through to the end. I desire to be the opposite of that. The quitter I want to be is someone who gets out when there's no value in what he's doing, or when that value comes at the expense of something more important.\nWe get involved in something, realize we don't want to be a part of it, but keep on going. We say \"Well, I've already invested so much time in this, I might as well stick it out.\" A friend of mine once told me, \"I knew I was an adult when I could stop reading a book, even after getting 500 pages into it.\" Odd though it sounds, we all tend to do this.\nI propose the opposite: quit as often as possible, regardless of project status or time invested. If you're reading a book, and don't like it, stop reading. Cut your losses, realize that the smartest thing to do is stop before your losses grow even more, and quit. Instead of reading an entire book you hate, read half of a bad one and half of a good one. Isn't that a better use of your time?\nStep back for a second. Let's learn how to say \"no\" at the beginning, or in the middle, and free up more of our time to do the things we'd like to be doing, and the things actually worth doing.\nSaying no is hard, and admitting a mistaken yes is even harder. But if we do both, we'll start to make sure that we're spending our time creating value, rather than increasing our losses. Let's be quitters together."
+   },
+   {
+    "containment": 0.903,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "8:30 PM----Outlook\nOutlook is back with a new series of reports to keep you informed of all that's new in the world of entertainment. Stories go all the way from the technical to the romantic, from stage to screen. There will be reports of the stars of the moment, the stars of the future and the stars of the past. The director with his new film, the designer with the latest fashion, and the musician with the popular songs are part of the new Outlook. The program is introduced by Fran Levine.\n9:00 PM----Discovery\nWhen a 10-year-old boy gets a first class degree in mathematics or an 8-year-old boy plays chess like a future grand master, they are considered as geniuses. Where does the quality of genius come from? Is it all in the genes or can any child be turned into a genius? And if parents do have a child who might become a genius in the future, what should they do? In this 30-minute film, Barry Johnson, the professor at School of Medicine, New York University will help you discover the answer.\n10:00 PM----Science& Health\nIs it possible to beat high blood pressure without drugs? The answer is \"yes\", according to the researchers at Johns Hopkins and three other medical centers. After a study of 800 persons with high blood pressure, they found that after 6 months, those devoted to weight loss, exercise and eating a low-salt, low-fat food lost about 13 pounds and became fitter. Plus, 35% of them dropped into the \"normal\" category . This week, Dr. Alan Duckworth will tell you how these people reduce their blood pressure to a level similar to what's achieved with Hypertension  drugs.",
+    "ref_passage": "Outlook\nOutlook is back with a new series of reports to keep you up to date with all that's new in the world of entertainment. Stories go all the way from the technical to the romantic, from stage to screen. There will be reports of the stars of the moment, the stars of the future and the stars of the past. The director with his new film, the designer with the latest fashion, and the musician with the popular song are part of the new Outlook. The program is introduced by Fran Levine.\n9:00 PM\nDiscovery\nWhen a 10 -year -old boy gets a first class degree in mathematics or an 8-year- old plays chess like a future grand master, they are considered as geniuses. Where does the quality of genius come from? Is it all in the genes or can any child be turned into a genius? And if parents do have a child who might become a genius in the future, what should they do ? In this 30-minute film, Barry Johnson, the professor at School of Medicine, New York University will help you discover the answer.\n10:00 PM\nScience/Health\nIs it possible to beat high blood pressure without drugs? The answer is \"yes\", according to the researchers at Johns Hopkins and three other medical centers. After a study of 800 persons with high blood pressure, they found that after 6 months, those devoted to weight-loss exercise and eating a low-salt, low-fat food lost about 13 pounds and became fitter. Plus, 35% of them dropped into the \"normal\" category. This week, Dr. Alan Duckworth will tell you how these people reduce their blood pressure to a level similar to what's achieved with Hypertension drugs."
+   },
+   {
+    "containment": 0.797,
+    "n_questions": 2,
+    "duplicate_questions": 0,
+    "eval_passage": "To win an Oscar is an achievement at any age. To do so at 22, like Jennifer Lawrence, is just amazing. Recently, the American star won Best Actress at this year's Academy Awards for her role in the film Silver Linings Playbook. According to time magazine's Richard Corliss, Lawrence is a rare young actress who lends mature intelligence to any role.\nThough Lawrence has found great success through her big screen work, she wasn't sure what she really liked doing before the age of 14. She thought she'd go to college and maybe find a career as a doctor or a travel agent.\nLawrence's two brothers were star athletes and one of them was a straight-A student. Unlike them, she suffered through school, never finding where she belonged. However, during a trip to New York, Lawrence suddenly realized that she wanted to be an actress. When she was enjoying the beautiful city, a model seeker asked if he could take her picture, and the next day he called her in for an audition .\n\"I read the script and it was the first time I had that feeling like I understand this,\" Lawrence said. \"Within 20 minutes in the cab ride from the hotel, I decided I didn't want to be a model. In fact, I wanted to be an actress.\" Having appreciated this young lady's performance, the agency was so impressed with her reading that they signed her on the spot. But she insisted on finishing high school so she could pay her full attention to her acting career.\nLawrence burst onto the Hollywood scene last year with The Hunger Games, which established her as the highest-grossing female action hero of all time. Rolling Stone called her \"the most talented young actress in America\" .",
+    "ref_passage": "To win an Oscar is an achievement at any age. To do so at 22, as Jennifer\nLawrence has, is just amazing. Recently, the American star won Best Actress at this year's Academy Awards for her role in the film The Silver Linings Playbook. According to Time magazine's Richard Corliss, Lawrence is that rare young actress who \"lends a mature intelligence to any role\".\nThough Lawrence has found great success through her big screen work, Lawrence wasn't sure what she really liked doing before the age of 14. She thought she'd go to college and maybe find a career as a doctor or a travel agent.\nLawrence's two brothers were star athletes and one of them was a straight-A student. Unlike them, she suffered through school, never quite finding where she belonged. However, during a trip to New York, Lawrence suddenly realized that she wanted to be an actress. When she was enjoying the beautiful city, a model seeker asked if he could take her picture, and the next day he called her in for an audition  .\n\"I read the script and it was the first time I had that feeling like I understand this,\" Lawrence said.\n\"Within 20 minutes, in the cab ride from the hotel room, I decided I didn't\nwant to be a model. In fact, I wanted to be an actress.\" Having appreciated\nthis young lady's performance, the agency was so impressed with her reading\nthat they signed her on the spot. But she insisted on finishing high school so\nshe could give her full attention to her acting career.\nLawrence burst onto the Hollywood scene last year with The Hunger Games,\nwhich established her as the highest-grossing   female action hero of all time. Rolling Stone called her\"the most talented young actress in America\"."
+   },
+   {
+    "containment": 0.784,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "An old problem is getting new attention in the United States--bullying. Recent cases included the tragic case of a 15-year-old girl whose family moved from Ireland. She hanged herself in Massachusetts following months of bullying. Her parents criticized her school for failing to protect her. Officials have brought criminal charges against several teenagers.\nJudy Kuczynski is president of an anti-bullying group called Bully Police USA. Her daughter Tina was also the victim of severe bullying starting in middle school in the state of Minnesota. She said,\"Our daughter was a very outgoing child. She was involved in all kinds of things and had lots of friends. And over a period of time her grades fell completely. She started having health issues. She couldn't sleep. She wasn't eating. She had terrible stomach pains and didn't want to go to school.\"\nBullying is defined as negative behavior repeated over time against the same person. It can involve physical violence, or it can be verbal--for example, insults or threats. Spreading lies about someone or excluding a person from a group is known as social or relational bullying.\nAnd now there is cyber-bullying, which uses the Internet, e-mail or text messages. It has easy appeal for the bully because it does not involve face-to-face contact and it can be done at any time.\nThe first serious research studies into bullying were done in Norway in the late 1970s. The latest government study in the United States was released last year. It found that about one-third of students age twelve to eighteen were bullied at school.\nSusan Swearer is a psychologist at the University of Nebraska-Lincoln and co-director of the Bullying Research Network. She says schools should treat bullying as a mental health problem to get bullies and victims the help they need. She says bullying is connected to depression, anxiety and anti-social behavior and bullies are often victims themselves.",
+    "ref_passage": "An old problem is getting new attention in the United States--bullying.Recent cases included the tragic case of a fifteen-year-old girl whose family moved from Ireland.She hanged herself in Massachusetts in January following months of bullying.Her parents criticized her school for failing to protect her.Officials have brought criminal charges against several teenagers.\nJudy Kaczynski is president of an anti-bullying group called Bully Police USA.Her daughter Tina was the victim of severe bullying starting in middle school in the state of Minnesota.She said, \"Our daughter was a very outgoing child.She was a bubbly personality, very involved in all kinds of things, had lots of friends.And over a period of time her grades fell completely.She started having health issues.She couldn't sleep.She wasn't eating.She had terrible stomach pains.She started clenching her jaw and grinding her teeth at night.She didn't want to go to school.\"\nBullying is defined as negative behavior repeated over time against the same person. It can involve physical violence.Or it can be verbal -- for example, insults or threats.Spreading lies about someone or excluding a person from a group is known as social or relational bullying.\nAnd now there is cyberbullying, which uses the Internet, e-mail or text messages.It has easy appeal for the bully because it does not involve face-to-face contact and it can be done at any time.\nThe first serious research studies into bullying were done in Norway in the late 1970s.The latest government study in the United States was released last year.It found that about one-third of students age twelve to eighteen were bullied at school.\nSusan Sweater is a psychologist at the University of Nebraska-Lincoln and co-director of the Bullying Research Network.She says schools should treat bullying as a mental health problem to get bullies and victims the help they need.She says bullying is connected to depression, anxiety and anti-social behavior, and bullies are often victims themselves."
+   },
+   {
+    "containment": 0.885,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "In Europe ,many people make friends between their countries through town twinning .Town or city twinning means two towns in different countries agree and decide to become \"twins\"with a sister relationship .\nThe people find pen friends in the twin town .They exchange newspapers and stamps .The school teachers discuss teaching methods with the teachers in the twin town .Officials visit the twin town for celebrations .Ordinary people travel to the twin town ,too,but not very often if it is far away .\nSometimes ,school even exchange their classes for two or three weeks !For example ,German middle school students study for a while at the school in their twin town in Britain ,staying with British families .A few months later ,their British friends come to study in Germany .\nMany British towns are so pleased with the results of the twinning that they set out to find more than one twin town !\nTonbridge ,a small town in Kent ,for example ,has twin towns in both Germany and France .Richmond near London has relationships with Germany ,France and even a town in a Balkan country .\nTown twinning can help make friends .It helps students improve their language skills ,and also helps people to understand the differences between nations .",
+    "ref_passage": "In Europe, many people make friends between their countries through town twinning. Town or city twinning means two towns in different countries agree and decide to become \"twins\" with a sister-city relationship.\nThe people find pen friends in the twin town. They exchange newspapers and stamps. The school teachers discuss teaching methods with the teachers in the twin town. Officials visit the twin town for celebrations. Ordinary people travel to the twin town, too, but not very often if it is far away.\nSometimes, schools even exchange their classes for two or three weeks! For example, German middle school students study for a while at the school in their twin town in Britain, staying with British families. A few months later, their British friends come to study in Germany.\nMany British towns are so pleased with the results of the twinning that they set out to find more than one twin town!\nTonbridge, a small town in Kent, for example, has twin towns in both Germany and France. Richmond near London has relationships with Germany, France and even a town in a Balkan  country!\nTown twinning can help make friends. It helps students improve their language skill, and also helps people to understand the differences between nations."
+   },
+   {
+    "containment": 1.0,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "Georgia Aquarium is open 365 days a year. Please note that hours of operation do vary. Last ticket sold and entry is 30 minutes before closing time.\nRegular Hours\nSunday--Friday: 10 a.m.--5 p.m.\nSaturday: 9 a.m.--6 p.m.\nSummer Hours: May 27-August 16\nMonday-Saturday: 9 a.m.--9 p.m.\nSunday: 9 a.m.--6 p.m.\nFull Price Total Ticket\nAdult(ages 13-64):$38.95\nChild(ages 3-12):$32.95\nSenior(age 65+):$34.95\nTotal Ticket Online Discount\nAdult(ages 13-64):$35.95\nChild(ages 3-12):$29.95\nSenior(age 65+):$31.95\nAnimal Encounters:$59.95\nBeluga&Friends Interactive Program: $179.95\nJourney with Gentle Giants Immersion Program: $234.95\nAT&T Dolphin Tales\nOur new dolphin gallery, theater and show are now open. The gallery and viewing window are open to general admission guests periodically throughout the day. Show times vary each day, so check for times when you are purchasing general admission tickets. Don't forget-AT&T Dolphin Tales is included in Total Ticket general admission, so don't miss this spectacular show!\n4D Theater--Deepo's Undersea 3D Wondershow Presented by AT&T\nWith multiple shows throughout the day, be sure to catch this unique experience at Georgia Aquarium. Admission to the 4D Theater is included in Total Ticket general admission!   \nJourney with Gentle Giants Immersion Program\nSwim or scuba dive in the Ocean Voyager exhibit, built by The Home Depot. Swims are daily at 4:30 p.m., and scuba dives are daily at 3 p.m. and Saturday and Sunday at ll a.m. Spots are limited, so it's best to book in advance.\nBeluga & Friends Interactive Program \nInteract with belugas and harbor seals in the Georgia-Pacific Cold Water Quest gallery.This animal interaction occurs daily at 10 a.m. and 1:30 p.m. Spots are limited, so it's best to book in advance.\nAnimal Encounters\nInteract with a penguin daily at l1:30 a.m. and l:45 p.m. You can also experience a special encounter with a dolphin. Spots are limited, so it's best to book in advance.",
+    "ref_passage": "Georgia Aquarium is open 365 days a year. Please note that hours of operation do vary.Last ticket sold and entry is 30 minutes before closing time.\nRegular Hours\nSunday--Friday:10 a.m.--5 P.m.\nSaturday:9 a.m.--6 p.m.\nSummer Hours:May 27-August 16\nMonday-Saturday:9 a.m.--9 P.m.\nSunday:9 a.m.--6 p.m.\nFull Price Total Ticket\nAdult(ages 13-64):$38.95\nChild(ages 3-12):$32.95\nSenior(age 65+):$34.95\nTotal Ticket Online Discount\nAdult(ages 13-64):$35.95\nChild(ages 3-12):$29.95\nSenior(age 65+):$31.95\nAnimal Encounters:$59.95\nBeluga&Friends Interactive Program:$179.95\nJourney with Gentle Giants Immersion Program:$234.95\nAT&T Dolphin Tales\nOur new dolphin gallery, theater and show are now open.The gallery and viewing window are open to general admission guests periodically throughout the day.Show times vary each day, so check for times when you are purchasing general admission tickets.Don't forget-AT&T Dolphin Tales is included in Total Ticket general admission,so don't miss this spectacular show !\n4D Theater--Deepo's Undersea 3D Wondershow Presented by AT&T\nWith multiple shows throughout the day,be sure to catch this unique experience at Georgia Aquarium.Admission to the 4D Theater is included in Total Ticket general admission!\nJourney with Gentle Giants Immersion Program\nSwim or scuba dive in the Ocean Voyager exhibit,built by The Home Depot.Swims are daily at 4:30 p.m.,and scuba dives are daily at 3 p.m.and Saturday and Sunday at ll a.m.Spots are limited,so it's best to book in advance.\nBeluga&Friends Interactive Program\nInteract with belugas and harbor seals in the Georgia-Pacific Cold Water Quest gallery.This animal interaction occurs daily at 10 a.m.and 1:30 p.m.Spots are limited,so it's best to book in advance.\nAnimal Encounters\nInteract with a penguin daily at l1:30 a.m.and l:45 p.m.You can also experience a special encounter with a dolphin.Spots are limited,so it's best to book in advance."
+   }
+  ]
+ },
+ {
+  "reference": "race_high:train",
+  "evaluated": "race_middle:test",
+  "items": [
+   {
+    "row": 803,
+    "ref_row": 2855,
+    "containment": 0.632,
+    "stem_containment": 0.0,
+    "options_shared": 3,
+    "n_options": 4,
+    "category": "partial",
+    "reviewed": "duplicate",
+    "review_note": "same question, 'writer' for 'author'",
+    "eval_stem": "What does the writer mainly talk about in the passage?",
+    "eval_options": [
+     "His teaching experience in a summer holiday",
+     "How to make a difference in others' lives",
+     "His experience as a volunteer in a special summer school",
+     "What the life of the children with autism is like"
+    ],
+    "ref_stem": "What does the author mainly talk about in the passage?",
+    "ref_options": [
+     "His teaching experience in a summer holiday.",
+     "How to make a difference in others' lives.",
+     "His experience as a volunteer in a special summer school.",
+     "Autistic children's hard life."
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "containment": 0.855,
+    "n_questions": 4,
+    "duplicate_questions": 0,
+    "eval_passage": "Do you sometimes argue about what seems to you to be a simple fact? Do you argue whether it's cold outdoors or whether the car in front of you is going faster than the speed limit  ?\nIf you get into such arguments, try to think about the story about the six blind men and the elephant. The first blind man who felt the elephant's trunk   said it was like a snake. The second who felt the elephant's side said it was like a wall, while the third said it was like a spear(  ) as he touched the animal's tusk. The fourth, who took hold of the elephant's tail, insisted that it was like a rope. The fifth man said it looked like a tree as he put his arms around one of the elephant's legs. The last, who was tall and got hold of the elephant's ears, said it was like a huge fan.\nEach man's idea of the animal came from his own experience. So if someone disagrees with you about a \"simple fact\", it's often because his experience in the matter is different from yours.\nTo see how hard it is for even one person to make up his mind about a \"simple fact\", try this simple experiment. Get three large bowls. Put ice water in one. Put hot water in the second. Put lukewarm water  in the third. Now put your left hand in the hot water. Put your right hand in the lukewarm water. Your right hand will tell you the water is cold. Your left hand will tell you it is hot.",
+    "ref_passage": "Do you sometimes argue about what seems to you to be simple fact? Do you argue whether it's cold outdoors or whether the car in front of you is going faster than the speed limit?\nIf you get into such arguments, try to think about the story about the six blind men and the elephant. The first blind man who felt the elephant's trunk said it was like a snake. The second who felt the elephant's side said it was like a wall, while the third said it was like a spear as he touched the animal's tusk. The fourth, who got hold of the elephant's tail insisted that it was like a rope. The fifth man said it looked like a tree as he put his arms around one of the elephant's legs. The sixth, who was tall and got hold of the elephant's ears, said it was like a huge fan.\nEach man's idea of the animal came from his own experience. So if someone disagrees with you about a \"simple fact\", it's often because his experience in the matter is different from yours.\nTo see how hard it is for even one person to make up his mind about a \"simple fact\", try this simple experiment. Get three large bowls. Put ice water in one. Put hot water in the second. Put lukewarm water in the third. Now put your left hand in the ice water. Put your right hand in the hot water. After thirty seconds, put both hands in the lukewarm water. Your right hand will tell you the water is cold. Your left hand will tell you it's hot!"
+   },
+   {
+    "containment": 0.889,
+    "n_questions": 2,
+    "duplicate_questions": 1,
+    "eval_passage": "Every summer morning, I know I am going to my favourite place to volunteer and make a difference in someone's life just by being with him or her-----a summer school for children with autism . \nBy helping the kids read or do math, I am not only teaching important skills but also helping them feel like any other kid. There are many wrong ideas about autism. The kids I work with can think and feel. They need help only in certain areas.\nOf course, each kid is special. For example, some kids like to draw, and others like to sing.\nAt the school, the kids learn through about 20 activities. These activities can help them learn skills they will need later in life.\nThe very first day I volunteered, a boy came up to me, put his hand on my shoulder and said \"Hello.\" From then on, I knew I could make a difference.\nAnother boy loved to have me read books that can help him learn to read. Sometimes he could be encouraged to read a few words or sentences. Finally, one day during reading practice, he read nearly 220 words himself!\nSummer school is also a time for fun. Last summer, bagpipe players came to perform. Most of us had our hands over our ears because they were so loud. When they asked for a volunteer from the audience, one girl raise her hand as high as she could, got up on stage and even tried the bagpipes in front of everyone.\nThrough these experiences, I realize that the challenges these kids face do not stop them from doing many amazing things. I'm teaching them, but they are teaching me as well.",
+    "ref_passage": "When I wake up on summer mornings, I know I am going to my favorite place to volunteer and make a difference in someone's life just by being with him or her -- a summer school for autistic  children.\nBy helping the kids read or do math, I am not only teaching important skills but also helping them feel like any other kid. There are many wrong ideas about autism. The kids I work with can think and feel. They need help only in certain areas.\nOf course, each kid is special. For example, some kids like to draw, and others like to sing.\nAt the school, the kids learn through about 20 activities. These activities can help them learn skills they will need later in life.\nThe very first day I volunteered, a boy came up to me, put his hand on my shoulder, and said \"Hello\". From then on, I knew I could make a difference.\nAnother boy loved to have me read books that can help him learn to read. Sometimes he could be encouraged to read a few words or sentences. Finally, one day during reading practice, he read nearly 220 words himself!\nSummer school is also a time for fun, Last summer, bagpipe players came to perform. Most of us had our hands over our ears because they were so loud. When they asked for a volunteer from the audience, one girl raised her hand as high as she could, got up on stage, and even tried the bagpipes in front of everyone.\nThrough these experiences, I realize that the challenges these kids face do not stop them from doing many amazing things. I'm teaching them, but they are teaching me more."
+   },
+   {
+    "containment": 0.669,
+    "n_questions": 3,
+    "duplicate_questions": 0,
+    "eval_passage": "On a stormy day last August, Tim heard someone shouting. Looking at the sea carefully, he saw that two kids in a rowboat were being pulled out to sea.\nTwo 12-year-old boys, Christian and Jack, had rowed out in a boat to _ a football. Once they'd rowed beyond the calm waters, a beach umbrella tied to the boat caught the wind and pulled the boat into open water. The boys were terrified and tried to row back to shore. But they were no match for _ and the boat was out of control.\nTim knew that it would soon be swallowed by the waves.\n\"Everything went quiet in my head,\" Tim recalls. \"I'm trying to figure out how to swim to the boys in a straight line.\"\nTim took off his clothes and jumped into the water. Every 500 yards or so, he raised his head to judge his progress. \"At one point, I considered turning back,\" he says. \"I wondered if I was putting my life at risk.\" After 30 minutes of struggling, he was close enough to shout to the boys, \"Take down the umbrella!\"\n\"Let's aim for the pier ,\" Jack said. Tim turned the boat toward it. Soon afterward, waves crashed over the boat, and it began to sink. \"Can you swim?\" he cried. \"A little bit,\" the boys said.\nOnce they were in the water, Tim decided it would be safer and faster for him to pull the boys toward the pier. Christian and Jack were wearing life jackets and floated on their backs. Tim swam toward land as water washed over the boys' faces.\n\"Are we almost there?\" they asked again and again. \"Yes,\" Tim told them each time.\nAfter 30 minutes, they reached the pier.\n,.",
+    "ref_passage": "On a sunny day last August, Tim heard some shouting. Looking out to the sea carefully, he saw a couple of kids in a rowboat were being pulled out to sea.\nTwo 12-year-old boys, Christian and Jack, rowed out a boat to search for a football. Once they'd rowed beyond the calm waters, a beach umbrella tied to the boat caught the wind and pulled the boat into open water. The pair panicked and tried to row back to shore. But they were no match for it and the boat was out of control.\nTim knew it would soon be swallowed by the waves.\n\"Everything went quiet in my head,\" Tim recalls  . \"I was trying to figure out how to swim to the boys in a straight line.\"\nTim took off his clothes and jumped into the water. Every 500 yards or so, he raised his head to judge his progress. \"At one point, I considered turning back,\" he says. \"I wondered if I was putting my life at risk.\" After 30 minutes of struggling, he was close enough to yell to the boys, \"Take down the umbrella!\"\n              Christian made much effort to take down the umbrella. Then Tim was able to catch up and climb aboard the boat. He took over rowing, but the waves were almost too strong for him.\n\"Let's aim for the pier  ,\" Jack said. Tim turned the boat toward it. Soon afterward, waves crashed over the boat, and it began to sink. \"Can you guys swim?\" he cried. \"A little bit,\" the boys said.\n              Once they were in the water, Tim decided it would be safer and faster for him to pull the boys toward the pier. Christian and Jack were wearing life jackets and floated on their backs. Tim swam toward land as water washed over the boys' faces.\n\"Are we almost there?\" they asked again and again. \"Yes,\" Tim told them each time.\n              After 30minutes, they reached the pier."
+   },
+   {
+    "containment": 0.686,
+    "n_questions": 4,
+    "duplicate_questions": 0,
+    "eval_passage": "Are you carrying too much on your back at school? You're not alone. Back experts  in the USA are worried about that young students are having back and neck problems because they are carrying too much in their backpacks .\n\"It hurts my back when I run,\" said Ebelin Reyes, a student in Virginia. \"It's hard to get up the stairs with my backpack because it's too heavy.\" Students have to carry heavy backpacks on their backs for a whole week's study. Ebelin is one of them. They have   regular backpacks with two straps  to carry them, but a number of students with heavy loads  have _ rolling backpacks. The backpacks have wheels and can roll on the ground. Shirley Park's backpack weighs 10 kilos, and she said, \"I'll change to a rolling backpack because I am starting to have back pain.\"\nHow much is too much? Experts say that students should carry no more than 10% to 15% of their own body weight. A few students have had a good idea to lighten  the load: less homework.\nDoctor's suggestions:\nLighten the load. Take home only the books the students need that day.\n(2) Wide straps are better. They can send out weight over your shoulders  and be sure to wear backpacks with two straps.\n(3) The heaviest things should be packed closest to the back.\n(4) Bend  both knees when you pick up the pack, don't just bend over the waist .",
+    "ref_passage": "Are you carrying too much on your back at school? You're not alone. Back experts in the USA were worried that young students are having back and neck problems because they are carrying too much in their backpacks (schoolbags).\n\"It hurts my back when I run,\" said Eglin Reyes, a student in Virginia. \"It's hard to get up the stairs with my backpack because it's too heavy.\"\nStudents have to carry heavy backpacks on their backs for a whole week's study. Beeline is one of them. They have regular backpacks with two straps  to carry them, but a number of students with heavy loads have switched to rolling backpacks. The backpacks have wheels and can roll on the ground.\nShirley Park's backpack weighs 10 kilos, and she said, \"I'll change to a rolling backpack because I am starting to have back pain.\"\nHow much is too much? Experts say that students should carry no more than 10 to 15 percent of their own body weight. A few students have had a good idea to lighten the load: Less homework.\nDoctor's suggestions:\n*Lighten the load. Take home only the books the students need that night.\n*Wide straps are better. They can send out weight over your shoulders and be sure to wear backpacks with two straps.\n*The heaviest things should be packed closest to the back.\n*Bend  both knees when you pick up the pack, don't just bend the waist ."
+   }
+  ]
+ },
+ {
+  "reference": "race_high:train",
+  "evaluated": "race_middle:val",
+  "items": [
+   {
+    "row": 27,
+    "ref_row": 2267,
+    "containment": 1.0,
+    "stem_containment": 1.0,
+    "options_shared": 4,
+    "n_options": 4,
+    "category": "duplicate",
+    "reviewed": "duplicate",
+    "review_note": "",
+    "eval_stem": "What lesson can you learn from the story?",
+    "eval_options": [
+     "There's always someone better than you in this world.",
+     "You must never try to become better than your teacher.",
+     "The older a man is,the better archer he usually becomes.",
+     "Always use a piece of wood to protect yourself from an arrow."
+    ],
+    "ref_stem": "What lesson can you learn from the story?",
+    "ref_options": [
+     "There's always someone better than you in this world.",
+     "You must never try to become better than your teacher.",
+     "The older a man is,the better archer he usually becomes.",
+     "Always use a piece of wood to protect yourself from an arrow."
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "containment": 0.942,
+    "n_questions": 1,
+    "duplicate_questions": 1,
+    "eval_passage": "Once upon a time a man became a great archer .He asked the king to _ him as the greatest archer of the country. The king was about to do so when an old servant of the king said,\"Wait,sir.I know an old man who lives in the forest. He is a much greater archer. Let this young man go to him and learn from him for at least three years.\"\nThe man could not believe that there could be a greater archer than him,but he went and found the old man and he was! For three years he learned from him.Then one day,when he thought he had learned everything,the thought arose in him:\"If I kill this old man,then I will be the greatest archer.\"\nThe old man had gone to cut wood and he was coming back carrying wood on his shoulder. The young man hid behind a tree,waiting to kill him. He shot an arrow . The old man took a small piece of wood and threw it.It struck the arrow and the arrow turned back and wounded the young man.The old man came,took out the arrow and said.\"I knew that some day or other you were going to do this. That's why I have not taught you this secret. There is no need to kill me. My master is still alive,and I'm nothing before him. You must be with him for at least thirty years. And he is very old,So go fast! Find the old man!\"",
+    "ref_passage": "Once upon a time a man became a great archer .He asked the king to _ \nhim as the greatest archer of the country.The king was about to do so when an old\nservant of the king said,\"Wait,sir.I know an old man who lives in the forest.He is a\nmuch greater archer.Let this young man go to him and learn from him for at least three\nyears.\"\nThe man could not believe that there could be a greater archer than him,but he\nwent and found the old man and he was! For three years he learned from him.Then one\nday, when he thought he had learned everything,the thought arose in him:\"If I kill this\nold man,then 1 will be the greatest archer.\"\nThe old man had gone to cut wood and he was coming back carrying wood On his\nshoulder.The young man hid behind a tree,waiting to kill him.He shot an arrow.The\nold man took a small piece of wood and threw it.It struck the arrow and the arrow\nturned back and wounded the young man very deeply.The old man came,took Out the\narrow and said. \"I knew that some day or other you were going to do this.That's  why\nI have not taught you this secret.There is no need to kill me.My Master is still alive,\nand I'm nothing before him.You must be with him for at least thirty years.And he is\nvery old, so go fast! Find the old man!\""
+   },
+   {
+    "containment": 0.756,
+    "n_questions": 3,
+    "duplicate_questions": 0,
+    "eval_passage": "Some British and American people like to invite friends for a meal at home. You should not be upset if your English friends don't invite you home. It doesn't mean they don't like you. Dinner parties usually start between 7 and 8 p.m. and end at about 11. Ask your hosts what time you should arrive. It's polite to bring flowers, chocolates or a bottle of wine as a gift. Usually the evening starts with drinks and snacks . If you want to be extra polite, say how much you like the room, or the pictures on the wall. But remember-it's not polite to ask how much things cost. In many families, the husband sits at one of the table and the wife sits at the other end. They eat with their guests. You'll probably start the meal with soup or something small, then you'll have meat or fish with vegetables, and then dessert , followed by coffee. It's polite to finish everything on your plate and to take more if you want it. Did you enjoy the evening? Call your hosts the next day, or write them a short \"thank you\" letter. British and American people like to say \"thank you, thank, thank you\" all the time!",
+    "ref_passage": "Some British and American people like to invite friends for a meal at home.  You should not be upset if your English friends don't invite you home.  It doesn't mean they don't like you!\nDinner parties usually start between 7 p. m.  and 8 p. m.  and end at about 11 p. m.  Ask your host what time you should arrive.  It's polite to bring flowers, chocolates or a bottle of wine as a gift. \nUsually the evening starts with drinks and snacks.  Do you want to be extrapolite? Say how much you like the room, or the pictures on the wall.  But remember--it's not polite to ask how much things cost. \nIn many families, the husband sits at one end of the table and the wife sits at the other side.  They eat with their guests. \nYou'll probably start the meal with soup or something small, then you'll have meat or fish with vegetables, and then dessert, followed by coffee.  It's polite to finish everything on your plate and to take more if you want it. \nDid you enjoy the evening? Call your hosts the next day, or write them a short\"Thank you\"letter.  British and American people like to say\"Thank you, thank you, thank you\"all the time!"
+   }
+  ]
+ },
+ {
+  "reference": "race_high:val",
+  "evaluated": "race_high:test",
+  "items": [
+   {
+    "row": 891,
+    "ref_row": 180,
+    "containment": 0.68,
+    "stem_containment": 0.111,
+    "options_shared": 4,
+    "n_options": 4,
+    "category": "partial",
+    "reviewed": "duplicate",
+    "review_note": "same question, 'labour' for 'work'",
+    "eval_stem": "If you want to add your own labour to what you visit, you may choose  _  .",
+    "eval_options": [
+     "World's Largest Ball of Paint",
+     "The Museum of Dirt",
+     "Mount Horeb Mustard Museum",
+     "Paper House"
+    ],
+    "ref_stem": "If you want to add your own work to what you visit, you may choose   _  .",
+    "ref_options": [
+     "World's Largest Ball of Paint.",
+     "The Museum of Dirt.",
+     "Mount Horeb Mustard Museum",
+     "Paper House."
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "containment": 0.527,
+    "n_questions": 2,
+    "duplicate_questions": 0,
+    "eval_passage": "Since we are social beings, the quality of our lives depends in large measure on our interpersonal relationships.One strength of the human condition is our tendency to give and receive support from one another under stressful circumstances.Social support consists of the exchange of resources among people based on their interpersonal ties.Those of us with strong support systems appear better able to deal with major life changes and daily difficulties.People with strong social ties live longer and have better health than those without such ties.Studies over a range of illnesses, from depression to heart disease, show that the presence of social support helps people protect themselves from illness, and the absence of such support makes poor health more likely.\nSocial support _ stress in a number of ways.First, friends, relatives and coworkers may let us know that they value us.Our self respect is strengthened when we feel accepted by others despite our faults and difficulties.Second, other people often provide us with informational support.They help us to explain and understand our problems and find solutions to them.Third, we typically find social companionship supportive.Engaging in leisure time activities with others helps us to meet our social needs while at the same time distract(...)us from our worries and troubles.Finally, other people may give us important support--financial aid, material resources, and needed services--that reduces stress by helping us solve and deal with our problems.",
+    "ref_passage": "Since we are social beings, the quality of our lives depends in large measure on our interpersonal  relationships. One strength of the human condition is our possibility to give and receive support from one another under stressful conditions. Social support makes up of the exchange of resources among people based on their interpersonal ties. Those of us with strong support systems appear better able to deal with major life changes and daily problems. People with strong social ties live longer and have better health than those without such ties. Studies over types of illnesses, from depression to heart disease, show that the presence of social support helps people defend themselves against illness, and the absence of such support makes poor health more likely.\nSocial support cushions  stress in a number of ways. First, friends, relatives and co-workers may let us know that they value us. Our self-respect is strengthened when we feel accepted by others in spite of our faults and difficulties. Second, other people often provide us with informational support. They help us to define and understand our problems and find solutions to them. Third, we typically find social companionship supportive. Taking part in free-time activities with others helps us to meet our social needs while at the same time distracting   us from our worries and troubles. Finally, other people may give us instrumental support money aid, material resources, and needed services - that reduces stress by helping us resolve and deal with our problems."
+   },
+   {
+    "containment": 0.798,
+    "n_questions": 3,
+    "duplicate_questions": 0,
+    "eval_passage": "I must have been about fourteen then, and I put away the incident from my mind with\nthe easy carelessness of  youth. But the words, Carl Walter spoke that day, came back to me\nyears later, and ever since have been of great value to me.\nCarl Walter was my piano teacher. During one of my lessons he asked how much practicing I\nwas doing. I said three or four hours a day.\n\"Do you practice\n, an hour at a time?\"\n\"I try to.\"\n\"Well, don't,\" he exclaimed. \"When you grow up, time won't come in long stretches.    Practice in minutes, whenever you can find them five or ten before school, after lunch, between household tasks. Spread the practice through the day, and piano-playing will become a part of your life.\"\nWhen I was teaching at Columbia, I wanted to write, but class periods, theme-reading, and committee meetings filled my days and evenings. For two years I got practically nothing down on paper, and my excuse was that I had no time. Then I remembered what Carl Walter had said. During the next week I conducted an experiment. Whenever I had five minutes unoccupied, I sat down and wrote a hundred words or so. To my astonishment, at the end of the week I had a rather large manuscript ready for revision, later on I wrote novels by the same piecemeal method. Though my teaching schedule had become heavier than ever, in every day there were idle moments which could be caught and put to use. I even took up piano--playing again, finding that the small intervals of the day provided sufficient time for both writing and piano practice.\nThere is an important trick in this time--using formula: you must get into your work quickly. If you have but five minutes for writing, you can't afford to waste four chewing your pencil. You must make your mental preparations beforehand, and concentrate on your task almost instantly when the time comes. Fortunately, rapid concentration is easier than most of us realize.\nI admit I have never learnt how to let go easily at the end of the five or ten minutes. But life can be counted on to supply interruptions. Carl Walter has had a tremendous influence on my life. To him I owe the discovery that even very short periods of time add up to all useful hours I need, if I plunge in without delay.",
+    "ref_passage": "I must have been about fourteen then, and I put away the incident from my mind with the easy carelessness of youth. But the words, Carl Walter spoke that day, came back to me years later, and ever since have been of great value to me.\nCarl Walter was my piano teacher. During one of my lessons he asked how much practicing I was doing. I said three or four hours a day.\n\"Do you practice in long _ , an hour at a time?\"\n\"I try to.\"\n\"Well, don't, \" he said loudly. \"When you grow up, time won't come in long stretches. Practice in minutes, whenever you can find them five or ten before school, after lunch, between household tasks. Spread the practice through the day, and piano-playing will become a part of your life.\"\nWhen I was teaching at Columbia, I wanted to write, but class periods, theme-reading, and committee meetings filled my days and evenings. For two years I got practically nothing down on paper, and my excuse was that I had no time. Then I remembered what Carl Walter had said. During the next week I conducted an experiment. Whenever I had five minutes unoccupied, I sat down and wrote a hundred words or so. To my astonishment, at the end of the week I had a rather large manuscript  ready for revision. Later on I wrote novels by the same piecemeal  method. Though my teaching schedule had become heavier than ever, in every day there were moments which could be caught and put to use.\nThere is an important trick in this time-using principle: you must get into your work quickly. If you have but five minutes for writing, you can't afford to waste it in chewing your pencil. You must make your mental preparations beforehand, and concentrate on your task almost instantly when the time comes. Fortunately, rapid concentration is easier than most of us realize.\nI admit I have never learnt how to let go easily at the end of the five or ten minutes. But life can be counted on to supply interruptions. Carl Walter has had a significant influence on my life. To him I owe the discovery that even very short periods of time add up to all useful hours I need, if I throw myself into it without delay."
+   },
+   {
+    "containment": 0.769,
+    "n_questions": 3,
+    "duplicate_questions": 1,
+    "eval_passage": "Going on a road trip? The St. Louis Arch, Statue of Liberty, and Golden Gate Bridge are common great tourist sites. If you prefer offbeat places, check out the following roadside attractions.\nWorld's Largest Ball of Paint\nAlexandria, Ind. \nIn 1977, Michael Carmichael set out to create the biggest ball of paint anywhere. Starting with a baseball as centre, he painted layer by layer of paint day after day, year after year. The ball weighs more than 1,300 pounds, with more than 20,000 coats of paint, which is recognized by Guinness World Record. Visitors can paint the wall themselves and become part of the history.\nThe Museum of Dirt\nBoston, Mass. \nThe museum is the idea of Glenn Johnson. Labeled   glass bottles contain such treasures as dirt from the Great Wall of China, as well as sand from a desert in Saudi Arabia and Omaha Beach in France. Best of all, the cost of seeing this museum is dirt cheap: It's free.\nMount Horeb Mustard Museum \nMount Horeb, Wis. \nIt's heaven for hotdog lovers! This museum says it has to have the world's largest collection for prepared mustard . Its more than 4,100 bottles of spices  come from 60 nations, including Turkey and China. Visitors learn the history of mustard, from how it's made to how it's advertised and sold. The museum's creator, Barry Levenson, loves mustard so much that he even puts it on ice-cream!\nPaper House\nRockport, Mass. \nSwedish immigrant  Ellis Stenman was much ahead of his time in 1922, when he started to build a two-room house almost entirely out of newspaper. At the time, people didn't give much---if any---thought to recycling paper. In fact, \"recycling\" wasn't even a word yet. The house is framed with wood, but the walls are made of 210 layers of newspaper. In all, he used about 100,000 newspapers.",
+    "ref_passage": "Going on a road trip? The St. Louis Arch, Statue of Liberty and Golden Gate Bridge are great tourist sites. But if you prefer  _ destinations, check out the following roadside attractions.\nWorld's Largest Ball of Paint\nAlexandria, Ind.\nIn 1977, Michael Carmichael set out to create the biggest ball of paint anywhere. Starting with a baseball as center, he painted layer after layer of paint day after day, year after year. The ball weighs more than 1,300 pounds, with more than 20,000 coats of paint, which is recognized by Guinness World Records. Visitors can paint the ball themselves and become part of history.\nThe Museum of Dirt\nBoston, Mass.\nThe museum is the idea of Glenn Johnson. Labeled   glass bottles contain such treasures as dirt from the Great Wall of China, as well as sand from a desert in Saudi Arabia and Omaha Beach in France. Best of all, the cost of seeing this museum is dirt cheap: It's free.\nMount Horeb Mustard Museum\nMount Horeb, Wis.\nIt's heaven for hotdog lovers! This museum claims to have the world's largest collection of prepared mustard . Its more than 4, 100 bottles of spices come from 60 nations, including Turkey and China. Visitors learn the history of mustard, from how it's made to how it's advertised and sold. The museum's creator, Barry Levenson, loves mustard so much that he even puts it on ice cream!\nPaper House\nRockport, Mass.\nSwedish immigrant   Ellis Stenman was much ahead of his time in 1922, when he started to build a two-room house almost entirely out of newspaper. At the time, people didn't give much, if any, thought to recycling paper. In fact, \"recycling\" wasn't even a word yet. The house is framed with wood, but the walls are made of 215 layers of newspaper. In all, he used about 100,000 newspapers. ks5u"
+   },
+   {
+    "containment": 0.855,
+    "n_questions": 3,
+    "duplicate_questions": 0,
+    "eval_passage": "City Varieties\nThe Headrow, Leeds. Tel. 430808\nOct 10-11 only A Night at the Varieties.All the fun of an old music hall with Barry Cryer, Duggle Brown, 6 dancers, Mystina, Jon Barker, Anne Dural and the Tony Harrison Trio. Laugh again at the old jokes and listen to your favourite songs.\nPerformances: 8 pm nightly.\nAdmission: L5; under 16 or over 60: L4.\nYork Theatre Royal\nprefix = st1 /St Leonard's Place, York. Tel. 223568\nSept 23- Oct 17 Groping for Words-- a comedy by Sue Townsend. Best known for her Adrian Mole Diaries, Townsend now writes about an evening class, which two men and a woman attend. A gentle comedy.\nAdmission: First night, Mon: L2; Tues- Fri: L3.25 - 5.50; Sat: L3.50 - 5.75.\nHalifax Playhouse\nKing's Cross Street, Halifax. Tel. 365998\nOct 10-17 On Golden Pondby Ernest Thompson. This is a magical comedy about real people. A beautifully produced, well-acted play for everyone. Don't miss it.\nPerformances: 7:30 pm.\nAdmission: L2. Mon: 2 seats for the price of one.\nGrand Theatre\nOxford Street, Leeds. Tel. 502116\nRestaurant and Cafe   \nOct 1-17 The Secret Diary of Adrian Mole, Aged 13. Sue Townsend's musical play, based on her best-selling book.\nPerformances: Evenings 7:45. October 10-17, at 2:30 pm. No Monday performances.\nAdmission: Tues-Thurs: L2- 5; Fri & Sat: L2- 6.",
+    "ref_passage": "City Varieties\nThe Headrow, Leeds.Tel.430808.\nOct 10--11 only.A Night at the Varieties.All the fun of an old music hall with Barry Cryer, Duggle Brown, 6 dancers, Mystina, Jon Barker, Anne Dural and the Tony Harrison Trio; Laugh again at the old jokes and listen to your favorite songs.\nPerformances: 8 pm nightly.\nAdmission: L5; under 16 or over 60: L4.\nYork Theatre Royal\nSt Leonard's Place, York.Tel.223568.\nSept 23--Oct 17 Groping for Words--a comedy by Sue Townsend.Best known for her Adrian Mole Diaries, Townsend now writes about an evening class, which two men and a woman attend.A gentle comedy.\nAdmission: First night, Mon: L2; Tues--Fri: L3.25--5.50; Sat: L3.50--5.75.\nHalifax Playhouse\nKing's Cross Street, Halifax.Tel.365998.\nOct 10--17 On Golden Pond by Ernest Thompson.This is a magical comedy about real people.A beautifully produced, well-acted play for everyone.Don't miss it.\nPerformances: 7:30 pm.\nAdmission: L2.Mon: 2 seats for the price of one.\nGrand Theatre\nOxford Street, Leeds.Tel.502116.\nRestaurant and Cafe.\nOct--17 The Secret Diary of Adrian Mole, Aged 13.Sue Townsend's musical play, based on her best-selling book.\nPerformances: Evenings 7:45.October 10--17, at 2:30 pm.No Monday performances.\nAdmission: Tues--Thurs: L2--5; Fri & Sat: L2--6."
+   },
+   {
+    "containment": 0.584,
+    "n_questions": 3,
+    "duplicate_questions": 0,
+    "eval_passage": "An old friend from California called from the airport to tell me that he had arrived. I was not able to leave the office, but I had made plans for his arrival. After explaining   where my new house was, I told him that I had left the key under the doormat  . Since I knew it would be pretty late before I could get home, I suggested that he make himself at home and help himself to anything that was in the refrigerator .\nTwo hours later my friend phoned me from the house. At the moment, he said, he was listening to some of my records after having had a delicious meal. Now, he said, he was drinking a glass of orange juice. When I asked him if he had had any difficulty finding the house, he answered that the only problem was that he had not been able to find the key under the doormat, but luckily, the living room window by the apple tree had been left open and he had climbed in through the window. I listened to all this in great surprise. There is no apple tree outside my window, but there is one by the living room window of my next door neighbor's house!",
+    "ref_passage": "The city of Venice,in  Italy,is one of a kind.It is built on more than 120 islands,just off arrival.After explaining where my new house was,I told him that I had left the key under the doormat.Since I knew it would be quite late before I could get back,I suggested that be make himself at home and help himself to anything that was kept in the refrigerator .\nTwo hours later my friend phoned me from the house.At the moment,he said,he was listening to some of my records after having had a nice meal.He had found the pan and meat in the refrigerator.Now,he was drinking a cup of tea and hoped that I would join him soon.When I asked him if he bad any difficulty finding the house,he answered that the only problem  was that he had not been able to find the key under the doormat,but luckily,the living room window by the apple tree had been left open and  he had climbed in through the window.I listened to all this in great surprise.There is no apple tree outside my window,but there is one by the living room window of my next-door  neighbor's house!"
+   }
+  ]
+ },
+ {
+  "reference": "race_middle:train",
+  "evaluated": "race_high:test",
+  "items": [
+   {
+    "row": 1927,
+    "ref_row": 131,
+    "containment": 0.714,
+    "stem_containment": 1.0,
+    "options_shared": 4,
+    "n_options": 4,
+    "category": "duplicate",
+    "reviewed": "duplicate",
+    "review_note": "",
+    "eval_stem": "If you like children and have two days free, you can call at    _  for a job.",
+    "eval_options": [
+     "766588",
+     "633800",
+     "556779",
+     "558366"
+    ],
+    "ref_stem": "If you like children and have two days free, you can call at   _  for a job.",
+    "ref_options": [
+     "556779",
+     "558366",
+     "766588",
+     "633800"
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "containment": 0.912,
+    "n_questions": 3,
+    "duplicate_questions": 0,
+    "eval_passage": "One day Mr. Brown sees a young woman in the street with children. He is very surprised because all the children are wearing the same clothes. White caps, blue coats and yellow trousers.\n\"Are all these children yours?\" he asks the woman.\n\"Yes, they are.\" she answers.\n\"Do you always dress them in the same clothes ?\" asks Mr. Brown.\n\"Yes,\" answers the mother. \"When we have four children, we dress them in the same clothes because we don't want to lose any of them. It is easy to see our children among other children because they are all wearing the same clothes.\nAnd now we have ten, we dress them like this because we don't want to take other children home by mistake. When there are other children among ours, it is easy to see them because their clothes are different.",
+    "ref_passage": "One day Mr Brown sees a young woman with several children in the street. He is very surprised  because all the children are wearing the same clothes. White caps, blue coats and yellow trousers. \"Are all these children yours?\" he asks the woman. \"Yes, they  are,\" she  answers. \"Do you always dress them in the same clothes? \" asks Mr Brown. \"Yes,\" answers  the  mother. \"When we have four children, we dress them in the same clothes because we don't want to lose any of them. It is easy to see our children among other children because they are all wearing the same clothes. And now we have ten, we dress them like this because we don't want to take other children home by mistake . When there are other children among ours, it is easy to see them because their clothes are different.\""
+   },
+   {
+    "containment": 0.545,
+    "n_questions": 3,
+    "duplicate_questions": 0,
+    "eval_passage": "Sir Steven Redgrave\nWinner of 5 Olympic Gold Medals\n\"In 1997 I was found to have developed diabetes . Believing my career was over, I felt extremely low. Then one of the specialists said there was no reason why I should stop training and competing. That was it -- the encouragement I needed. I could still be a winner if I believed in myself. I am not saying that it isn't difficult sometimes. But I wanted to prove to myself that I wasn't finished yet. Nothing is to stand in my way.\"\nKaren Pickering\nSwimming World Champion\n\"I swim 4 hours a day, 6 days a week. I manage that sort of workload by putting it on top of my diary. This is the key to success -- you can't follow a career in any field without being well-organized. List what you believe you can achieve. Trust yourself, write down your goals for the day, however small they are, and you'll be a step closer to achieving them.\"\nKirsten Best\nPoet & Writer\n\"When things are getting hard, a voice inside my head tells me that I can't achieve something. Then, there are other _ , such as family or hobbies. The key is to concentrate. When I feel tense, it helps a lot to repeat words such as 'calm', 'peace' or 'focus', either out loud or silently in my mind. It makes me feel more in control and increases my confidence. This is a habit that can become second nature quite easily and is a powerful psychological  tool\"",
+    "ref_passage": "Sir Steven Redgrave--Winner of 5 Olympic Gold Medals\n\"In 1997 I was found to have developed diabetes  , believing the profession  trained for the whole of my life ended, I felt very sorry. Then one of my friends said there was no reason why I should stop training. That was it--the encouragement I needed. I could still be a winner if I believed in myself. I am not saying that it isn't difficult sometimes. But I wanted to prove to myself that I wasn't finished yet. Nothing is to stand in my way.\"\nKaren Pickering--Swimming World Champion  \n\"I swim 4 hours a day, 6 days a week. I manage that amount  of work by putting it on top of my diary. This is the key to success--you can't follow a profession in any field without being well-organized. Make a list of what you believe you can achieve. Trust yourself, write down your goals for the day, however small they are, and you'll be a step closer to achieving them.\"\nKristen Stewart--Actress\n\"When things are getting hard, a voice inside my head tells me that I can't achieve anything. Then, there are other _ , such as family or hobbies. The key is to give most of your attention to one thing. When I feel nervous, it helps a lot to repeat words such as 'calm', 'peace', either out loud or silently in my mind. It makes me feel more in control and improves my confidence. This is a habit and is a powerful psychological  tool.\""
+   },
+   {
+    "containment": 0.654,
+    "n_questions": 3,
+    "duplicate_questions": 0,
+    "eval_passage": "You have heard of Webster Toys. Webster's have made good, safe, interesting toys for more than a hundred years. Now we sell them, and children play with them, in countries fromprefix = st1 /New ZealandtoNorway, and fromJapantoBrazil. We are looking for someone to sell our toys in the Far East. He (or she) will be between the ages of thirty and forty. He will already have some years of selling in world markets behind him. He will speak good English, and at least one other language of the Far East.\n   The person we are looking for will live inSingapore, and work in our office there, but he will travel for up to six months in any one year. He will know the Far East quite well already. He will know how to sell in old markets and where to find new ones. He will understand money and make more than ever before, for himself, and for Webster Toys.\n   Webster's want someone who can stand on his own feet. If you think you are the person we are looking for, write to Mr. J. Sloman at our Head Office.",
+    "ref_passage": "You have heard of Webster Toys. Webster has made good, safe, interesting toys for more than 100 years. Now we sell them, and children play with them, in countries from New Zealand to Norway, and from Japan to Brazil. We are looking for someone to sell our toys in the Far East. He will be between thirty and forty. He will already have some years of selling in world markets behind him. He will speak good English, and at least one other language of the Far East.\nThe person we are looking for will live in Singapore, and work in our office there,  but he will travel for up to six months in any one year. He will know the Far East quite well already. He will know how to sell in old markets and where to find new ones. He will understand money and make more than ever before, for himself, and for Webster Toys.\nWebster wants someone who can stand on his own feet. If you think you are the person we are looking for, write to Mr J. Sloman at our head office in London."
+   },
+   {
+    "containment": 0.595,
+    "n_questions": 3,
+    "duplicate_questions": 0,
+    "eval_passage": "Most painters discover a style of painting that is fit for them and stick to that, especially if people admire their pictures. But Picasso, the great Spanish painter, was like a man who had not yet found his own particular style of painting. He kept on struggling to find the perfect expression till his death in 1973.\nSome of Picasso's painting are rich, soft color1ed and beautiful. Others are ugly and cruel and strange. But such paintings allow us to imagine things for ourselves. They force us to say to ourselves,\"What does he see that makes him paint like that?\" And we begin to look under the surface of the things we see..\nPicasso painted thousands of pictures in different styles. Sometimes he painted the natural look of things. Sometimes he seemed to break them apart and throw the pieces in our faces. He showed us what the mind knows as well as what the eyes see. At the age of 90,he remained as curious about the world as he had been when he was young. That is why people have called him \"the youngest painter in the world.\"",
+    "ref_passage": "Most painters discover a style of painting that suits them and stick to  that, especially if people admire their pictures. As artist grows older his picture may alter , but not very much. But Picasso, the great Spanish painter, was like a man who had not yet found his own particular style of painting. He kept on struggling  to find the perfect expression till his death in 1973.\nSome of Picasso's paintings are rich, soft colored and beautiful. Others are ugly and cruel and strange. But such paintings allow us to imagine things for ourselves. They force us to say to ourselves, \"What does he see that makes him paint like that?\" And we begin to look beneath the surface of the things we see.\nPicasso painted thousands of pictures in different styles. Sometimes he painted the natural look of things. _ He showed us what the mind knows as well as what the eye sees. At the age of 90 he remained as _ about the world as he had been when he was young. That is why people have called him \"the youngest painter in the world\"."
+   },
+   {
+    "containment": 0.514,
+    "n_questions": 3,
+    "duplicate_questions": 0,
+    "eval_passage": "New rules and behavior standards for the middle school students came out in March. Middle school is going to use a new way to decide who the top students are. The best students won't only have high marks. They will also be kids who don't dye  their hair, smoke or drink. The following are some of the new rules.\nTell the truth. Have you ever copied others' work in an exam? Don't do it again if you did it before! That's not something an honest student should do. If you have played computer games for two hours in your room, don't tell your parents you have done your homework.\nDo more at school. Good students love animals and care for other people. April is a bird-loving month in China. Did your school do anything to celebrate? If so, you should join it! In this way, you can learn more about animals and how to protect them. When more people work together, you can get more fun. Have you ever quarreled with your teammates when your basketball team lost? Only working together can make your team stronger. Be friendly to the people you are with. Try to think of others, not only yourself. \nBe open to new ideas. Have you ever thought that people could live on the moon? Maybe you'll discover the truth someday. Don't look down on new ideas. Everyone's ideas are important. You should welcome them, because new ideas make life better for everyone.\nProtect yourself. Has anyone ever taken money from one of your classmates? Don't let it happen to you. If you have to go home late, you should let your parents know. \nUse the Internet carefully. The Internet can be very useful for our studies. But some things on the Internet aren't for kids, so try to look at Web pages that are good for you. You can use the Web for fun or homework. Can you find any good websites for children? Here are some.\nhttp: // kids. eastday. com; http: // www. chinakids. net.com; http:// www. cycnet. com.",
+    "ref_passage": "New rules and behaviour standards   for middle school students have come out. The middle school is going to use a new way to decide who the top students are. The best students won't only have high marks. They will also be kids who don't smoke, drink or dye   their hair. The following are some of the new rules.\nTell the truth. Have you ever copied someone else's work on an exam? Don't do it again! That's not something that an honest student should do. If you have played computer games for two hours in your room, don't tell your parents you have done homework.\nDo more at school. Good students love animals and care for other people. April is Bird Loving Month in China. Is your school doing anything to celebrate it? You should join! That way, you can learn more about animals and how to protect them. When more people work together, it is more fun for everyone.\nHave you fought with your teammates when your basketball team lost? Only working together can make your team stronger. Be friendly to the people you are with. Try to think of others, not only yourself.\nBe open to new ideas. Have you ever thought that people could live on the moon? Maybe you'll discover Earth II someday. Don't look down on new ideas. Everyone's ideas are important. You should welcome them because new ideas make life better for everyone.\nProtect yourself. Has someone ever taken money from one of your classmates? Don't let it happen to you. If you have to go home late, you should let your parents know.\nUse the Internet carefully. The Internet can be very useful for your studies. But some things on the Internet aren't good for kids, do try to look at _ pages that aren't good for you. You can use the Web for fun or homework. Can't you find any good Web sites for children? Here are some: http://kinds.eastday.com / http://www.chinakids.net.com / http://www.cyenct.com"
+   },
+   {
+    "containment": 0.699,
+    "n_questions": 3,
+    "duplicate_questions": 1,
+    "eval_passage": "Are you hard-working? Do you like to meet people? If your answer is \"Yes\", then we have a\njob for you as a waiter. \nCall AL Hotel at 556779!  \n    (2) SUMMER JOB \nDo you like to talk with people? Do you like to write stories? If you want to work for our magazine as a reporter, please call Karen at 558366. \n(3) HELP WANTED \n Do you like babies? Can you look after one baby for two days? If you are sure to take food \ncare of it, call us at 766588. $80 or more. Today! Hurry!   \n (4)CLEANER WANTED \nCan you make a large house clean and tidy? \nIf you hope to get the job paid at $20 once, call us this evening 18:00-20:00.   Tel:633800",
+    "ref_passage": "We can see ads  everywhere. Here are four ads. Please read them carefully.\n(1)WANTED\nAre you hard-working? Do you like to meet people? If your answer is \"Yes\", then we have\na job for you as a waiter. Call AL Hotel at 8556779!\n(2)SUMMER JOB\nDo you like to talk with people? Do you like to write stories? If you want to\nwork for our magazine as a _ , please call Karen at 85558366.\n(3)HELP WANTED\nDo you like babies? Can you look after one baby for two days? If you are sure to take good\ncare of it, call us at 8766588. $80 or more.\nToday! Hurry!\n(4)CLEANER WANTED\nCan you make a large house clean and tidy? If you hope to get the job paid at $ 20 once,\ncall us this evening 18:00~20:00. Tel: 8633800"
+   },
+   {
+    "containment": 0.637,
+    "n_questions": 5,
+    "duplicate_questions": 0,
+    "eval_passage": "It was just three degrees above zero. \"That's cold,\" thought Jane as she got ready to deliver her morning papers. Jane has 50 customers, and on cold mornings when she couldn't ride her bike, it took her more than an hour to make her rounds.\nAs she collected her papers and put them into a big canvas bag, Jane regretted that she hadn't finished her math homework the night before. There was still time. She'd hurry with the papers and finish the math before breakfast.\nLess than an hour later, Jane was nearly finished. She had only five customers to go. She could then head for home to complete her math while her mom fixed breakfast. As she rounded the corner, she saw a car in the middle of the street. It was Mr. Zimmerman, the elderly man who walked with a walking stick. His car was out of gas.\n\"I'd like to help Mr. Zimmerman,\" thought Jane. \"but if I do, I won't have time to do my homework.\" She hated to think what Mr. Roberts would say if she hadn't completed her papers.\n\"It's his own fault for running out of gas,\" Jane talked to herself, \"the station is only a half mile down the street. Surely Mr. Zimmerman can walk that far, even on a cold morning like this... can't he?\" As she walked down the street, Jane wondered what to do.",
+    "ref_passage": "It was just three degrees above zero.\"That's cold\", thought Jane as she got ready to deliver her morning papers . Jane had 50 customers ,and on cold mornings when she couldn't ride her bicycle , it took her more than an hour to make her rounds.\nAs she collected her papers and put them into a big canvas bag , Jane regretted that she hadn't finished her maths homework the night before . There was still time . She would hurry with the papers and finish the maths before breakfast.\nLess than an hour later Jane nearly finished. She had only five customers to go.\nShe could then go home to finish her maths homework while her Mom cooked breakfast . As she rounded the corner , she saw a car in the middle of the street . It was Mr Zimmerman , the elderly man who walked with a walking stick . His car was out of gas .\n\"I'd like to help Mr Zimmerman,\" thought Jane ,\"but if I do , I won't have time to do my homework.\" She hated to think what Mr Robert would say if she didn't finish  papers.\n\"It's his own fault for running out of gas,\" Jane talked to herself. \"The station is only a half mile down the street . Surely Mr Zimmerman can walk that far, even on a cold morning like this...can't he?\" As she walked down the street , Jane still wondered what to do."
+   },
+   {
+    "containment": 0.8,
+    "n_questions": 3,
+    "duplicate_questions": 0,
+    "eval_passage": "Experts say that students usually need eight to ten hours' sleep at night, but most Chinese students do not get enough sleep. Some Chinese parents are usually glad to see their children study late. They will think their children work very hard. But not all parents are happy about this. Once a mother told us that every morning her 10-year-old boy put up one finger with his eyes still closed, begging for one more minute to sleep. Like thousands of students \"early birds\" in China, he has to get up before six every morning. \n  A report shows that without a good night's sleep, students seem to be weaker than they should be. Many students have fallen asleep during class at one time or another. Too much homework is not the only reason why students stay up late. Some watch TV or play the computer games late into the night.\n  Experts have said that students should develop good study habits. So some clever students never study late, they are able to work well in class.",
+    "ref_passage": "Expert  say that students usually need eight to ten hours' sleep at night, but most Chinese students do not get enough sleep. Some Chinese parents are usually glad to see their children studying late. They will think their children work very hard, but not all parents are happy about this. Once a mother told us tat every morning her 10-year-old boy put up one finger  with his eyes still closed, begging  for one more minute to sleep. Like thousands of students \" early birds\" in China, he has to get up before six every morning.\nA report shows that without a good night's sleep, students seem to be weaker  than they should be. Many students have fallen asleep during class at one time or another. Too much homework is not the only reason why students stay up late. Some watch TV or play the computer games late into the night.\nExperts have ever said that the students should develop good study habits. So some clever students never study last, they are able to work well in class."
+   },
+   {
+    "containment": 0.792,
+    "n_questions": 4,
+    "duplicate_questions": 0,
+    "eval_passage": "Big  Brothers  Big  Sisters  is  based  on  the  simplicity  and  power  of  friendship.  It  is  a  program  which  provides  friendship  and  fun  by  matching _ (ages  7-17)  with  a  volunteer  adult  who  can  be  both  a  role  model  and  a  supportive  friend.\nVolunteer  tutors  come  from  all  walks  of  life--married,  single,  with  or  without  children.  Big  Brothers  and  Big  Sisters  are  not  replacement  parents  or  social  workers.  They  are  tutors:  someone  to  trust,  to  have  fun  with,  to  talk  and  go  to  when  needed.\nA  Big  Sister  and  Little  Sister  will  generally  spend  between  one  and  four  hours  together  three  or  four  times  each  month  for  at  least  twelve  months.  They  enjoy  simple  activities  such  as  a  picnic  at  a  park,  cooking,  playing  sport  or  going  to  a  football  match.  These  activities  improve  the  friendship  and  help  the  young  person  develop  positive  self-respect,  confidence  and  life  direction.\nBig  Brothers  Big  Sisters  organizations  exist  throughout  the  world.  It  is  the  largest  and  most  well-known  provider  of  tutor  services  internationally  and  has  been  operating  for  25  years.\nEmily  and  Sarah  have  been  matched  since  March  2008.  Emily  is  a  10-year-old  girl  who  has  experienced  some  difficulties  being  accepted  by  her  schoolmates  at  school.  \"I  was  pretty  sure  there  was  something  wrong  with  me.\"\nEmily's  mum  came  across  Big  Brothers  Big  Sisters  and  thought  it  would  be  of  benefit  to  Emily  by  \"providing  different  feedback   about  herself  other  than  just  relying  on  schoolmates  to  measure  her  self-worth.  \"\nSarah  wanted  to  get  involved  in  a  volunteer  program.  \"I  paid  close  attention  to  it  and  found  out  how  to  be  a  part  of  it.  I  thought  it  would  be  fun  for  me  to  get  involved  in  making  time  to  do  something  because  sometimes  it's  all  work  and  no  play.  \"\nBig  Brothers  Big  Sisters  has  been  of  great  benefit  and  enjoyment  to  both  Emily  and  Sarah.  They  love  and  look  forward  to  their  time  together  and  the  partnership  has  certainly  helped  Emily  be  more  comfortable  in  being  the  wonderful,  happy  and  unique  girl  she  is!",
+    "ref_passage": "Big Brothers Big Sisters is based on the simplicity and power  of friendship.It is a program which provides friendship and fun by matching _ (ages 7-17) with a volunteer adult who can be both a role model and a supportive friend.\nVolunteer tutors come from all walks of life--married, single, with or without children. Big Brothers and Big Sisters are not replacement parents or social workers. They are tutors: someone to trust, to have fun with, to talk and go to when needed.\nA Big Sister and Little Sister will generally spend between one and four hours together three or four times each month for at least twelve months. They enjoy simple activities such as a picnic at a park, cooking, doing sports or going to a football match. These activities improve the friendship and help the young person develop self-respect, confidence and life direction.\nBig Brothers Big Sisters organizations can be found throughout the world. It is the largest and most well-known provider of tutor services internationally and has been operating for 25 years.\nEmily and Sarah have been matched since 2008. Emily is a 15-year-old girl who has experienced some difficulties being accepted by her schoolmates at school. \" I was pretty sure there was something wrong with me.\"\nEmily's mum came across Big Brothers Big Sisters and thought it would be of benefit to Emily by \"providing different feedback about herself other than just depending on schoolmates to measure  her self-worth.\nSarah wanted to get involved  in a volunteer program. \"I googled it and found out how to be a part of it. I thought it would be fun for me to get involved in making time to do something because sometimes it is all work and no play.\"\nBig Brothers Big Sisters has been of great benefit and enjoyment to both Emily and Sarah. They love and look forward to their time together and the partnership has certainly helped Emily be more comfortable in being the wonderful and happy girl she is!"
+   },
+   {
+    "containment": 0.566,
+    "n_questions": 4,
+    "duplicate_questions": 0,
+    "eval_passage": "Most people buy a lot of gifts just before Christmas. But some people think we buy too much. They have started a special day called Buy Nothing Day. They don't want anyone to go shopping on that day.\nBuy Nothing Day is November 29. It's 25 days before Christmas. It's after Thanksgiving Day and often the first day of Christmas shopping. At this time, we see ads in Newspapers and on TV telling us to \"buy, buy, buy!\"\nThe idea for Buy Nothing Day started in Vancouver, British Columbia. Now people all over the world celebrate Buy Nothing Day. In California, parents and children get together to read stories, sing songs, and paint pictures. The children talk about why they don't need a lot of toys. This year, in Manchester, England, people dressed up in costumes  to tell people that we buy too much.\nIn Albuquerque, New Mexico, high school students wanted to tell other students about Buy Nothing Day. They organized a spaghetti dinner to give people information about Buy Nothing Day. They asked restaurants in the neighborhood to donate  the food. They made posters and talked to other students about it. The dinner was a big success, and many students agreed not to buy anything on November 29. The students at high schools liked the idea of this new tradition. Next year, they want to have another dinner to tell more people about Buy Nothing Day!",
+    "ref_passage": "Most people buy a lot of gifts just before Christmas. But some people think we  buy too much. They have started a special day called Buy Nothing Day. They don t want anyone to go shopping on that day.\nBuy Nothing Day is on November 29th. It is 25 days before Christmas. At that time, we see ads in newspapers and on TV telling us to \"buy,buy, buy!\"\nThe idea for Buy Nothing Day started in Vancouver, British Columbia. Now people all over the world celebrate Buy Nothing Day. In California, USA, parents and children get together to read stories, sing songs and paint pictures. The children talk about why they don t need many toys. Last year, in Manchester, England, people dressed up in costumes to tell people that we buy too much.\nIn Albuquerque, New Mexico,high school students wanted to tell other students about Buy Nothing Day. They organized a dinner to give people information about Buy Nothing Day. They asked restaurants in the neighbours to donate the food. They put up posters and talked to other students about it. The dinner was a big success, many students liked the idea of this new tradition. This year, they want to have another dinner to tell more people about Buy Nothing Day."
+   }
+  ]
+ },
+ {
+  "reference": "race_middle:train",
+  "evaluated": "race_high:val",
+  "items": [],
+  "passages": [
+   {
+    "containment": 0.994,
+    "n_questions": 2,
+    "duplicate_questions": 0,
+    "eval_passage": "\"Sometimes you just get a strict teacher. Instead of letting others know that this isn't your favorite class. Make an effort to show your teacher you are doing your best.\"\n--Jocelyn Howard, 16\n\"Learn to put your activities in order of importance. School comes first, and if you just study as soon as you get home, it's OK. You can also relax and play computers or do the other things you enjoy. But don't settle for   just  _ Try hard! And don't be afraid to get help from teachers.\"--April Madlangbanyan, 17\n\"If you have trouble getting along with a specific teacher, pray about it. Ask God to help you see that teacher through HIS EYES, not your own. And talk with that teacher. Good communication can strengthen any relationship-even with a hard-to-get-along-with teacher.\"                                                                                                                                        --Lisa Shaw, 21\n\"Being a good student means being organized. Remember to bring all your supplies, everything-to each class every day. Make sure that you'll never skip   class. And when you're in class,really pay attention! Don't let yourself daydream or write notes to friends. Completing your homework on time is also important.\"                       --Victoria Walsh, 16[%~&:*@]\n\"When you're having trouble getting along with a certain teacher, stay calm! You may not agree with him or her, but you've got to remember the teacher is the authority   figure. So make sure that you're respectful and open-minded. Ask for a specific time the two of you can talk. Explain yourself and address   problem, not the teacher.\"\n--Amanda Baken, 18\n\"Being a good student means studying often, not just cramming   before a test. Identify   your weak areas. For example, maybe you don't have good reading skills or it's hard for you to take notes. Once you identify what your weakness is, ask for help in these specific areas. Be willing to go in early or stay after school to get extra help. Go into the school year knowing that being a good student will require time and effort!\"\n--Tiffany Irving, 20\n,,. (2,10)",
+    "ref_passage": "\"Sometimes you just get a strict teacher.Instead of letting others know that this isn't your favorite class.Make an effort to show your teacher you are doing your best.\"\njocelyn Howard,16\n\"Learn to put your activities in order of importance.School comes first,and if you just study as soon as you get home,it's OK.You can also relax and play computers or do the other things you enjoy.But don't settle for just _ .Try hard! And don't be afraid to get help from teachers.\"\nApril Madlangbanyan,17\n\"If you have trouble getting along with a specific teacher,pray about it.Ask God to help you see that teacher through HIS EYES,not your own.And talk with that teacher.Good communication can strengthen any relationship-even with a hard-to-get-along-with teacher.\"\nLisa Shaw, 21\n\"Being a good student means being organized.Remember to bring all your supplies, everything-to each class every day.Make sure that you'll never skip class.And when you're in class,really pay attention! Don't let yourself daydream or write notes to friends.Completing your homework on time is also important.\"\nVictoria Walsh.16\n\"When you're having trouble getting along with a certain teacher,stay calm! You may not agree with him or her,but you've got to remember the teacher is the authority  figure.So make sure that you're respectful and open-minded.Ask for a specific time the two of you can talk.Explain yourself and address problem,not the teacher.\"\n----Amanda Baken,18\n\"Being a good student means studying often,not just cramming before a test.Identify your weak areas.For example,maybe you don't have good reading skills or it's hard for you to take notes.Once you identify what your weakness is,ask for help in these specific areas.Be willing to go in early or stay after school to get extra help.Go into the school year knowing that being a good student will require time and effort!\"\nTiffany Irving,20"
+   }
+  ]
+ },
+ {
+  "reference": "race_middle:train",
+  "evaluated": "race_middle:val",
+  "items": [
+   {
+    "row": 128,
+    "ref_row": 1332,
+    "containment": 0.812,
+    "stem_containment": 1.0,
+    "options_shared": 3,
+    "n_options": 4,
+    "category": "duplicate",
+    "reviewed": "duplicate",
+    "review_note": "",
+    "eval_stem": "If the writer continues the article.he would most likely write about  _  .",
+    "eval_options": [
+     "ways to keep the air and water clean",
+     "more national parks in the world",
+     "his wonderful trip to the Grand Canyon",
+     "famous historic wonders in Africa"
+    ],
+    "ref_stem": "If the writer continues the article ,he would most likely write about   _  .",
+    "ref_options": [
+     "ways to keep the air and water clean",
+     "more national parks in the world",
+     "his wonderful trip to the Grand Canyone",
+     "famous historic wonders in Africa"
+    ]
+   },
+   {
+    "row": 156,
+    "ref_row": 1734,
+    "containment": 0.8,
+    "stem_containment": 1.0,
+    "options_shared": 3,
+    "n_options": 4,
+    "category": "duplicate",
+    "reviewed": "duplicate",
+    "review_note": "",
+    "eval_stem": "Which of the following is TRUE according to the passage?",
+    "eval_options": [
+     "The writer is too shy to give others directions",
+     "The writer has a very poor sense of directions",
+     "The writer never got lost when she was young.",
+     "The man was quite nervous when he saw the writer."
+    ],
+    "ref_stem": "Which of the following is TRUE according to the passage?",
+    "ref_options": [
+     "The writer is too shy to give others directions.",
+     "The writer has a very poor sense of direction.",
+     "The writer never got lost when she was young.",
+     "The man was quite nervous when he saw the writer."
+    ]
+   },
+   {
+    "row": 432,
+    "ref_row": 1676,
+    "containment": 0.9,
+    "stem_containment": 1.0,
+    "options_shared": 3,
+    "n_options": 4,
+    "category": "duplicate",
+    "reviewed": "duplicate",
+    "review_note": "",
+    "eval_stem": "Xiao Ming thinks he can be a famous   _   or a famous writer.",
+    "eval_options": [
+     "musician",
+     "actor",
+     "sportsman",
+     "singer"
+    ],
+    "ref_stem": "Xiao Ming thinks he can be a famous  _   or a famous writer.",
+    "ref_options": [
+     "musician",
+     "actor",
+     "sportsman",
+     "Writer"
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "containment": 0.83,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "Dou Kou, a Chinese boy, is called \"the youngest writer in the world\". He has written 3 books so far. Dou Kou was born in Jiangsu Province in 1994. When he was 7 months old, his parents started working in over 30 different cities, such as Xi'an and Shenzhen. This kind of life gave him things to think and write about.\nWhen Dou Kou was 9 months old, he could speak and at the age of one he could say five to six hundred words. At 3, he could look up words in the dictionary. At 4, his father taught him to learn something. His parents like reading very much. So does he. At the age of 5, he began writing fairy tales.\nHis fairy tales are all from his life. One day, he found many mice in the house. They not only ate their food but also hurt his mother's hand. So he thought, \"If we give mice the stomachs (  ) of cows, they'll eat grass and it'll be helpful to people. \" This was his first fairy tale \"Change Stomachs for Mice\". At 6, he wrote a novel about his own life in different cities with his parents.\nNow, he studies well in a middle school. He has written his third book, the novel called \"Eyes of Childhood\". He says, \"I am not different from other children. I just wrote several books,",
+    "ref_passage": "Dou Kou, a Chinese boy, is called \"the youngest writer in the world\" .He has written 3 books now.\nDou Kou was born in Jiangsu Province in 1994. When he was 7 months old, his parents started working in over 30 different cities, such as Xi'an and Shenzhen .This kind of life gave him things to think\nand write about.\nWhen Dou Kou was 9 months old, he could speak and at the age of one he could say five to six hundred words. At 3, he could look up words in the dictionary. At 4, his father taught him to learn something. His parents like reading very much. So does he. At the age of 5, he began writing fairy tales\n .\nHis fairy tales are all from his life. One day ,he found many mice in the house. They not only ate their food but also hurt his mother's hand. So he thought, \"lf we give mice the stomachs  of cows, they'll eat grass and it'll be helpful to people. \" This was his first fairy tale Change, Stomach for Mice.\nAt 6, he wrote a novel about his own life in different cities with his parents.\nNow, he studies well in a middle school. He has written his third book, the novel- called Eyes of Childhood ."
+   },
+   {
+    "containment": 0.542,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "Lucy Li is only an 11-year-old girl, but she's the youngest person to qualify for   a US Women's Open Golf Tournament  .\nShe qualified for the US Women's Open in May 2014. And today she is playing with some of the best female golfers in the world. Earlier this week Li said that she wasn't nervous  . \"I just want to have fun and play the best I can and I really don't care about the result. I can learn a lot from these great players.\"\nLi doesn't spend all her time golfing. Her favourite subjects are Maths, History, and Science and she loves to read. She also loves medicine, diving, badminton, dancing and table tennis. But golf is her favourite sport. \"I like golf because it's different from other sports. Anybody can play it,\" she said.\nSome golfers are worried that Li isn't quite ready. \"When I found out she qualified, I said, where does she go from here? You qualify for an Open at 11, and what do you do next? If it was my daughter, I wouldn't let her play in the US Open at 11, but that's just me,\" said world champion Stacy Lewis.",
+    "ref_passage": "Posted: 06/19/2014 12:00 a.m.\nLucy Li, an 11-year-old girl, is the youngest person to qualify for   a US Women's Open golf tournament  .\nShe was qualified for the US Women's Open in May. When she set a new record by seven strokes .And today she is playing against some of the best female golfers in the world.\nEarlier this week Li said that she wasn't nervous about becoming the centre of attention at today's game. \"I just want to have fun and play the best I can and I really don't care about the result. I can learn a lot from these great players.\"\nLi doesn't spend all her time golfing. She is home-schooled in an online Stanford University programme. Her favourite subjects are Maths, History, and Science and she loves to read. She also loves medicine, diving, badminton, dancing, and table tennis.\nBut golf is her favourite sport. \"I like golf because it's different from other sports. Anybody can play it.\" she said.\nSome female golfers are worried that Li isn't quite ready for the Open. \"When I found out she was qualified, I said, where does she go from here? You qualify for an Open at 11, what do you do next? If she was my kid, I wouldn't let her play in the US Open at all, but that's just me,\" said world champion Stacy Lewis.\nDottie Pepper, an ESPN analyst , thinks that the most important thing is that Li doesn't think of winning.\n\"If the success for her is not based on   score, then I don't think she's too young. The important thing for her is to treat the whole experience as a kid on the golf score. Forget expectations.\" Dottie said."
+   },
+   {
+    "containment": 0.809,
+    "n_questions": 2,
+    "duplicate_questions": 0,
+    "eval_passage": "All students need to have good study habits. When you have good study habits, you learn things quickly. You also remember them easily.\nDo you like to study in the living room? This is not a good place because it is usually too noisy. You need to study in a quiet place, like your bedroom. A quiet place will help you only think about one thing, and you will learn better. Before you begin to study, do not forget to clean your desk. A good desk light is important, too. It's good for your eyes if there is enough light.\n,.",
+    "ref_passage": "All students need to have good study habits . When you have good study habits, you can learn things quickly. You also remember them easily.\nDo you like to study in the living-room? This is not a good place because it is usually too noisy. You need to study in a quiet place, like your bedroom. A quiet place will help you only think about one thing, and you will learn better.\nBefore you begin to study, do not forget to clean your desk. A good desk light is important, too. You are feeling tired easily if there is not enough  light."
+   },
+   {
+    "containment": 0.647,
+    "n_questions": 2,
+    "duplicate_questions": 0,
+    "eval_passage": "Have you ever stayed in a hotel? Most Chinese hotels often provide guests with things like disposable  toothbrushes, toothpaste, shampoo and slippers. Many guests like the idea because they don't have to bring their own. But ,if you travel to Beijing , remember to bring your own things. Starting from June, some hotels in Beijing will no longer provide guests with these disposable things. They want to ask people to use less disposable things.\nMany disposable things are made of plastic. People throw them away after only using them once. It is a waste of natural resources  and is very bad for the environment. Do you know, one Chinese makes as much as 400kg of waste a year! Most of that waste comes from disposable things. In Beijing, people throw away about 19,000 tons of plastic bags and1,320 tons of plastic lunch bowls every year! Plastic can take between 100 and 400 years to break down. So the less plastic we throw out, the better. So, wherever you travel, bring your own things and use them again and again.\nBack at home and at school, you can also do something, you can also do something to make our world a better place. Try to do these things in your daily life: Use cloth shopping bags, not plastic ones. After using a plastic bag, wash it out and let it dry. Then you can use it over and over again. Do not use paper cups. At your school canteen , use your own bowl and chopsticks instead of disposable ones.\nTo protect our environment and our home, it is very necessary and important for us to save natural resources .",
+    "ref_passage": "Have you ever stayed in a hotel? Most Chinese hotel often provide guests with things like disposable toothbrushes, toothpaste, shampoo and slippers. Many guests like the idea because they don't have to bring their own.  But ,if you travel to Beijing, remember to bring your own things.  Starting from June, some hotels in Beijing will no longer provide guests with these disposables.  They want to ask people to use fewer disposable things.\nMany disposable things are made of plastic.  People throw them away after only using them once.  It is a waste of natural resources and is very bad for the environment.  Do you know that one Chinese person makes as much as as 400kg of waste a year? Most of that waste comes from disposable things.  In Beijing, people throw away about 19,000 tons of plastic bags and 1,320 tons of plastic lunch bowls every year! Plastic can take between 100 and 400 years to bread down.  So wherever you travel, bring your own things and use them again and again.\nBack at home and school, you can also do something to make our world a better place.  Try to do these things in your daily life: use cloth shopping bags, not plastic ones. After using a plastic bag, wash it out and let it dry.  Then you can use it over and over again.  Do not use paper cups.  At your school canteen . use your own bowl and chopsticks instead of  disposable ones."
+   },
+   {
+    "containment": 0.549,
+    "n_questions": 3,
+    "duplicate_questions": 0,
+    "eval_passage": "As young students, you have many dreams. These dreams can be very big, such as winning the Nobel Prize; they can also be small, such as becoming one of the best students in your class.\nOnce you find a dream, what do you do with it? Do you ever try to make your dream real? Follow Your Heart by Andrew Matthews, an Australian writer, tells us that making our dreams real is life's biggest challenge. You may think you're not very good at some school subjects, or that it is impossible for you to become a writer. Those kinds of ideas stop you from realizing your dream, the books says.\nIn fact, everyone can realize his dream. The first thing you must do is to remember what your dream is. Don't let it leave your heart. Keep telling yourself what you want every day and then your dream will come true faster. You should know that a big dream is, in fact, made up of many small dreams.\nYou must also never give up your dream. There will be difficulties on the road to your dreams. But the biggest difficulty comes from yourself. You need to decide what is the most important. Studying instead of watching TV will help you to get better exam results, while saving five yuan instead of buying an ice cream means you can buy a new book.\nAs you get closer to your dream, it may change a little. This is good as you have the chance to learn something more useful and find new hobbies.",
+    "ref_passage": "As teenagers, you have many dreams. These dreams can be very big, such as winning the Nobel Prize, or they can be small. You may just want to become one of the ten best students in your class.\nOnce you find a dream, what do you do with it? Do you ever try to make your dream real? Follow Your Heart by Australian writer Andrew Matthews tells us that making our dreams real is life's biggest _ \nYou may think you're not very good at some school subjects, or that it is impossible for you to become a writer. These kinds of thoughts stop you from getting your dream, the book says.\nIn fact, everyone can make his dream come true. The first thing you must do is to remember what your dream is.\nDon't let it leave your heart. Keep telling yourself what you want. Do this step by step and your dream will come true faster because a big dream is, in fact, many small dreams.\nYou must also never give up your dream.\nThere will be difficulties on the road to your dreams. But the biggest difficulty comes from yourself. You need to decide what is the most important. Studying instead of watching TV will lead to better exam results, while saving five yuan instead of buying an ice cream means you can buy a new book. As you get closer to your dream, it may change a little. This is good as you have the chance to learn more skills and find new interests.\n,,. (5,2,10)"
+   },
+   {
+    "containment": 0.969,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "friend wasn't around .Here's our advice to her----and to all kids who feel lonely sometimes.\nIt's hard when a best friend isn't around----maybe because she moved to a different school or a different class. You may feel lonely at break or lunchtime. You want to have new friends, but how do you make them? Maybe it seems like everybody else already has their friends. But remember, there's always room for more friends.\nStart by looking around your classroom ----think about which kids you'd like to play with at break. Look for chances to say hi to them,smile,and be friendly .Offer to share something or express your appreciation  to them. Invite someone to play with you or say\" Do you want to sit here?\" in the lunchroom. When you're at break,walk over to kids you want to play with ,act friendly, and say \"Hi,can I play,too?\"or just join in.\nIf you have trouble doing _ or if you're feeling shy, ask your teacher to help you make new friends. Teachers are usually pretty good at matching up friends. The best way to make friends is to be a friend. Be kind, be friendly,share,say nice things, offer to help----and pretty soon, you'll have one, or two, or even more new friends.\nYou might still miss that special best friend. But when you see each other, you can share something you didn't have before she left: You can introduce her to your new friends!",
+    "ref_passage": "Feeling left out?\nA reader wrote in to say that she was feeling lonely at break because her best friend wasn't around.Here's our advice to her--and to all kids who feel lonely sometimes.\nIt's hard when a best friend isn't around--maybe because she moved to a different school or a different class.You may feel lonely at break or lunchtime.You want to have new friends.but how do you make them? Maybe it seems like everybody else already has their friends.But remember, there's always room for more friends.\nStart by looking around your classroom--think about which kids you'd like to play with at break.Look for chances to say hi to them,smile,and be friendly.Offer to share something or express your appreciation to them.Invite someone to play with you or say \"Do you want to sit here?\" in the lunchroom.When you're at break,walk over to kids you want to play with.act friendly,and say \"Hi,can l play, too?\" or just join in.If you have trouble doing _ or if you're feeling shy, ask your teacher to help you make new friends.Teachers are usually pretty good at matching up friends.The best way to make friends is to be a friend.Be kind,be friendly,share,say nice things,offer to help--and pretty soon,you'll have one,or two,or even more new friends.\nYou might still miss that special best friend.But when you see each other, you can share something you didn't have before she left:You can introduce her to your new friends!"
+   },
+   {
+    "containment": 0.621,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "Sydney Tower\nAddress:100 Market St. Sydney\nPhone:02 9333 9222\nFax :02 9333 9203\nOpen time: 9: 00 a. m. to 10:30 p.m. (Saturdays to 11:30 p. m.)\nTickets: Y=60 (for an adult)\nY=30(for a child)\nWebsite: www.sydneytower.com.au\nHow to get there: train to Town Hall Station and a short walk along Market Street\nHow to book tickets: By phone/fax or through the web\nAttraction: Sydney's best views are just the beginning! Sydney Tower takes you to the highest point above Sydney or exciting 360 views of our beautiful city.",
+    "ref_passage": "Sydney Tower\nAddress:       100 Market St, Sydney\nPhone:         02 9333 9222\nFax:           02 9333 9203\nOpen time:     9:00am to 10:30pm ( Saturday to 11:30 pm)\nTicket:         $ 60 (for an adult)     $ 30 (for a child)\nWebsite:        www. Sydneytower .com. au\nHow to get there:  train to Town Hall Station and a short walk along Market Street.\nHow to book tickets:   by phone/  fax or through the web\nAttraction:      Sydney's best views are just the beginning ! Sydney Tower takes you to the highest point above Sydney for exciting 360degviews of our beautiful city."
+   },
+   {
+    "containment": 0.698,
+    "n_questions": 1,
+    "duplicate_questions": 1,
+    "eval_passage": "National parks are large areas of public land.They give a safe home for local plants and animals.They help keep the air and water clean.They also give us the best trips.Today,there are nearly 7,000 national parks around the world.Forbes has listed 12 of the most beautiful ones in the world that will surprise you with their amazing landscapes,geographic wonders and colorful plants and animals.\nThe Grand Canyon National Park of the US is one of the Seven Natural Wonders of the World.It is best known for its size and depth.It is 446 kilometers long,up to 29 kilometers wide.and 1.6 kilometers deep.The immensity of the canyon makes people think big.Every year,about 5 million people visit here.Taking a tour in the South Rim offers visitors the park's full views,while the North Rim shows beautiful wild flowers.\nIf you love animals,you'll like the Serengeti National Park in Tanzania.The\"Big Five\"live here.They are the lion,African elephant,African leopard,black rhinocero and African buffalo.The name\"Big Five\"came from the five animals that were the hardest to catch.Now they are what people most want to see in the wild.If you visit the park,you should never miss the migration of over 1.5 million wildebeests and 250,000 zebras every year.This is the most famous site of the park.",
+    "ref_passage": "National parks are large of areas of public land . They give a safe home for local plants and animal . They help keep the air and water clean . They also give us the best trips . Today ,there are nearly 7,000 national parks around  the world . Forbes has listed 12 of the most beautiful ones in the world that will surprise  you with their  amazing landscape ,geographic wonders and colorful plants and animals .\nThe Grand Canyon National Park of the US is one of the Seven Natural Wonders of the World . It is best known for its size and depth . It is 446 kilometers long ,up to 29 kilometers wide ,and 1. 6 kilometers deep . The _ of the canyon makes people think big . Every year ,about 5million people visit here . Taking a tour in the South Rim offers vistors the park's full views,while the North Rim shows beautiful wild flowers .\nIf you love animals ,you'll like the Serrengeti Natinoal Park in Tanzania . The \"Big Five \"live here . They are the lion . African elephant ,African leopard ,black rhinoce and African buffalo . The name  \"Big Five \"came from the five animals that were the hardest to catch . Now they are what people most want to see in the wild . If you visit the park ,you should never miss the migration of over 1. 5million wildebeests and 250,000 zebras every year. This is the most famous site of the park ."
+   },
+   {
+    "containment": 0.531,
+    "n_questions": 2,
+    "duplicate_questions": 0,
+    "eval_passage": "Everyone knows that exercise is important. We all need to exercise. Doctors say it is good for us. It makes your heart and body strong. Children who often exercise are more alert .\nThere are many ways to exercise. You can walk, run, swim, skate, or play ball games. Make sure you exercise in the following ways: you have to like what you're doing. Exercise enough but not too much. It's best to exercise twice each week. Thirty minutes each time is enough. Try all kinds of things until you find one, two or even three sports that feel right for you.\nYou can exercise at fitness centers. They have a lot of equipment   there. The equipment will help exercise your arms, legs and other parts of your body to make you fit. Some people buy equipment for their homes. But it is very expensive.\nExercising can be fun. Friends can exercise together at a fitness center, or they can play s ports together. How do you exercise?",
+    "ref_passage": "All the people know that exercise is important. We all need to exercise. Doctors say it is good for us. It makes your heart and body strong. Children who often exercise are more alert . It is healthy for the mind and the body. This means they do better in tests and schoolwork than those who don't exercise.\nThere are many ways to do exercise. You can walk, run, swim, skate, or play ball games. Make sure you exercise in the following ways:\n1. You have to like what you're doing.\n2. Exercise enough, but not too much. It's best to exercise twice each week. Thirty minutes each time is enough.\n3. Try all kinds of things until you find one, two or even three sports _ for you.\nLots of people choose to exercise at fitness centers  . Why? Because there are a lot of sports equipment there. The equipment will help exercise your arms, legs and other parts of your body to make you healthy. Some people buy sports equipment for their homes. But it is very expensive.\nExercising can be fun. Friends can exercise together at a fitness center, or they can play sports together outside. How do you exercise?"
+   },
+   {
+    "containment": 0.631,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "How I study English\nI often hear some students say English is difficult, and it gives them a headache. So they can't learn it well. But English is very easy for me. I'm good at it. I'm very glad to tell you something about how I study English.\nFirst, I think an interest in English is very important. When I was in Grade One, we had a new subject - English. It was fresh for me . I was interested in it, so I worked hard at it. Soon we had an English exam and I got a very good mark. How happy I was! After that, I learned English harder and harder. Our English teacher often teaches us English songs, the songs sound nice. I often think how interesting English is!\nSecond, I think English is a foreign language. I should learn it well in the following ways: Listen to the teacher carefully, speak bravely, read aloud and have a good vocabulary . Then practice again and again, never be tired. And I also have a good habit: Asking whenever I have a question, I must make it clear by asking our English teacher. How happy I am when I understand!\nBesides this, I often read English stories, jokes and easy novels. From these I know English is not only interesting, but also useful. They help me understand a lot of things. So to do more reading is an important way to learn English well.\nAnd I also do some exercises from our class magazines, and I often write English diaries. English has become a close friend of mine.\nNow I have learned English for more than two years. I always keep the first position in our school. From these words, I hope every student can learn English well.",
+    "ref_passage": "I often hear some students say English is difficult, and it gives them a headache. But English is very easy for me. I'm good at it. I'm very glad to tell you something about how I study English.\nFirst, I think an interest in English is very important. When I learned English first, it was fresh for me. I was interested in it, so I worked hard at it. Soon we had an English exam and I got a very good mark. How happy I was! After that, I learned English harder and harder. Our English teacher often teaches us English songs, and the songs sound nice. I often think how interesting English is!\nSecond, I think English is a foreign language. I should learn it well in the following ways: Listen to the teacher carefully, speak bravely, read aloud and have a good vocabulary. Then practice again and again, never be tired. And I also have a good habit: Asking whenever   I have a question. I must make it clear by asking our English teacher. How happy I am when I understand!\nBesides this, I often read English stories, jokes and easy novels. They help me understand a lot of things. So to do more reading is an important way to learn English well. And I also write English diaries. English has become a close friend of mine."
+   },
+   {
+    "containment": 0.861,
+    "n_questions": 1,
+    "duplicate_questions": 1,
+    "eval_passage": "Some people have a very poor sense  of direction. Unlucky, I am one of them. I have visited a place many times but I may still get lost there the next time.\nWhen I was a little girl, I never dared ask strangers the way. And so I used to walk round in circle and hope that by chance I would get to the place I was going to.\nNow, I am no longer too shy to ask people for directions, but I often receive helpless or even wrong information. So I try to avoid giving people wrong directions. If anyone asks me the way somewhere, I would say, \"sorry, I am a stranger here.\"\nOnce on my way to work I was stopped by a man. He asked me if I could tell him the way to the Friendship Building. I gave him my usual reply. But just as I walked on only a few steps. I realized that he had asked the way to my office building. However, I had no time to turn back and look for him. I was rushing to meet with someone at my office and I didn't want to keep him waiting.\nWhen I just got to my office, the secretary showed in the man who had asked me for directions. Imagine how _ I was and how surprised he was when we saw each other at the first sight!",
+    "ref_passage": "Some people have a very poor sense of direction. Unluckily, I am one of them. I have visited a place many times but I may still get lost there the next time.\nWhen I was a little girl, I never dared to ask strangers the way. And so I used to walk around in circles and hope that by chance I would get to the place I was going to.\nNow, I am no longer too shy to ask people for directions, but I often receive helpless or even wrong information. So I try to avoid giving people wrong directions. If anyone ever asks me the way somewhere, I would say, \"Sorry, I am a stranger here.\"\nOnce on my way to work I was stopped by a man. He asked me if I could tell him the way to the Friendship Building. I gave him my usual reply. But just as I walked on only a few steps. I realized that he had asked the way to my office building. However, I had no time to turn back and look for him. I was rushing to meet with someone at my office and I didn't want to keep him waiting.\nWhen I just got to my office, the secretary  showed in the man who had asked me for directions. Imagine how _ I was and how surprised he was when we saw each other at the first sight."
+   },
+   {
+    "containment": 0.953,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "Can you swim? Do you like swimming? Yes? Well, how can you learn to swim? I think the best way is to go into the water and learn. I'm afraid you'll never learn to swim just by reading books about swimming or looking at others swimming. It's the same with the English study. We must practice, practice and practice.\nListening and speaking are very important for beginners. The children in English-speaking countries first listen to others. Then they try to imitate  and speak. We can listen to English programs on radio. You may just understand a few words. It doesn't matter. Just be relaxed, try to catch every word.\nSomebody may be a good listener. But he is terrified to speak. He's afraid of making mistakes. You know we sometimes make mistakes when we speak Chinese. Don't be afraid. We must be brave. If you really want to learn English well, you must try to speak with everyone so long as he knows English. Whether you know him or not is not important. When there's nobody to talk with, you can talk to yourself in English. It's interesting and also a good way to practice your spoken English. Remember, the more you speak, the fewer mistakes you'll make.\nReading and writing are more important for senior school students. First we must choose the books we're interested in. A lot of reading will improve your language sense . This is the most important.\nKeep writing English diaries. We can also write English articles. You may even post them to English magazines. Don't be afraid of failure. Failure is the mother of success.\nEasier said than done. Well, let's do more practice from now on. I'm sure you'll learn English better in this way.",
+    "ref_passage": "Swimming and English Learning\nCan you swim? Do you like swimming? Yes? Well, how can you learn to swim? I think the best way is to go into the water and learn. I'm afraid you'll never learn to swim just by reading books about swimming or looking at others swimming. It's the same with the English study. We must practice, practice and practice.\nListening and speaking are very important for beginners. The children in English-speaking countries first listen to others. Then they try to imitate and speak. We can listen to English programs on radio. You may just understand a few words. It doesn't matter. Just be relaxed, try to catch every word.\nSomebody may be a good listener. But he dare not speak. He's afraid of making mistakes. You know we sometimes make mistakes when we speak Chinese. Don't be afraid. We must be brave. If you really want to learn English well, you must try to speak with everyone so long as he knows English. Whether you know him or not is not important when there's nobody to talk with, you can talk to yourself in English. It's interesting and also a good way to practice your spoken English. Remember, the more you speak, the fewer mistakes you'll make.\nReading and writing are more important for senior school students. First we must choose the books we're interested in. A lot of reading will improve your language sense. This is the most important.\nKeep writing English diaries. We can also write English articles. You may even post them to English magazines. Don't be afraid of failure. Failure is the mother of success.\nEasier said than done. Well, let's do more practice from now on. I'm sure you'll learn English well in this way."
+   },
+   {
+    "containment": 0.699,
+    "n_questions": 2,
+    "duplicate_questions": 0,
+    "eval_passage": "Do you want to know something about children in Africa ? What do they do for fun every day? Find out here:\nEducation\nSchool is expensive for many African children. Lots of families don't have money to buy school uniforms or exercise books even though they don't have to pay for school.\nFor those who can go to school , they have a lot to learn. Some take two language classes: English or French, and their first language. There are also some other subjects. _ take up much of children's time after school. They have to get water and firewood for the family every day. Also there's cleaning, washing and helping Mum with the meal.\nDaily fun\nSports are very popular there. Children can make goals with twigs  and their own footballs with plastic and bits of string  . They play in the country and the streets of old towns. There're many football teams for teenagers in Africa.\nInternet\nIt's really expensive to get on the Internet. To surf the net for 20 hours costs over 600 yuan. This is more than the average   monthly pay per person.\nEgypt and South Africa are the top two users of the Internet in Africa. All of the capital cities there can get on the Internet.",
+    "ref_passage": "Do you want to know something about children in Africa? What to they do for fun every day? Find out here:\nEducation\nSchool is expensive for many African children. Lots of families can't afford school uniforms or exercise books even though they don't have to pay for school.\nFor those lucky enough to go to school , they have a lot to learn. Some take two language classes: English or French, and their first language. There is also math, science, history, social studies and geography. _ take up much of children's time after school. They have to get water and firewood for the family every day. Also there's cleaning , washing and helping Mum with the meal.\nDaily fun\nIt's not all work and no play. Sports are very popular. Children can make goals with twigs ( )and their own footballs with plastic and bits of string (  ). They play in the country and the streets of old towns. There're many football teams for teenagers in Africa.\nInternet\nIt's really expensive to get on the Internet. To surf the net for 20 hours costs over 600yuan. This is more than the average   monthly pay per person.\nEgypt and South Africa are the top two users of the Internet in Africa. All of the capital cities there can get on the Internet.\nSome schools offer computer lessons but few students can enjoy computer fun at home."
+   },
+   {
+    "containment": 0.82,
+    "n_questions": 1,
+    "duplicate_questions": 0,
+    "eval_passage": "What will the house of the future look like? Architects   believe that there are all possibilities. The only thing for sure is that the house will be as green as possible.\nThe tree house\nMany architects in the world would like to build a \"tree house.\" Like a leaf, the surface   of the house collects sunlight during the day. The energy can be used to heat water, produce electricity, and even create fresh air for the home. The \"root\" of the house is deep under the ground.\nThe lizard   house\nLike a lizard, changing color with the weather is the most important design of a lizard house. When it's in the bright sun, the cover of the house will turn dark to protect it from strong heat. During dark days, it turns white and takes in as much light and heat as possible to produce energy.\nMeals at home\nIt has gardens on the outside wall of the house. People can plant tomatoes, carrots and green tea on them. So every day in the morning, you just need to walk outside and collect your meals.\nLearning from the past\nLooking to the future isn't the only way to be green. Sometimes, ancient techniques   can also help cut down energy use. For example, a chimney can be a useful air conditioner because it is easier for hot air to flow out at the chimney.",
+    "ref_passage": "What will the house of the future look like? Could it have gardens on its walls, or a pool with fish for dinner? Architects believe that they are all possibilities. The only thing for sure is that the houses will be as green as possible.\nThe tree house\nMany architects in the world would like to build a \"tree house.\" Like a leaf, the surface of the house collects sunlight during the day. The energy can be used to heat water, produce electricity, and even create fresh air for the home. The \"root\"   of the house is deep under the ground. It uses the soil   to the home's temperature.\nThe Lizard house\nLike a lizard  , changing color with the weather is the most important design of a lizard house. When it's in the bright sun, the cover of the house will turn dark to protect it from strong heat. During dark days, it turns white and takes in as much light and heat as possible to produce energy.\nMeals at home\nThis design is perhaps as much about the future of food production as architecture  . It has gardens on the outside wall of the house. People can plant tomatoes, carrots and green tea on them. So every day in the morning, you just need to walk outside and collect your meals.\nLearning from the past\nLooking to the future isn't the only way to be green. Sometimes, ancient techniques   can also help cut down energy use. For example, a chimney   can be a useful air conditioner because it is easier of hot air to flow out at the chimney.\n,A, B, C, D."
+   },
+   {
+    "containment": 0.731,
+    "n_questions": 2,
+    "duplicate_questions": 0,
+    "eval_passage": "Dear Jane,\nI have to  go to work   now. I prepare  these things for you. Your schoolbag is on the desk. Your pen, books, keys and your school card are in your schoolbag. Your clothes and hat are on the sofa. The shoes are under your bed. Don't _ your breakfast .It's in the microwave oven .\nMom",
+    "ref_passage": "Dear Jane,\nI have to  go to work  now. I prepare  these things for you. Your schoolbag is on the desk. Your pen ,books,keys and your school card are in your schoolbag. Your clothes and hat are on the dresser . The shoes  are under the bed. Don't _ your breakfast . It's in the microwave oven .\nLove you.\nMom"
+   },
+   {
+    "containment": 0.681,
+    "n_questions": 3,
+    "duplicate_questions": 0,
+    "eval_passage": "The final exam comes in June. When the exam ends  , the summer vacation begins. Boys and girls have about two months to relax. The summer vacation is the best time of the year for most children. The weather is usually fine. They can swim, go to summer camps or visit other places with their parents.\nOf course, the beaches  are  good places for relaxing.  Some children are lucky   to live near the beach. They can often play in the water. But for the children far from the sea, they go to the beaches for one or two weeks with their parents.\nWhy do children like spending their summer vacation on the beaches? It is because they like the sand  , the sun, the cool wind and the sea water. There are lots of new things to see, nice things to eat, and exciting things to do.",
+    "ref_passage": "The final exam comes with June. When the exam ends  , the summer vacation begins. Boys and girls have about two months to relax. The summer vacation is the best part   of the year for most children. The weather is usually fine. They can swim, go to summer camp or visit other places with their parents.\nOf course, the beaches are good places for relaxing. Some children are lucky to live near the sea. They can enjoy the sea anytime  . But for the children far from the sea, they go to the beaches for one or two weeks with their parents.\nWhy do children like spending their summer vacations on the beaches? It is because they like the sand  , the sun, the cool wind and the sea water. There are lots of new things to see, nice things to eat, and exciting things to do.\n,."
+   },
+   {
+    "containment": 0.861,
+    "n_questions": 1,
+    "duplicate_questions": 1,
+    "eval_passage": "Dear Nancy,\nMy name is Xiao Ming. I want to be in a club in our school. I'm not famous  now. But maybe I can be famous someday  ! I can't sing or dance or act in movies, but I can do many other things. I can play three _ : the guitar, the violin and the drums  . I think I can be in the music club. Maybe I can be a famous musician  . I like to read story books and I can write stories. Maybe I can be a famous writer. I like sports, too, but I don't think I can be a famous and successful  sportsman. Can I join you?\nXiao Ming",
+    "ref_passage": "Dear Nancy,\nMy name is Xiao Ming. I want to be in a club in our school. I'm not famous now. But maybe I can be famous someday! I can't sing or dance or act in movies, but I can do many other things. I can play three instruments: the guitar, the violin and the drums. I think I can be in the music club. Maybe I can be a famous musician. I like to read story books and I can write stories. Maybe I can be a famous writer. I like sports, too, but I don't think I can be a famous and successful sports man. Can I join you?\nLove\nXiao Ming"
+   },
+   {
+    "containment": 0.6,
+    "n_questions": 2,
+    "duplicate_questions": 0,
+    "eval_passage": "Everyone wants to be healthy. Food is very important . There are a lot of healthy foods. You can eat more bananas . ,apples, oranges and tomatoes because fruit and vegetables are good for your health . But don't eat too much chocolate . It's not healthy food .\nHealthy food can make you grow and make you strong and happy . Remember there is a say-ing . \" An apple a day keeps the d octor away. \"\nSports can also keep you healthy. Get up early and play sports every day . Don't be lazy! You will  be healthy and happy.\n,",
+    "ref_passage": "Everyone wants to be healthy. Food is very important. There are a lot of healthy food. You can eat more apples, bananas, oranges and tomatoes because fruits and vegetables are good for your health. But don't eat too much chocolate. It's not healthy food. Healthy food can make you grow and make you strong and happy. Remember there is a saying, \"An apple a day keeps the doctor away\". Sports can also keep you healthy. Get up early and play sports every day. Don't be lazy! You will be healthy and happy."
+   }
+  ]
+ },
+ {
+  "reference": "race_middle:val",
+  "evaluated": "race_middle:test",
+  "items": [
+   {
+    "row": 275,
+    "ref_row": 452,
+    "containment": 0.684,
+    "stem_containment": 1.0,
+    "options_shared": 3,
+    "n_options": 4,
+    "category": "duplicate",
+    "reviewed": "duplicate",
+    "review_note": "",
+    "eval_stem": "The Prime Minister died because   _  .",
+    "eval_options": [
+     "Effendi killed him",
+     "Effendi said he would die",
+     "he was badly ill",
+     "he fell to the ground from the horse"
+    ],
+    "ref_stem": "The Prime Minister died because   _  .",
+    "ref_options": [
+     "Effendi killed him",
+     "Effendi said he would die.",
+     "he was badly ill",
+     "he fell off a horse"
+    ]
+   },
+   {
+    "row": 277,
+    "ref_row": 453,
+    "containment": 0.68,
+    "stem_containment": 1.0,
+    "options_shared": 2,
+    "n_options": 4,
+    "category": "duplicate",
+    "reviewed": "duplicate",
+    "review_note": "",
+    "eval_stem": "The king let Effendi go because   _  .",
+    "eval_options": [
+     "he hoped to live a long life",
+     "he was afraid of Effendi",
+     "he didn't believe Effendi",
+     "he knew he would die two days later"
+    ],
+    "ref_stem": "The king let Effendi go because   _  *",
+    "ref_options": [
+     "he hoped to live a long life",
+     "he was afraid of Effendi",
+     "he didn't believe Effendi's words",
+     "he knew they would die two days later"
+    ]
+   },
+   {
+    "row": 1355,
+    "ref_row": 394,
+    "containment": 0.619,
+    "stem_containment": 1.0,
+    "options_shared": 3,
+    "n_options": 4,
+    "category": "duplicate",
+    "reviewed": "duplicate",
+    "review_note": "",
+    "eval_stem": "Jack touched the dog because he believed   _  .",
+    "eval_options": [
+     "the dog was friendly",
+     "Sue's dog was unfriendly",
+     "the dog belonged to Sue",
+     "Sue's dog was at home"
+    ],
+    "ref_stem": "Jack touched the dog because he believed   _  .",
+    "ref_options": [
+     "the dog was handsome",
+     "Sue's dog was unfriendly",
+     "the dog belonged to Sue",
+     "Sue's dog was at home"
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "containment": 0.681,
+    "n_questions": 4,
+    "duplicate_questions": 0,
+    "eval_passage": "Dear Mr. Lee,\nI am Jack. I want to be in a club in our school. I can't sing or dance or act in movies, but I can do many other things. I can play three _ , the guitar, the violin   and the piano. I think I can be in the music club. Maybe   I can be a famous musician. I like reading story books and I can write stories. Maybe I can be a famous writer. I like sports too, but I don't think I can be a famous and successful sportsman  . Can I join you?\nYours,\nJack",
+    "ref_passage": "Dear Nancy,\nMy name is Xiao Ming. I want to be in a club in our school. I'm not famous  now. But maybe I can be famous someday  ! I can't sing or dance or act in movies, but I can do many other things. I can play three _ : the guitar, the violin and the drums  . I think I can be in the music club. Maybe I can be a famous musician  . I like to read story books and I can write stories. Maybe I can be a famous writer. I like sports, too, but I don't think I can be a famous and successful  sportsman. Can I join you?\nXiao Ming"
+   },
+   {
+    "containment": 0.644,
+    "n_questions": 5,
+    "duplicate_questions": 0,
+    "eval_passage": "English breakfast is a very big meal--eggs, tomatoes, tea, coffee... For many people, lunch is a quick  meal. In cities there are a lot of sandwich  bars . People can buy sandwiches there. Students can have a hot meal at school, but many just take a sandwich, a drink and some fruit from home.\n\"Tea\" means two things. It is a drink and a meal! Some people have afternoon tea, with sandwiches, cakes and a cup of tea.\nThey usually have dinner quite early , between 6:00 and 8:00(......), and often all the family eat together .\nPeople often get take-away  meals--they buy the food outside",
+    "ref_passage": "English breakfast is a very big meal --eggs, tomatoes, tea, coffee....\nFor many people lunch is a quick meal. In cities there are a lot of sandwich  bars ,where office workers can buy brown or white bread or a roll  ,and then all kinds of salad and meat or fish to go in the sandwich. School children can have a hot meal at school, but many just take a sandwich, a drink and some fruit from home.\n\"Tea\" means two things. It is a drink and a meal , some people have afternoon tea, with sandwiches, cakes and a cup of tea.\nThey usually have the evening meal quite early, between six o'clock and eight o'clock, and often all the family eats together. On Sundays many families have a traditional lunch. They have chicken, pork,... with potatoes ,vegetables...\nThe Englishmen like food from other countries too, such as French, Chinese, Italian and Indian. People often get take-away meals---they buy the food outside and then bring it home to eat."
+   },
+   {
+    "containment": 0.63,
+    "n_questions": 5,
+    "duplicate_questions": 1,
+    "eval_passage": "One day when Jack was walking in the park, he saw a woman, who lived a few miles away, sitting on a bench  with a dog beside her. The dog was looking up at the woman.\nJack walked up to the woman and said, \"Hello, Sue, how are you? May I sit and talk with you for a while?\" \"Of course, please sit down,\" Sue said. Jack sat down next to Sue on the bench, and they talked quietly together. The dog continued to look up at Sue, as if waiting to be fed.\n\"That's a nice dog, isn't he?\" Jack said, pointing  at the animal.\n\"Yes, he is. He's handsome. He's a bit of a mixture , but that's not a bad thing. He's strong and healthy.\"\n\"And hungry,\" Jack said. \"He hasn't taken his eyes off you. He thinks you've got some food for him.\"\n\"That's true,\" Sue said. \"But I haven't.\"\nThey both laughed and then Jack said, \"Does your dog bite?\"\n\"No,\" Sue said, \"He's never bitten anyone. He's always gentle and friendly.\"\nHearing this, Jack decided to hold out his hand and touched the animal's head. Suddenly it jumped up and bit him.\n\"Hey!\" Jack shouted. \"You said your dog didn't bite.\"\nSue answered in surprise, \"Yeah, I did. But this is not my dog. Mine's at home.\"",
+    "ref_passage": "One day Jack met his good friend Sue in the park.A dog was looking up at the woman beside her.\nJack walked up to Sue and said, \"Hello, how are you? May I sit and talk with you for a moment?\" \"Of course, please sit down,\" Sue said.Jack sat down next to Sue on the bench, and they talked quietly together.The dog continued to look up at Sue, as if( ) waiting to be given some food.\n\"That's a nice dog, isn't he?\" Jack said, pointing at the animal.\n\"Yes, he is.He's handsome.He's strong and healthy.\"\n\"And hungry,\" Jack said.\"He hasn't taken his eyes off you.He thinks you've got some food for him.\"\n\"That's true,\" Sue said.\"But I haven't.\"\nThey both laughed and then Jack said, \"Does your dog bite ?\"\n\"No, \"Sue said, \" He's never bitten anyone.He's always gentle and friendly.\"\nHearing this, Jack decided to hold out his hand and touched the animal's head.Suddenly it jumped up and bit him.\n\"Hey!\" Jack shouted.\"You said your dog didn't bite.\"\nSue answered in surprise, \"Yeah, I did.But this is not my dog.My dog is at home.\""
+   }
+  ]
+ }
+]

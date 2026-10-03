@@ -1,0 +1,527 @@
+[
+  {
+    "reference": "race_middle:train",
+    "evaluated": "race_middle:val",
+    "level": "item",
+    "examples": [
+      {
+        "containment": 0.812,
+        "exact": false,
+        "text": "If the writer continues the article.he would most likely write about  _  . ways to keep the air and water clean more national parks in the world his wonderful trip to the Grand Canyon famous historic wonders in Africa"
+      },
+      {
+        "containment": 0.8,
+        "exact": false,
+        "text": "Which of the following is TRUE according to the passage? The writer is too shy to give others directions The writer has a very poor sense of directions The writer never got lost when she was young. The man was quite nervous when he saw the writer."
+      },
+      {
+        "containment": 0.9,
+        "exact": false,
+        "text": "Xiao Ming thinks he can be a famous   _   or a famous writer. musician actor sportsman singer"
+      }
+    ]
+  },
+  {
+    "reference": "race_middle:train",
+    "evaluated": "race_middle:val",
+    "level": "passage",
+    "examples": [
+      {
+        "containment": 0.83,
+        "exact": false,
+        "text": "Dou Kou, a Chinese boy, is called \"the youngest writer in the world\". He has written 3 books so far. Dou Kou was born in Jiangsu Province in 1994. When he was 7 months old, his parents started working in over 30 different cities, such as Xi'an and Shenzhen. This kind of life gave him things to think and write about.\nWhen Dou Kou was 9 months old, he could speak and at the age of one he could say f"
+      },
+      {
+        "containment": 0.542,
+        "exact": false,
+        "text": "Lucy Li is only an 11-year-old girl, but she's the youngest person to qualify for   a US Women's Open Golf Tournament  .\nShe qualified for the US Women's Open in May 2014. And today she is playing with some of the best female golfers in the world. Earlier this week Li said that she wasn't nervous  . \"I just want to have fun and play the best I can and I really don't care about the result. I can le"
+      },
+      {
+        "containment": 0.883,
+        "exact": false,
+        "text": "All students need to have good study habits. When you have good study habits, you learn things quickly. You also remember them easily.\nDo you like to study in the living room? This is not a good place because it is usually too noisy. You need to study in a quiet place, like your bedroom. A quiet place will help you only think about one thing, and you will learn better. Before you begin to study, d"
+      },
+      {
+        "containment": 0.647,
+        "exact": false,
+        "text": "Have you ever stayed in a hotel? Most Chinese hotels often provide guests with things like disposable  toothbrushes, toothpaste, shampoo and slippers. Many guests like the idea because they don't have to bring their own. But ,if you travel to Beijing , remember to bring your own things. Starting from June, some hotels in Beijing will no longer provide guests with these disposable things. They want"
+      },
+      {
+        "containment": 0.549,
+        "exact": false,
+        "text": "As young students, you have many dreams. These dreams can be very big, such as winning the Nobel Prize; they can also be small, such as becoming one of the best students in your class.\nOnce you find a dream, what do you do with it? Do you ever try to make your dream real? Follow Your Heart by Andrew Matthews, an Australian writer, tells us that making our dreams real is life's biggest challenge. Y"
+      },
+      {
+        "containment": 0.969,
+        "exact": false,
+        "text": "friend wasn't around .Here's our advice to her----and to all kids who feel lonely sometimes.\nIt's hard when a best friend isn't around----maybe because she moved to a different school or a different class. You may feel lonely at break or lunchtime. You want to have new friends, but how do you make them? Maybe it seems like everybody else already has their friends. But remember, there's always room"
+      },
+      {
+        "containment": 0.621,
+        "exact": false,
+        "text": "Sydney Tower\nAddress:100 Market St. Sydney\nPhone:02 9333 9222\nFax :02 9333 9203\nOpen time: 9: 00 a. m. to 10:30 p.m. (Saturdays to 11:30 p. m.)\nTickets: Y=60 (for an adult)\nY=30(for a child)\nWebsite: www.sydneytower.com.au\nHow to get there: train to Town Hall Station and a short walk along Market Street\nHow to book tickets: By phone/fax or through the web\nAttraction: Sydney's best views are just t"
+      },
+      {
+        "containment": 0.698,
+        "exact": false,
+        "text": "National parks are large areas of public land.They give a safe home for local plants and animals.They help keep the air and water clean.They also give us the best trips.Today,there are nearly 7,000 national parks around the world.Forbes has listed 12 of the most beautiful ones in the world that will surprise you with their amazing landscapes,geographic wonders and colorful plants and animals.\nThe "
+      },
+      {
+        "containment": 0.549,
+        "exact": false,
+        "text": "Everyone knows that exercise is important. We all need to exercise. Doctors say it is good for us. It makes your heart and body strong. Children who often exercise are more alert .\nThere are many ways to exercise. You can walk, run, swim, skate, or play ball games. Make sure you exercise in the following ways: you have to like what you're doing. Exercise enough but not too much. It's best to exerc"
+      },
+      {
+        "containment": 0.631,
+        "exact": false,
+        "text": "How I study English\nI often hear some students say English is difficult, and it gives them a headache. So they can't learn it well. But English is very easy for me. I'm good at it. I'm very glad to tell you something about how I study English.\nFirst, I think an interest in English is very important. When I was in Grade One, we had a new subject - English. It was fresh for me . I was interested in "
+      },
+      {
+        "containment": 0.861,
+        "exact": false,
+        "text": "Some people have a very poor sense  of direction. Unlucky, I am one of them. I have visited a place many times but I may still get lost there the next time.\nWhen I was a little girl, I never dared ask strangers the way. And so I used to walk round in circle and hope that by chance I would get to the place I was going to.\nNow, I am no longer too shy to ask people for directions, but I often receive"
+      },
+      {
+        "containment": 0.957,
+        "exact": false,
+        "text": "Can you swim? Do you like swimming? Yes? Well, how can you learn to swim? I think the best way is to go into the water and learn. I'm afraid you'll never learn to swim just by reading books about swimming or looking at others swimming. It's the same with the English study. We must practice, practice and practice.\nListening and speaking are very important for beginners. The children in English-spea"
+      },
+      {
+        "containment": 0.699,
+        "exact": false,
+        "text": "Do you want to know something about children in Africa ? What do they do for fun every day? Find out here:\nEducation\nSchool is expensive for many African children. Lots of families don't have money to buy school uniforms or exercise books even though they don't have to pay for school.\nFor those who can go to school , they have a lot to learn. Some take two language classes: English or French, and "
+      },
+      {
+        "containment": 0.82,
+        "exact": false,
+        "text": "What will the house of the future look like? Architects   believe that there are all possibilities. The only thing for sure is that the house will be as green as possible.\nThe tree house\nMany architects in the world would like to build a \"tree house.\" Like a leaf, the surface   of the house collects sunlight during the day. The energy can be used to heat water, produce electricity, and even create"
+      },
+      {
+        "containment": 0.535,
+        "exact": false,
+        "text": "In Singapore, many middle school students spend lots of their time on their studies.Most people think good education is a ticket to success in their future. So, many of these students try their best to get a good mark in their exams. They have a lot of homework every day and exams are a big trouble. Sometimes, some of them are even made to go to after-school classes.\nSchools run activities outside"
+      },
+      {
+        "containment": 0.731,
+        "exact": false,
+        "text": "Dear Jane,\nI have to  go to work   now. I prepare  these things for you. Your schoolbag is on the desk. Your pen, books, keys and your school card are in your schoolbag. Your clothes and hat are on the sofa. The shoes are under your bed. Don't _ your breakfast .It's in the microwave oven .\nMom"
+      },
+      {
+        "containment": 0.696,
+        "exact": false,
+        "text": "The final exam comes in June. When the exam ends  , the summer vacation begins. Boys and girls have about two months to relax. The summer vacation is the best time of the year for most children. The weather is usually fine. They can swim, go to summer camps or visit other places with their parents.\nOf course, the beaches  are  good places for relaxing.  Some children are lucky   to live near the b"
+      },
+      {
+        "containment": 0.861,
+        "exact": false,
+        "text": "Dear Nancy,\nMy name is Xiao Ming. I want to be in a club in our school. I'm not famous  now. But maybe I can be famous someday  ! I can't sing or dance or act in movies, but I can do many other things. I can play three _ : the guitar, the violin and the drums  . I think I can be in the music club. Maybe I can be a famous musician  . I like to read story books and I can write stories. Maybe I can b"
+      },
+      {
+        "containment": 0.6,
+        "exact": false,
+        "text": "Everyone wants to be healthy. Food is very important . There are a lot of healthy foods. You can eat more bananas . ,apples, oranges and tomatoes because fruit and vegetables are good for your health . But don't eat too much chocolate . It's not healthy food .\nHealthy food can make you grow and make you strong and happy . Remember there is a say-ing . \" An apple a day keeps the d octor away. \"\nSpo"
+      }
+    ]
+  },
+  {
+    "reference": "race_middle:train",
+    "evaluated": "race_high:val",
+    "level": "passage",
+    "examples": [
+      {
+        "containment": 0.994,
+        "exact": false,
+        "text": "\"Sometimes you just get a strict teacher. Instead of letting others know that this isn't your favorite class. Make an effort to show your teacher you are doing your best.\"\n--Jocelyn Howard, 16\n\"Learn to put your activities in order of importance. School comes first, and if you just study as soon as you get home, it's OK. You can also relax and play computers or do the other things you enjoy. But d"
+      }
+    ]
+  },
+  {
+    "reference": "race_middle:train",
+    "evaluated": "race_high:test",
+    "level": "item",
+    "examples": [
+      {
+        "containment": 0.714,
+        "exact": false,
+        "text": "If you like children and have two days free, you can call at    _  for a job. 766588 633800 556779 558366"
+      }
+    ]
+  },
+  {
+    "reference": "race_middle:train",
+    "evaluated": "race_high:test",
+    "level": "passage",
+    "examples": [
+      {
+        "containment": 0.912,
+        "exact": false,
+        "text": "One day Mr. Brown sees a young woman in the street with children. He is very surprised because all the children are wearing the same clothes. White caps, blue coats and yellow trousers.\n\"Are all these children yours?\" he asks the woman.\n\"Yes, they are.\" she answers.\n\"Do you always dress them in the same clothes ?\" asks Mr. Brown.\n\"Yes,\" answers the mother. \"When we have four children, we dress the"
+      },
+      {
+        "containment": 0.545,
+        "exact": false,
+        "text": "Sir Steven Redgrave\nWinner of 5 Olympic Gold Medals\n\"In 1997 I was found to have developed diabetes . Believing my career was over, I felt extremely low. Then one of the specialists said there was no reason why I should stop training and competing. That was it -- the encouragement I needed. I could still be a winner if I believed in myself. I am not saying that it isn't difficult sometimes. But I "
+      },
+      {
+        "containment": 0.654,
+        "exact": false,
+        "text": "You have heard of Webster Toys. Webster's have made good, safe, interesting toys for more than a hundred years. Now we sell them, and children play with them, in countries fromprefix = st1 /New ZealandtoNorway, and fromJapantoBrazil. We are looking for someone to sell our toys in the Far East. He (or she) will be between the ages of thirty and forty. He will already have some years of selling in w"
+      },
+      {
+        "containment": 0.595,
+        "exact": false,
+        "text": "Most painters discover a style of painting that is fit for them and stick to that, especially if people admire their pictures. But Picasso, the great Spanish painter, was like a man who had not yet found his own particular style of painting. He kept on struggling to find the perfect expression till his death in 1973.\nSome of Picasso's painting are rich, soft color1ed and beautiful. Others are ugly"
+      },
+      {
+        "containment": 0.514,
+        "exact": false,
+        "text": "New rules and behavior standards for the middle school students came out in March. Middle school is going to use a new way to decide who the top students are. The best students won't only have high marks. They will also be kids who don't dye  their hair, smoke or drink. The following are some of the new rules.\nTell the truth. Have you ever copied others' work in an exam? Don't do it again if you d"
+      },
+      {
+        "containment": 0.724,
+        "exact": false,
+        "text": "Are you hard-working? Do you like to meet people? If your answer is \"Yes\", then we have a\njob for you as a waiter. \nCall AL Hotel at 556779!  \n    (2) SUMMER JOB \nDo you like to talk with people? Do you like to write stories? If you want to work for our magazine as a reporter, please call Karen at 558366. \n(3) HELP WANTED \n Do you like babies? Can you look after one baby for two days? If you are s"
+      },
+      {
+        "containment": 0.637,
+        "exact": false,
+        "text": "It was just three degrees above zero. \"That's cold,\" thought Jane as she got ready to deliver her morning papers. Jane has 50 customers, and on cold mornings when she couldn't ride her bike, it took her more than an hour to make her rounds.\nAs she collected her papers and put them into a big canvas bag, Jane regretted that she hadn't finished her math homework the night before. There was still tim"
+      },
+      {
+        "containment": 0.8,
+        "exact": false,
+        "text": "Experts say that students usually need eight to ten hours' sleep at night, but most Chinese students do not get enough sleep. Some Chinese parents are usually glad to see their children study late. They will think their children work very hard. But not all parents are happy about this. Once a mother told us that every morning her 10-year-old boy put up one finger with his eyes still closed, beggin"
+      },
+      {
+        "containment": 0.792,
+        "exact": false,
+        "text": "Big  Brothers  Big  Sisters  is  based  on  the  simplicity  and  power  of  friendship.  It  is  a  program  which  provides  friendship  and  fun  by  matching _ (ages  7-17)  with  a  volunteer  adult  who  can  be  both  a  role  model  and  a  supportive  friend.\nVolunteer  tutors  come  from  all  walks  of  life--married,  single,  with  or  without  children.  Big  Brothers  and  Big  Sist"
+      },
+      {
+        "containment": 0.566,
+        "exact": false,
+        "text": "Most people buy a lot of gifts just before Christmas. But some people think we buy too much. They have started a special day called Buy Nothing Day. They don't want anyone to go shopping on that day.\nBuy Nothing Day is November 29. It's 25 days before Christmas. It's after Thanksgiving Day and often the first day of Christmas shopping. At this time, we see ads in Newspapers and on TV telling us to"
+      }
+    ]
+  },
+  {
+    "reference": "race_high:train",
+    "evaluated": "race_high:val",
+    "level": "passage",
+    "examples": [
+      {
+        "containment": 0.54,
+        "exact": false,
+        "text": "Early this morning, I got up to make cookies for my neighbor. But actually she hardly greeted me when we saw each other.\nLast Monday, she called the firefighters when my house began to fog up while I was out. Luckily, nothing serious had happened. When I thanked her and apologized for causing the trouble, she just asked if my cats were all right and stepped into her house. I felt strangely safe, k"
+      },
+      {
+        "containment": 0.676,
+        "exact": false,
+        "text": "Most city parks are places where you can escape from big,ugly structures of metal and stone.The Manhattan High Line is different.Raised 25 feet above the ground,this massive metal structure once supported a rail line.The line opened in 1934 but it was hardly used after the 1960s,and much of it was torn down.However,one stretch remained in a region of Manhattan.The railway structure was ugly and ev"
+      },
+      {
+        "containment": 0.724,
+        "exact": false,
+        "text": "Who are these people rushing by you in the street? More than 215 million people now call America \"home'',but most of them can trace their families back to other parts of the world.If you look at the names on shop windows,you will see that Americans come from many different lands.The idea that these people,who once were strangers to the United States, have lost the customs and cultures of their ori"
+      },
+      {
+        "containment": 0.977,
+        "exact": false,
+        "text": "We know the famous ones--the Thomas Edisons and the Alexander Graham Bells--but what about the less famous inventors? What about the people who invented the traffic light and the windshield wiper ? Shouldn't we know who they are?\nJoan Mclean thinks so.In fact,Mclean,a professor of physics at Mountain University in Range,feels so strongly about this matter that she's developed a course on the topic"
+      },
+      {
+        "containment": 0.922,
+        "exact": false,
+        "text": "Due to the increasing number of violence acts produced in schools all over the world,more and more parents prefer to have their children educated at home rather than at school. This way they can assure their safety and well-being,although teachers and school representatives are trying to improve the situation in schools by increasing the number of the persons in charge with the safety of the stude"
+      },
+      {
+        "containment": 0.684,
+        "exact": false,
+        "text": "Most earthquakes occur within the upper 15 miles of the earth's surface. But earthquakes can and do occur at all depths to about 460 miles. Their number decreases as the depth increases. At about 460 miles one earthquake occurs only every few years. Near the surface earthquakes may run as high as 100 in a month, but the yearly average does not vary much. In comparison with the total number of eart"
+      },
+      {
+        "containment": 0.964,
+        "exact": false,
+        "text": "Here is the tour that's voted \"3rdbest tour in London\" on the Best Things to Do--TripAdvisor! Hairy Goat is the best and most original tour company in London.\nDo you like walking around a city and discovering something that makes a great photo? London is full of interesting photo chances and maybe you need someone to lead you to them. The tour is perfect for team events,\nfamilies, groups of friend"
+      },
+      {
+        "containment": 0.958,
+        "exact": false,
+        "text": "Most people go to a doctor in their own town or suburb . But people in the Australian outback can't get to a doctor quickly. The nearest doctor is sometimes hundreds of kilometers away so they have to call him on a two-way radio. This special doctor is called the \"flying doctor\". He visits sick people by plane.\nWhen someone is very sick, the doctor has to fly to the person's home. His plane lands "
+      },
+      {
+        "containment": 0.825,
+        "exact": false,
+        "text": "Quit while you're ahead\nI am one of those people who are terrible at saying no.I take on too many projects at once, and spend too much of my time doing things I'd rather not be doing.I get work done, but it's not always the best I can do, or the best way I could spend my time.\nThat's why my newest goal, both as a professional and a person, is to be a quitter.\nBeing a quitter isn't being someone wh"
+      },
+      {
+        "containment": 0.914,
+        "exact": false,
+        "text": "8:30 PM----Outlook\nOutlook is back with a new series of reports to keep you informed of all that's new in the world of entertainment. Stories go all the way from the technical to the romantic, from stage to screen. There will be reports of the stars of the moment, the stars of the future and the stars of the past. The director with his new film, the designer with the latest fashion, and the musici"
+      },
+      {
+        "containment": 0.797,
+        "exact": false,
+        "text": "To win an Oscar is an achievement at any age. To do so at 22, like Jennifer Lawrence, is just amazing. Recently, the American star won Best Actress at this year's Academy Awards for her role in the film Silver Linings Playbook. According to time magazine's Richard Corliss, Lawrence is a rare young actress who lends mature intelligence to any role.\nThough Lawrence has found great success through he"
+      },
+      {
+        "containment": 0.784,
+        "exact": false,
+        "text": "An old problem is getting new attention in the United States--bullying. Recent cases included the tragic case of a 15-year-old girl whose family moved from Ireland. She hanged herself in Massachusetts following months of bullying. Her parents criticized her school for failing to protect her. Officials have brought criminal charges against several teenagers.\nJudy Kuczynski is president of an anti-b"
+      },
+      {
+        "containment": 0.885,
+        "exact": false,
+        "text": "In Europe ,many people make friends between their countries through town twinning .Town or city twinning means two towns in different countries agree and decide to become \"twins\"with a sister relationship .\nThe people find pen friends in the twin town .They exchange newspapers and stamps .The school teachers discuss teaching methods with the teachers in the twin town .Officials visit the twin town"
+      },
+      {
+        "containment": 1.0,
+        "exact": true,
+        "text": "Georgia Aquarium is open 365 days a year. Please note that hours of operation do vary. Last ticket sold and entry is 30 minutes before closing time.\nRegular Hours\nSunday--Friday: 10 a.m.--5 p.m.\nSaturday: 9 a.m.--6 p.m.\nSummer Hours: May 27-August 16\nMonday-Saturday: 9 a.m.--9 p.m.\nSunday: 9 a.m.--6 p.m.\nFull Price Total Ticket\nAdult(ages 13-64):$38.95\nChild(ages 3-12):$32.95\nSenior(age 65+):$34.9"
+      }
+    ]
+  },
+  {
+    "reference": "race_high:train",
+    "evaluated": "race_middle:val",
+    "level": "item",
+    "examples": [
+      {
+        "containment": 1.0,
+        "exact": true,
+        "text": "What lesson can you learn from the story? There's always someone better than you in this world. You must never try to become better than your teacher. The older a man is,the better archer he usually becomes. Always use a piece of wood to protect yourself from an arrow."
+      }
+    ]
+  },
+  {
+    "reference": "race_high:train",
+    "evaluated": "race_middle:val",
+    "level": "passage",
+    "examples": [
+      {
+        "containment": 0.942,
+        "exact": false,
+        "text": "Once upon a time a man became a great archer .He asked the king to _ him as the greatest archer of the country. The king was about to do so when an old servant of the king said,\"Wait,sir.I know an old man who lives in the forest. He is a much greater archer. Let this young man go to him and learn from him for at least three years.\"\nThe man could not believe that there could be a greater archer tha"
+      },
+      {
+        "containment": 0.756,
+        "exact": false,
+        "text": "Some British and American people like to invite friends for a meal at home. You should not be upset if your English friends don't invite you home. It doesn't mean they don't like you. Dinner parties usually start between 7 and 8 p.m. and end at about 11. Ask your hosts what time you should arrive. It's polite to bring flowers, chocolates or a bottle of wine as a gift. Usually the evening starts wi"
+      }
+    ]
+  },
+  {
+    "reference": "race_high:train",
+    "evaluated": "race_middle:test",
+    "level": "item",
+    "examples": [
+      {
+        "containment": 0.632,
+        "exact": false,
+        "text": "What does the writer mainly talk about in the passage? His teaching experience in a summer holiday How to make a difference in others' lives His experience as a volunteer in a special summer school What the life of the children with autism is like"
+      }
+    ]
+  },
+  {
+    "reference": "race_high:train",
+    "evaluated": "race_middle:test",
+    "level": "passage",
+    "examples": [
+      {
+        "containment": 0.855,
+        "exact": false,
+        "text": "Do you sometimes argue about what seems to you to be a simple fact? Do you argue whether it's cold outdoors or whether the car in front of you is going faster than the speed limit  ?\nIf you get into such arguments, try to think about the story about the six blind men and the elephant. The first blind man who felt the elephant's trunk   said it was like a snake. The second who felt the elephant's s"
+      },
+      {
+        "containment": 0.889,
+        "exact": false,
+        "text": "Every summer morning, I know I am going to my favourite place to volunteer and make a difference in someone's life just by being with him or her-----a summer school for children with autism . \nBy helping the kids read or do math, I am not only teaching important skills but also helping them feel like any other kid. There are many wrong ideas about autism. The kids I work with can think and feel. T"
+      },
+      {
+        "containment": 0.669,
+        "exact": false,
+        "text": "On a stormy day last August, Tim heard someone shouting. Looking at the sea carefully, he saw that two kids in a rowboat were being pulled out to sea.\nTwo 12-year-old boys, Christian and Jack, had rowed out in a boat to _ a football. Once they'd rowed beyond the calm waters, a beach umbrella tied to the boat caught the wind and pulled the boat into open water. The boys were terrified and tried to "
+      },
+      {
+        "containment": 0.707,
+        "exact": false,
+        "text": "Are you carrying too much on your back at school? You're not alone. Back experts  in the USA are worried about that young students are having back and neck problems because they are carrying too much in their backpacks .\n\"It hurts my back when I run,\" said Ebelin Reyes, a student in Virginia. \"It's hard to get up the stairs with my backpack because it's too heavy.\" Students have to carry heavy bac"
+      }
+    ]
+  },
+  {
+    "reference": "arc_easy:train",
+    "evaluated": "arc_easy:val",
+    "level": "item",
+    "examples": [
+      {
+        "containment": 0.5,
+        "exact": false,
+        "text": "Which word best describes the physical state of an ice cube? gas solid liquid plasma"
+      }
+    ]
+  },
+  {
+    "reference": "arc_easy:train",
+    "evaluated": "arc_challenge:val",
+    "level": "item",
+    "examples": [
+      {
+        "containment": 0.568,
+        "exact": false,
+        "text": "Students are learning about the natural resources in Maryland. One group of students researches information about renewable natural resources in the state. The other group researches information about nonrenewable natural resources in the state. The resources the students investigate include plants, animals, soil, minerals, water, coal, and oil. Which of the following human activities negatively a"
+      }
+    ]
+  },
+  {
+    "reference": "arc_challenge:train",
+    "evaluated": "arc_challenge:val",
+    "level": "item",
+    "examples": [
+      {
+        "containment": 0.938,
+        "exact": false,
+        "text": "Screech owls have two color variations: red and grey. What advantage does the grey screech owl have over the red screech owl in a habitat that is made up of trees with dark-colored bark? nesting feeding breeding hiding"
+      }
+    ]
+  },
+  {
+    "reference": "arc_challenge:train",
+    "evaluated": "arc_easy:val",
+    "level": "item",
+    "examples": [
+      {
+        "containment": 0.667,
+        "exact": false,
+        "text": "A student is investigating changes in the states of matter. The student fills a graduated cylinder with 50 milliliters of packed snow. The graduated cylinder has a mass of 50 grams when empty and 95 grams when filled with the snow. During which process in the water cycle does snow fall to the ground? classification condensation evaporation precipitation"
+      }
+    ]
+  },
+  {
+    "reference": "arc_challenge:train",
+    "evaluated": "arc_easy:test",
+    "level": "item",
+    "examples": [
+      {
+        "containment": 0.538,
+        "exact": false,
+        "text": "The cycle of night and day on Earth is a result of the Moon revolving around Earth. Earth revolving around the Sun. the Moon rotating on its axis. Earth rotating on its axis."
+      },
+      {
+        "containment": 0.734,
+        "exact": false,
+        "text": "Use the information to answer the question. Over the last 150 years, the use of fossil fuels has increased, resulting in more carbon dioxide and other greenhouse gases in the atmosphere. Some scientists think that these atmospheric gases will result in global warming. Scientists have recorded data on global temperature changes and have predicted possible changes in sea level that may affect Maryla"
+      },
+      {
+        "containment": 0.648,
+        "exact": false,
+        "text": "Use the information to answer the question. Over the last 150 years, the use of fossil fuels has increased, resulting in more carbon dioxide and other greenhouse gases in the atmosphere. Some scientists think that these atmospheric gases will result in global warming. Scientists have recorded data on global temperature changes and have predicted possible changes in sea level that may affect Maryla"
+      },
+      {
+        "containment": 0.5,
+        "exact": false,
+        "text": "The early Greeks are credited with many valid concepts in astronomy. Some of their theories were correct; some were later proven incorrect. One theory was that Earth was the center of the universe and that other planets circled Earth. The Greeks thought Earth did not move because its movement was not obvious from the surface of the planet. The Greeks also believed that an invisible sphere surround"
+      }
+    ]
+  },
+  {
+    "reference": "race_middle:val",
+    "evaluated": "race_middle:test",
+    "level": "item",
+    "examples": [
+      {
+        "containment": 0.684,
+        "exact": false,
+        "text": "The Prime Minister died because   _  . Effendi killed him Effendi said he would die he was badly ill he fell to the ground from the horse"
+      },
+      {
+        "containment": 0.68,
+        "exact": false,
+        "text": "The king let Effendi go because   _  . he hoped to live a long life he was afraid of Effendi he didn't believe Effendi he knew he would die two days later"
+      },
+      {
+        "containment": 0.619,
+        "exact": false,
+        "text": "Jack touched the dog because he believed   _  . the dog was friendly Sue's dog was unfriendly the dog belonged to Sue Sue's dog was at home"
+      }
+    ]
+  },
+  {
+    "reference": "race_middle:val",
+    "evaluated": "race_middle:test",
+    "level": "passage",
+    "examples": [
+      {
+        "containment": 0.681,
+        "exact": false,
+        "text": "Dear Mr. Lee,\nI am Jack. I want to be in a club in our school. I can't sing or dance or act in movies, but I can do many other things. I can play three _ , the guitar, the violin   and the piano. I think I can be in the music club. Maybe   I can be a famous musician. I like reading story books and I can write stories. Maybe I can be a famous writer. I like sports too, but I don't think I can be a "
+      },
+      {
+        "containment": 0.644,
+        "exact": false,
+        "text": "English breakfast is a very big meal--eggs, tomatoes, tea, coffee... For many people, lunch is a quick  meal. In cities there are a lot of sandwich  bars . People can buy sandwiches there. Students can have a hot meal at school, but many just take a sandwich, a drink and some fruit from home.\n\"Tea\" means two things. It is a drink and a meal! Some people have afternoon tea, with sandwiches, cakes a"
+      },
+      {
+        "containment": 0.63,
+        "exact": false,
+        "text": "One day when Jack was walking in the park, he saw a woman, who lived a few miles away, sitting on a bench  with a dog beside her. The dog was looking up at the woman.\nJack walked up to the woman and said, \"Hello, Sue, how are you? May I sit and talk with you for a while?\" \"Of course, please sit down,\" Sue said. Jack sat down next to Sue on the bench, and they talked quietly together. The dog conti"
+      }
+    ]
+  },
+  {
+    "reference": "race_high:val",
+    "evaluated": "race_high:test",
+    "level": "item",
+    "examples": [
+      {
+        "containment": 0.68,
+        "exact": false,
+        "text": "If you want to add your own labour to what you visit, you may choose  _  . World's Largest Ball of Paint The Museum of Dirt Mount Horeb Mustard Museum Paper House"
+      }
+    ]
+  },
+  {
+    "reference": "race_high:val",
+    "evaluated": "race_high:test",
+    "level": "passage",
+    "examples": [
+      {
+        "containment": 0.527,
+        "exact": false,
+        "text": "Since we are social beings, the quality of our lives depends in large measure on our interpersonal relationships.One strength of the human condition is our tendency to give and receive support from one another under stressful circumstances.Social support consists of the exchange of resources among people based on their interpersonal ties.Those of us with strong support systems appear better able t"
+      },
+      {
+        "containment": 0.798,
+        "exact": false,
+        "text": "I must have been about fourteen then, and I put away the incident from my mind with\nthe easy carelessness of  youth. But the words, Carl Walter spoke that day, came back to me\nyears later, and ever since have been of great value to me.\nCarl Walter was my piano teacher. During one of my lessons he asked how much practicing I\nwas doing. I said three or four hours a day.\n\"Do you practice\n, an hour at"
+      },
+      {
+        "containment": 0.769,
+        "exact": false,
+        "text": "Going on a road trip? The St. Louis Arch, Statue of Liberty, and Golden Gate Bridge are common great tourist sites. If you prefer offbeat places, check out the following roadside attractions.\nWorld's Largest Ball of Paint\nAlexandria, Ind. \nIn 1977, Michael Carmichael set out to create the biggest ball of paint anywhere. Starting with a baseball as centre, he painted layer by layer of paint day aft"
+      },
+      {
+        "containment": 0.855,
+        "exact": false,
+        "text": "City Varieties\nThe Headrow, Leeds. Tel. 430808\nOct 10-11 only A Night at the Varieties.All the fun of an old music hall with Barry Cryer, Duggle Brown, 6 dancers, Mystina, Jon Barker, Anne Dural and the Tony Harrison Trio. Laugh again at the old jokes and listen to your favourite songs.\nPerformances: 8 pm nightly.\nAdmission: L5; under 16 or over 60: L4.\nYork Theatre Royal\nprefix = st1 /St Leonard'"
+      },
+      {
+        "containment": 0.584,
+        "exact": false,
+        "text": "An old friend from California called from the airport to tell me that he had arrived. I was not able to leave the office, but I had made plans for his arrival. After explaining   where my new house was, I told him that I had left the key under the doormat  . Since I knew it would be pretty late before I could get home, I suggested that he make himself at home and help himself to anything that was "
+      }
+    ]
+  },
+  {
+    "reference": "arc_challenge:val",
+    "evaluated": "arc_challenge:test",
+    "level": "item",
+    "examples": [
+      {
+        "containment": 0.946,
+        "exact": false,
+        "text": "In Australia, mid-day temperatures can soar to over 110\u00b0F (43\u00b0C). In order to keep their bodies cool, kangaroos lick their arms, coating them with a thick layer of saliva. As the saliva evaporates, it acts as a cooling mechanism and lowers the kangaroo's body temperature. Which term best describes this activity? natural selection defense mechanism structural adaptation behavioral adaptation"
+      }
+    ]
+  }
+]

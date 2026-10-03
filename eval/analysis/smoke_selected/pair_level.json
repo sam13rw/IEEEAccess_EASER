@@ -1,0 +1,56 @@
+[
+  {
+    "backbone": "qwen",
+    "comparison": "dipen_anchor-ce",
+    "metric": "accuracy",
+    "n_pairs": 2,
+    "proposed_wins": 1,
+    "mean_diff": 0.0021369362950705573,
+    "wilcoxon_p": NaN
+  },
+  {
+    "backbone": "qwen",
+    "comparison": "dipen_anchor-ce",
+    "metric": "brier",
+    "n_pairs": 2,
+    "proposed_wins": 1,
+    "mean_diff": -0.0011273349808713362,
+    "wilcoxon_p": NaN
+  },
+  {
+    "backbone": "qwen",
+    "comparison": "dipen_anchor-ce",
+    "metric": "ece",
+    "n_pairs": 2,
+    "proposed_wins": 1,
+    "mean_diff": 0.0006045907072629256,
+    "wilcoxon_p": NaN
+  },
+  {
+    "backbone": "qwen",
+    "comparison": "dipen_anchor-switch",
+    "metric": "accuracy",
+    "n_pairs": 2,
+    "proposed_wins": 1,
+    "mean_diff": 0.0015661928346797915,
+    "wilcoxon_p": NaN
+  },
+  {
+    "backbone": "qwen",
+    "comparison": "dipen_anchor-switch",
+    "metric": "brier",
+    "n_pairs": 2,
+    "proposed_wins": 2,
+    "mean_diff": -0.0017964730099540582,
+    "wilcoxon_p": NaN
+  },
+  {
+    "backbone": "qwen",
+    "comparison": "dipen_anchor-switch",
+    "metric": "ece",
+    "n_pairs": 2,
+    "proposed_wins": 1,
+    "mean_diff": -0.0025949337772529345,
+    "wilcoxon_p": NaN
+  }
+]

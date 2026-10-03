@@ -1,0 +1,73 @@
+{
+  "stage": "final",
+  "backbone": "qwen",
+  "dataset": "boolq",
+  "loss": "dipen_anchor",
+  "config_id": "lam0.001",
+  "lam": 0.001,
+  "seed": 40,
+  "recipe": {
+    "backbone": "qwen",
+    "model_name": "Qwen/Qwen1.5-MoE-A2.7B-Chat",
+    "dataset": "boolq",
+    "split_hash": "5fd40e052543574b",
+    "n_train": 3000,
+    "lora": {
+      "r": 32,
+      "alpha": 64,
+      "dropout": 0.1,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj",
+        "gate"
+      ],
+      "exclude_routed_experts": true,
+      "_note": "LoRA on attention, shared experts, dense MLPs and the router; routed-expert FFNs stay frozen. Measured on Qwen/ARC-Easy (batch 8, 4090): 8.5 s/step with routed-expert LoRA vs 4.9 s/step without (checkpointing on); the routed experts account for 4320 of the LoRA modules. Freezing them also isolates routing changes from expert drift."
+    },
+    "learning_rate": 0.0001,
+    "router_lr_multiplier": 0.1,
+    "lr_scheduler": "cosine",
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "num_epochs": 1,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 1,
+    "gradient_checkpointing": true,
+    "upcast_fp32": false,
+    "fast_moe": true,
+    "max_seq_length": 512,
+    "native_router_aux_loss_coef": 0.0,
+    "padding": "dynamic (per batch)",
+    "quantization": "nf4-4bit",
+    "compute_dtype": "bfloat16",
+    "usage_window": 8
+  },
+  "recipe_hash": "ccaf5eebb5a8002a",
+  "loss_cfg": {
+    "top_k": 4,
+    "num_experts": 60,
+    "num_moe_layers": 24,
+    "lambda_base": 0.001,
+    "alpha": 70.0,
+    "token_smoothing": 0.01,
+    "ramp_steps": 75
+  },
+  "debug_max_steps": null,
+  "status": "completed",
+  "start_time": "2026-09-30 02:29:00",
+  "prior_path": "/home/samuel2/IEEEAccess/fine_tune/runs/priors/qwen_boolq_5fd40e052543574b.pt",
+  "prior_usage_cv_mean": 0.18898479640483856,
+  "end_time": "2026-09-30 02:37:11",
+  "duration_s": 491.03,
+  "summary": {
+    "global_steps": 375,
+    "total_steps": 375,
+    "mean_tokens_per_microbatch": 1168.8918918918919,
+    "peak_mem_gb": 17.020928
+  }
+}
