@@ -1,0 +1,13 @@
+backbone,ft,eval,comparison,metric,n_seeds,diff,ci_lo,ci_hi,p_boot,proposed_better,p_boot_holm
+qwen,arc_challenge,arc_easy,dipen_uniform-ce,accuracy,3,-0.002525252525252375,-0.005334595959596175,0.00028058361391680996,0.08,False,0.96
+qwen,arc_challenge,arc_easy,dipen_uniform-ce,ece,3,0.00029829848921804347,-0.004601293247881697,0.005564573393583902,0.792,False,1.0
+qwen,arc_challenge,arc_easy,dipen_uniform-ce,brier,3,0.00061495622866517,-0.0006488064115559182,0.0019198104177894182,0.354,False,1.0
+qwen,arc_challenge,arc_easy,dipen_uniform-switch,accuracy,3,-0.0022446689113354568,-0.005190796857463487,0.00042438271604938976,0.12,False,1.0
+qwen,arc_challenge,arc_easy,dipen_uniform-switch,ece,3,-0.0016327428453559445,-0.006344961185339283,0.003796966390497456,0.674,True,1.0
+qwen,arc_challenge,arc_easy,dipen_uniform-switch,brier,3,-0.0005908660502213781,-0.0019298245240001843,0.0007499658397699281,0.354,True,1.0
+qwen,arc_easy,arc_challenge,dipen_uniform-ce,accuracy,3,-0.00028441410693968994,-0.006257110352673514,0.00568828213879391,0.926,False,1.0
+qwen,arc_easy,arc_challenge,dipen_uniform-ce,ece,3,0.004213268585532032,-0.0017650562705434098,0.011727073451423459,0.164,False,1.0
+qwen,arc_easy,arc_challenge,dipen_uniform-ce,brier,3,0.0011269422578652488,-0.003195581505170672,0.005566253782480854,0.57,False,1.0
+qwen,arc_easy,arc_challenge,dipen_uniform-switch,accuracy,3,-0.0017064846416381396,-0.008532423208191253,0.004550625711035372,0.614,False,1.0
+qwen,arc_easy,arc_challenge,dipen_uniform-switch,ece,3,-0.00025473904892570065,-0.005516523130206284,0.007823186623439806,0.81,True,1.0
+qwen,arc_easy,arc_challenge,dipen_uniform-switch,brier,3,0.0009944884785863528,-0.004469487375386255,0.006291316986928644,0.684,False,1.0

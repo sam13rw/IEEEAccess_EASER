@@ -215,4 +215,12 @@ class RouterStatsCollector:
             # kept raw so downstream analysis can score it against any prior (e.g. the
             # KL-to-prior figures in analyze.py), not just the scalar summaries above.
             "usage_per_layer": usage_per_layer,
+            # per-layer hard top-K assignment frequency f_j (each row sums to 1); added in
+            # round 2 to check the f_j ~ pbar_j approximation of Appendix A against data.
+            "hard_frequency_per_layer": [
+                [float(x) for x in (self._hard_assignment_sum[idx]
+                                    / float(self._token_count[idx] * self.top_k)).tolist()]
+                for idx in range(len(self._layer_names))
+                if idx in self._token_count and self._token_count[idx] > 0
+            ],
         }

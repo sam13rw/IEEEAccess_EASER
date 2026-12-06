@@ -31,7 +31,8 @@ from transformers import get_cosine_schedule_with_warmup, get_linear_schedule_wi
 from data_loaders import get_loader
 from data_loaders.common import make_pad_collate
 from logger import LocalLogger
-from loss import DIPEN_MODES, LOSS_MODES, ROUTER_MODES, UsageWindow, compute_loss, forward_with_router
+from loss import (DIPEN_MODES, LOSS_MODES, NO_LAM_MODES, PRIOR_MODES, RAMPED_MODES, ROUTER_MODES,
+                  UsageWindow, compute_loss, forward_with_router)
 from model_utils import add_lora, load_base_model, load_tokenizer
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -61,8 +62,13 @@ def _hash(obj) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()[:16]
 
 
-def resolve_recipe(cfg: dict, backbone: str, dataset: str) -> dict:
-    """Everything that must be identical across loss conditions for (backbone, dataset)."""
+def resolve_recipe(cfg: dict, backbone: str, dataset: str, overrides: dict = None) -> dict:
+    """Everything that must be identical across loss conditions for (backbone, dataset).
+
+    `overrides` (round-2 stress / realistic regimes, R2-6) may set num_epochs,
+    router_lr_multiplier, train_routed_experts, native_router_aux_loss_coef. They enter the
+    recipe (and its hash), so every loss condition of a regime shares them; the default
+    (None) reproduces the main-grid recipe and hash exactly."""
     t = cfg["training"]
     b = cfg["backbones"][backbone]
     split = get_split(dataset)
@@ -74,7 +80,7 @@ def resolve_recipe(cfg: dict, backbone: str, dataset: str) -> dict:
     if batch_size * grad_accum != int(b["batch_size"]) * int(b["gradient_accumulation_steps"]):
         raise ValueError("micro_batch_overrides must keep the effective batch size")
     window = int(cfg["router_regularizer"]["usage_window"]) * int(b["batch_size"]) // batch_size
-    return {
+    recipe = {
         "backbone": backbone,
         "model_name": b["model_name"],
         "dataset": dataset,
@@ -99,12 +105,34 @@ def resolve_recipe(cfg: dict, backbone: str, dataset: str) -> dict:
         "compute_dtype": t["compute_dtype"],
         "usage_window": window,
     }
+    ov = dict(overrides or {})
+    if ov:
+        unknown = set(ov) - {"num_epochs", "router_lr_multiplier", "train_routed_experts",
+                             "native_router_aux_loss_coef"}
+        if unknown:
+            raise ValueError("unknown recipe overrides: {}".format(sorted(unknown)))
+        if "num_epochs" in ov:
+            recipe["num_epochs"] = int(ov["num_epochs"])
+        if "router_lr_multiplier" in ov:
+            recipe["router_lr_multiplier"] = float(ov["router_lr_multiplier"])
+        if "native_router_aux_loss_coef" in ov:
+            recipe["native_router_aux_loss_coef"] = float(ov["native_router_aux_loss_coef"])
+        if ov.get("train_routed_experts"):
+            recipe["lora"] = dict(recipe["lora"], exclude_routed_experts=False)
+            recipe["fast_moe"] = False  # the stacked NF4 kernel needs frozen routed experts
+        recipe["overrides"] = {k: ov[k] for k in sorted(ov)}
+    return recipe
 
 
-def config_id(loss: str, lam) -> str:
-    if loss == "ce":
-        return "default"
-    return "lam{:g}".format(float(lam))
+def config_id(loss: str, lam, alpha: float = None, ramp: float = None) -> str:
+    """'lam<lam>' (or 'default'); a non-default Di-Pen concentration adds '_a<alpha>', a non-default
+    ramp fraction adds '_r<ramp>'."""
+    cid = "default" if loss in NO_LAM_MODES else "lam{:g}".format(float(lam))
+    if alpha is not None:
+        cid += "_a{:g}".format(float(alpha))
+    if ramp is not None:
+        cid += "_r{:g}".format(float(ramp))
+    return cid
 
 
 @torch.no_grad()
@@ -144,6 +172,12 @@ def main(
     config: str = DEFAULT_CONFIG,
     max_steps: int = None,
     force: bool = False,
+    epochs: int = None,
+    router_lr_mult: float = None,
+    train_routed_experts: bool = False,
+    native_aux: float = None,
+    alpha: float = None,
+    ramp_frac: float = None,
 ):
     """Train one cell. `lam` is the only per-run knob; `max_steps` is for timing/debug
     runs only (the run is then tagged debug and must not be used for results)."""
@@ -153,12 +187,25 @@ def main(
         cfg = json.load(f)
     if backbone not in cfg["backbones"]:
         raise KeyError("Unknown backbone '{}'".format(backbone))
-    if loss != "ce" and lam is None:
+    if loss not in NO_LAM_MODES and lam is None:
         raise ValueError("--lam is required for loss '{}'".format(loss))
-    if loss == "ce" and lam is not None:
-        raise ValueError("ce takes no --lam")
+    if loss in NO_LAM_MODES and lam is not None:
+        raise ValueError("{} takes no --lam".format(loss))
 
-    recipe = resolve_recipe(cfg, backbone, dataset)
+    overrides = {}
+    if epochs is not None:
+        overrides["num_epochs"] = int(epochs)
+    if router_lr_mult is not None:
+        overrides["router_lr_multiplier"] = float(router_lr_mult)
+    if train_routed_experts:
+        overrides["train_routed_experts"] = True
+    if native_aux is not None:
+        overrides["native_router_aux_loss_coef"] = float(native_aux)
+    if alpha is not None and loss not in DIPEN_MODES:
+        raise ValueError("--alpha only applies to dipen_* losses")
+    if alpha is not None and float(alpha) == float(cfg["dipen"]["alpha"]):
+        alpha = None  # default concentration keeps the default config id
+    recipe = resolve_recipe(cfg, backbone, dataset, overrides)
     if recipe["fast_moe"] and not recipe["lora"].get("exclude_routed_experts", False):
         raise ValueError("fast_moe requires lora.exclude_routed_experts (routed experts must be frozen)")
     recipe_hash = _hash(recipe)
@@ -170,14 +217,19 @@ def main(
     }
     if loss == "switch":
         loss_cfg["lambda_switch"] = float(lam)
+    if loss in RAMPED_MODES:
+        loss_cfg["lambda_base"] = float(lam)
     if loss in DIPEN_MODES:
         loss_cfg.update({
-            "lambda_base": float(lam),
-            "alpha": float(cfg["dipen"]["alpha"]),
+            "alpha": float(alpha if alpha is not None else cfg["dipen"]["alpha"]),
             "token_smoothing": float(cfg["dipen"]["token_smoothing"]),
         })
 
-    cid = config_id(loss, lam)
+    if ramp_frac is not None and loss not in RAMPED_MODES:
+        raise ValueError("--ramp_frac only applies to ramped regularizers")
+    if ramp_frac is not None and float(ramp_frac) == float(cfg["router_regularizer"]["ramp_frac"]):
+        ramp_frac = None  # default ramp keeps the default config id
+    cid = config_id(loss, lam, alpha, ramp_frac)
     stage_dir = stage if max_steps is None else stage + "_debug"
     out_dir = os.path.join(RUNS_ROOT, stage_dir, backbone, dataset, loss, cid, "seed{}".format(seed))
     meta_path = os.path.join(out_dir, "run_meta.json")
@@ -232,10 +284,12 @@ def main(
         if max_steps is not None:
             total_steps = min(total_steps, int(max_steps))
         warmup = int(round(recipe["warmup_ratio"] * total_steps))
-        loss_cfg["ramp_steps"] = max(1, int(math.ceil(cfg["router_regularizer"]["ramp_frac"] * total_steps)))
+        rf = float(cfg["router_regularizer"]["ramp_frac"] if ramp_frac is None else ramp_frac)
+        loss_cfg["ramp_frac"] = rf
+        loss_cfg["ramp_steps"] = max(1, int(math.ceil(rf * total_steps))) if rf > 0 else 0
 
         prior = None
-        if loss == "dipen_anchor":
+        if loss in PRIOR_MODES:
             os.makedirs(PRIOR_DIR, exist_ok=True)
             ppath = os.path.join(PRIOR_DIR, "{}_{}_{}.pt".format(backbone, dataset, recipe["split_hash"]))
             if os.path.exists(ppath):
@@ -258,11 +312,20 @@ def main(
         other_params = [p for n, p in named if not is_router_lora_param_name(n)]
         if not router_params:
             raise RuntimeError("no router LoRA parameters found")
+        if loss == "frozen_router":
+            # Keep the router LoRA modules (same model structure and recipe) but never train
+            # them: lora_B starts at zero, so the router weights stay exactly pretrained.
+            for n, p in named:
+                if is_router_lora_param_name(n):
+                    p.requires_grad_(False)
+            n_frozen = sum(p.numel() for p in router_params)
+            router_params = []
+            local_logger.update_meta({"frozen_router_params": int(n_frozen)})
         wd = recipe["weight_decay"]
-        groups = [
-            {"params": other_params, "lr": base_lr, "weight_decay": wd},
-            {"params": router_params, "lr": base_lr * recipe["router_lr_multiplier"], "weight_decay": wd},
-        ]
+        groups = [{"params": other_params, "lr": base_lr, "weight_decay": wd}]
+        if router_params:
+            groups.append({"params": router_params, "lr": base_lr * recipe["router_lr_multiplier"],
+                           "weight_decay": wd})
         from bitsandbytes.optim import AdamW8bit  # noqa: PLC0415
         optimizer = AdamW8bit(groups, lr=base_lr, weight_decay=wd)
         sched_fn = get_cosine_schedule_with_warmup if recipe["lr_scheduler"] == "cosine" \

@@ -40,7 +40,9 @@ ROOT = os.path.dirname(HERE)
 DEFAULT_CONFIG = os.path.join(ROOT, "experiment_config.json")
 RUNS_ROOT = os.path.join(ROOT, "fine_tune", "runs")
 RESULTS_ROOT = os.path.join(HERE, "results")
-CONDITIONS = ("base", "ce", "switch", "dipen_uniform", "dipen_anchor", "dipen_token")
+CONDITIONS = ("base", "ce", "switch", "dipen_uniform", "dipen_anchor", "dipen_token",
+              "kl_anchor", "l2_anchor", "l2sp_router", "distill", "frozen_router",
+              "klrev_anchor")
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", datefmt="[%X]",
                     handlers=[RichHandler(rich_tracebacks=True, markup=True)])
@@ -213,6 +215,8 @@ def main(
     torch.manual_seed(int(ecfg["decoding_seed"]))
     transformers.logging.set_verbosity_error()
     fast = bool(cfg["training"].get("fast_moe", False))
+    if run_meta is not None and "fast_moe" in run_meta.get("recipe", {}):
+        fast = bool(run_meta["recipe"]["fast_moe"])  # False for runs with adapted routed experts
     model, tokenizer = load_for_eval(bcfg["model_name"], adapter, fast_moe=fast)
     device = torch.device("cuda")
     top_k = int(bcfg["num_experts_per_tok"])

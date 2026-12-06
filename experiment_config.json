@@ -183,6 +183,34 @@
         0.0001,
         0.001,
         0.01
+      ],
+      "kl_anchor": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "l2_anchor": [
+        3.0,
+        30.0,
+        300.0
+      ],
+      "l2sp_router": [
+        30.0,
+        300.0,
+        3000.0
+      ],
+      "distill": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "frozen_router": [
+        null
+      ],
+      "klrev_anchor": [
+        0.1,
+        1.0,
+        10.0
       ]
     },
     "_grid_note": "Values are lambda_switch for switch and lambda_base for dipen_*. Near balance the matched-total KL has curvature alpha^2 psi'(alpha/N) ~ 6.5e3 per usage coordinate versus ~N = 60 for Switch, so lambda_dipen ~ lambda_sw / 100 gives an equal local restoring force."
@@ -224,5 +252,13 @@
       ]
     ],
     "_note": "Per cell: mean +/- SD over 5 seeds (a two-sided Wilcoxon over 5 seeds cannot reach p<0.05, minimum 0.0625). Inference: example-level paired bootstrap per cell, and a pair-level Wilcoxon over the 9 fine-tune->eval pairs on seed-averaged differences, Holm-corrected across metrics and comparisons."
-  }
+  },
+  "baseline_losses": [
+    "kl_anchor",
+    "l2_anchor",
+    "l2sp_router",
+    "distill",
+    "frozen_router"
+  ],
+  "_baseline_note": "Round-2 (R2-4) pretrained-centred baselines; see fine_tune/loss.py. All share CE, the lambda ramp, and (kl_anchor, l2_anchor) the windowed estimator and anchor prior m_l of dipen_anchor. Grids have the same size as Di-Pen's and are placed by local curvature: near uniform usage the matched-total Dirichlet KL has curvature alpha^2 psi'(alpha/N) ~ 6.5e3 per usage coordinate, categorical KL ~ N = 60 (x ~100), squared error 2 (x ~3e3); so kl_anchor = 100 x and l2_anchor = 3e3 x the Di-Pen grid. distill is a per-token KL in nats like CE, grid 0.1-10. l2sp_router: CE runs end with mean_l ||Delta W_router||^2 ~ 3e-5 and CE ~ 0.08, so 30-3000 puts the penalty at ~1-100% of CE at the CE endpoint. frozen_router keeps the zero-initialised router LoRA untrained (no lambda)."
 }

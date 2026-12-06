@@ -37,6 +37,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PY = sys.executable
 CFG = os.path.join(ROOT, "experiment_config.json")
 LOG_ROOT = os.path.join(ROOT, "logs")
+RETRIES = 2          # extra attempts per failed job (network / transient CUDA blips)
+RETRY_WAIT_S = 90
 
 
 def _cfg():
@@ -44,14 +46,22 @@ def _cfg():
         return json.load(f)
 
 
-def _cid(loss, lam):
-    return "default" if loss == "ce" else "lam{:g}".format(float(lam))
+NO_LAM = ("ce", "frozen_router")
+
+
+def _cid(loss, lam, alpha=None, ramp=None):
+    cid = "default" if loss in NO_LAM else "lam{:g}".format(float(lam))
+    if alpha is not None:
+        cid += "_a{:g}".format(float(alpha))
+    if ramp is not None:
+        cid += "_r{:g}".format(float(ramp))
+    return cid
 
 
 def _train_cmd(stage, backbone, ft, loss, lam, seed):
     cmd = [PY, "train.py", "--backbone", backbone, "--dataset", ft, "--loss", loss,
            "--seed", str(seed), "--stage", stage]
-    if loss != "ce":
+    if loss not in NO_LAM:
         cmd += ["--lam", repr(float(lam))]
     return cmd
 
@@ -99,17 +109,32 @@ def _run_jobs(jobs, gpus, slots_per_gpu, logdir):
                 print("[{}] gpu{} skip (held by another driver) {}".format(time.strftime("%H:%M:%S"), gpu, job["name"]), flush=True)
                 continue
             env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), TOKENIZERS_PARALLELISM="false",
-                       PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True")
+                       PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True",
+                       # Models and datasets are cached; offline mode keeps a DNS hiccup from
+                       # failing a job (2026-11-16: tokenizer load hit huggingface.co and died).
+                       HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_DATASETS_OFFLINE="1")
             logf = os.path.join(logdir, job["name"] + ".log")
             t0 = time.time()
-            ok = True
+            ok = False
             with open(logf, "a") as fh:
-                for cwd, cmd in job["steps"]:
-                    fh.write("\n$ (cd {}) {}\n".format(cwd, " ".join(cmd)))
-                    fh.flush()
-                    rc = subprocess.call(cmd, cwd=os.path.join(ROOT, cwd), env=env, stdout=fh, stderr=subprocess.STDOUT)
-                    if rc != 0:
-                        ok = False
+                # Blip protection: a failed job is retried after a pause (every step is
+                # idempotent: completed training / existing eval outputs are skipped).
+                for attempt in range(1 + RETRIES):
+                    if attempt:
+                        fh.write("\n### RETRY {} after failure\n".format(attempt))
+                        fh.flush()
+                        with print_lock:
+                            print("[{}] gpu{} RETRY {} {}".format(time.strftime("%H:%M:%S"), gpu, attempt, job["name"]), flush=True)
+                        time.sleep(RETRY_WAIT_S)
+                    ok = True
+                    for cwd, cmd in job["steps"]:
+                        fh.write("\n$ (cd {}) {}\n".format(cwd, " ".join(cmd)))
+                        fh.flush()
+                        rc = subprocess.call(cmd, cwd=os.path.join(ROOT, cwd), env=env, stdout=fh, stderr=subprocess.STDOUT)
+                        if rc != 0:
+                            ok = False
+                            break
+                    if ok:
                         break
             os.remove(lock)
             with print_lock:
@@ -242,6 +267,189 @@ def retention(backbone="qwen", gpus="0,1", slots=1, datasets=None, seeds=None):
     return _run_jobs(jobs, gpus, int(slots), os.path.join(LOG_ROOT, "retention_" + backbone))
 
 
+def _prune_select_adapters(backbone, fts, losses):
+    """Delete the adapter weights of completed selection-seed runs (validation scores are already
+    stored; nothing reads these adapters after select_config). run_meta and logs are kept."""
+    cfg = _cfg()
+    root = os.path.join(ROOT, "fine_tune", "runs", "select", backbone)
+    n = 0
+    for ft in fts:
+        for loss in losses:
+            for cid in os.listdir(os.path.join(root, ft, loss)) if os.path.isdir(os.path.join(root, ft, loss)) else []:
+                d = os.path.join(root, ft, loss, cid, "seed{}".format(cfg["selection_seed"]))
+                meta, w = os.path.join(d, "run_meta.json"), os.path.join(d, "adapter_model.safetensors")
+                if os.path.exists(w) and os.path.exists(meta) and json.load(open(meta)).get("status") == "completed":
+                    os.remove(w)
+                    n += 1
+    print("pruned {} selection adapters".format(n), flush=True)
+
+
+def baselines(backbone="qwen", gpus="0,1", slots=1, datasets=None, seeds=None, losses=None,
+              phase="all", prune_select=False):
+    """Round-2 pretrained-centred baselines (R2-4): selection grid (seed 100, val only) ->
+    select_config -> final seeds (val + test) -> token routing overlap (no retention benchmarks).
+    Same stages, recipe, selection rule and grid size as the main grid; resumable."""
+    cfg = _cfg()
+    gpus = _parse_list(gpus, int)
+    fts = _parse_list(datasets) or cfg["fine_tune_datasets"]
+    seeds = _parse_list(seeds, int) or cfg["seeds"]
+    losses = _parse_list(losses) or cfg["baseline_losses"]
+    failed = []
+    if phase in ("all", "select"):
+        jobs = []
+        sseed = int(cfg["selection_seed"])
+        for lam_idx in range(3):
+            for ft in fts:
+                for loss in losses:
+                    if loss in NO_LAM:
+                        continue
+                    grid = cfg["selection"]["grids"][loss]
+                    if lam_idx < len(grid):
+                        jobs.append(_cell_jobs("select", backbone, ft, loss, grid[lam_idx], sseed,
+                                               _targets(cfg, ft, False)))
+        failed += _run_jobs(jobs, gpus, int(slots), os.path.join(LOG_ROOT, "bl_select_" + backbone))
+        if failed:
+            raise RuntimeError("baseline selection jobs failed: {}".format(failed))
+        rc = subprocess.call([PY, "select_config.py", "--stage", "select"], cwd=os.path.join(ROOT, "eval"))
+        if rc != 0:
+            raise RuntimeError("select_config.py failed")
+        if prune_select:
+            _prune_select_adapters(backbone, fts, [l for l in losses if l not in NO_LAM])
+    if phase in ("all", "final"):
+        sel = _selected(backbone, "select")
+        jobs = []
+        ov = [PY, "retention_eval.py", "--backbone", backbone, "--benchmarks", ""]
+        for seed in seeds:
+            for ft in fts:
+                for loss in losses:
+                    lam = None if loss in NO_LAM else sel[ft][loss]["lam"]
+                    job = _cell_jobs("final", backbone, ft, loss, lam, seed, _targets(cfg, ft, True))
+                    job["steps"].append(("eval", ov + ["--condition", loss, "--fine_tune_dataset", ft,
+                                                       "--config_id", _cid(loss, lam), "--seed", str(seed)]))
+                    jobs.append(job)
+        failed += _run_jobs(jobs, gpus, int(slots), os.path.join(LOG_ROOT, "bl_final_" + backbone))
+    print("baselines {} done, failed: {}".format(backbone, failed), flush=True)
+    return failed
+
+
+def stress(backbone="qwen", gpus="0,1", slots=1, stage="stress", datasets="openbookqa", seeds="40",
+           runs="ce,dipen_anchor:0.01,kl_anchor:1.0", epochs=None, router_lr_mult=None,
+           train_routed_experts=False, native_aux=None, overlap=True):
+    """Round-2 regimes beyond the main recipe (R2-5 alpha sweep, R2-6 stress / realistic runs).
+
+    runs: comma list of loss[:lam[:alpha[:ramp]]] (e.g. ce, dipen_anchor:0.01:10, dipen_anchor:0.01::0.5).
+    Recipe overrides (epochs, router_lr_mult, train_routed_experts, native_aux) are shared by
+    every run of the call and recorded in each run's recipe hash; use a distinct --stage per
+    regime. Each job: train -> eval_cell (val + test) -> token routing overlap."""
+    cfg = _cfg()
+    gpus = _parse_list(gpus, int)
+    extra = []
+    if epochs is not None:
+        extra += ["--epochs", str(int(epochs))]
+    if router_lr_mult is not None:
+        extra += ["--router_lr_mult", repr(float(router_lr_mult))]
+    if train_routed_experts:
+        extra += ["--train_routed_experts", "True"]
+    if native_aux is not None:
+        extra += ["--native_aux", repr(float(native_aux))]
+    jobs = []
+    for seed in _parse_list(seeds, int):
+        for ft in _parse_list(datasets):
+            for spec in _parse_list(runs):
+                parts = spec.split(":")
+                loss = parts[0]
+                lam = float(parts[1]) if len(parts) > 1 and parts[1] else None
+                alpha = float(parts[2]) if len(parts) > 2 and parts[2] else None
+                if alpha is not None and alpha == float(cfg["dipen"]["alpha"]):
+                    alpha = None
+                ramp = float(parts[3]) if len(parts) > 3 and parts[3] else None
+                if ramp is not None and ramp == float(cfg["router_regularizer"]["ramp_frac"]):
+                    ramp = None
+                cid = _cid(loss, lam, alpha, ramp)
+                tcmd = _train_cmd(stage, backbone, ft, loss, lam, seed) + extra
+                if alpha is not None:
+                    tcmd += ["--alpha", repr(alpha)]
+                if ramp is not None:
+                    tcmd += ["--ramp_frac", repr(ramp)]
+                ecmd = [PY, "eval_cell.py", "--backbone", backbone, "--condition", loss,
+                        "--fine_tune_dataset", ft, "--config_id", cid, "--seed", str(seed),
+                        "--stage", stage, "--targets", ",".join(_targets(cfg, ft, True))]
+                steps = [("fine_tune", tcmd), ("eval", ecmd)]
+                if overlap:
+                    steps.append(("eval", [PY, "retention_eval.py", "--backbone", backbone, "--benchmarks", "",
+                                           "--stage", stage, "--condition", loss, "--fine_tune_dataset", ft,
+                                           "--config_id", cid, "--seed", str(seed)]))
+                jobs.append(_job("{}_{}_{}_{}_{}_s{}".format(stage, backbone, ft, loss, cid, seed), steps))
+    return _run_jobs(jobs, gpus, int(slots), os.path.join(LOG_ROOT, stage + "_" + backbone))
+
+
+def alpha_sweep(backbone="qwen", gpus="0,1", slots=1, datasets="openbookqa,arc_easy", alphas="10,20,280",
+                seeds="40,41,42", stage="alpha"):
+    """R2-5 / H1: Di-Pen concentration sweep. Phase 1 selects lambda per alpha on validation
+    (selection seed, same grid and rule as the main study, alpha kept separate by
+    select_config); phase 2 trains the selected config per alpha on the final seeds with test
+    evaluation and token overlap. alpha = 70 is the main grid (stage final), not rerun."""
+    cfg = _cfg()
+    alphas = _parse_list(alphas, float)
+    grid = cfg["selection"]["grids"]["dipen_anchor"]
+    runs = ",".join("dipen_anchor:{:g}:{:g}".format(l, a) for a in alphas for l in grid)
+    failed = stress(backbone, gpus, slots, stage, datasets, str(cfg["selection_seed"]), runs, overlap=False)
+    if failed:
+        raise RuntimeError("alpha selection jobs failed: {}".format(failed))
+    rc = subprocess.call([PY, "select_config.py", "--stage", stage], cwd=os.path.join(ROOT, "eval"))
+    if rc != 0:
+        raise RuntimeError("select_config.py failed")
+    sel = _selected(backbone, stage)
+    final_runs = []
+    for ft in _parse_list(datasets):
+        for a in alphas:
+            lam = sel[ft]["dipen_anchor_a{:g}".format(a)]["lam"]
+            final_runs.append((ft, "dipen_anchor:{:g}:{:g}".format(lam, a)))
+    for ft in sorted(set(f for f, _ in final_runs)):
+        failed += stress(backbone, gpus, slots, stage, ft, seeds, ",".join(r for f, r in final_runs if f == ft))
+    print("alpha_sweep {} done, failed: {}".format(backbone, failed), flush=True)
+    return failed
+
+
+def stress_select(backbone="qwen", gpus="0,1", slots=1, stage="stress_e5r10", datasets="openbookqa",
+                  methods="dipen_anchor,kl_anchor,dipen_anchor@10", seeds="40,41,42", epochs=None,
+                  router_lr_mult=None, train_routed_experts=False, native_aux=None, phase="all"):
+    """Validation-selected comparison inside a stress regime (H1). methods: loss or loss@alpha.
+    Phase 'select': each method's own grid (experiment_config selection.grids) on the selection
+    seed, val targets only. Phase 'final': CE plus each method at its selected lambda on `seeds`."""
+    cfg = _cfg()
+    ov = dict(epochs=epochs, router_lr_mult=router_lr_mult, train_routed_experts=train_routed_experts,
+              native_aux=native_aux)
+    specs = []
+    for m in _parse_list(methods):
+        loss, _, a = m.partition("@")
+        specs.append((loss, float(a) if a else None))
+    failed = []
+    if phase in ("all", "select"):
+        runs = []
+        for loss, a in specs:
+            for lam in cfg["selection"]["grids"][loss]:
+                runs.append("{}:{:g}".format(loss, lam) + (":{:g}".format(a) if a is not None else ""))
+        failed = stress(backbone, gpus, slots, stage, datasets, str(cfg["selection_seed"]), ",".join(runs),
+                        overlap=False, **ov)
+        if failed:
+            raise RuntimeError("stress selection jobs failed: {}".format(failed))
+        rc = subprocess.call([PY, "select_config.py", "--stage", stage], cwd=os.path.join(ROOT, "eval"))
+        if rc != 0:
+            raise RuntimeError("select_config.py failed")
+    if phase in ("all", "final"):
+        sel = _selected(backbone, stage)
+        for ft in _parse_list(datasets):
+            runs = ["ce"]
+            for loss, a in specs:
+                key = loss if a is None or a == float(cfg["dipen"]["alpha"]) else "{}_a{:g}".format(loss, a)
+                lam = sel[ft][key]["lam"]
+                runs.append("{}:{:g}".format(loss, lam) + (":{:g}".format(a) if a is not None else ""))
+            failed += stress(backbone, gpus, slots, stage, ft, seeds, ",".join(runs), **ov)
+    print("stress_select {} {} done, failed: {}".format(backbone, stage, failed), flush=True)
+    return failed
+
+
 def full(backbone="qwen", gpus="0,1", slots=1, datasets=None, seeds=None):
     """Whole grid for one backbone: selection, config choice, final seeds, base model."""
     t0 = time.time()
@@ -259,4 +467,5 @@ def full(backbone="qwen", gpus="0,1", slots=1, datasets=None, seeds=None):
 
 if __name__ == "__main__":
     fire.Fire({"smoke": smoke, "base": base, "select": select, "final": final, "full": full,
-               "retention": retention})
+               "retention": retention, "baselines": baselines,
+               "stress": stress, "alpha_sweep": alpha_sweep, "stress_select": stress_select})

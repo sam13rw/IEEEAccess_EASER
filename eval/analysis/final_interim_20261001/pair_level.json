@@ -1,0 +1,122 @@
+[
+  {
+    "backbone": "deepseekmoe",
+    "comparison": "dipen_anchor-ce",
+    "metric": "accuracy",
+    "n_pairs": 9,
+    "proposed_wins": 4,
+    "mean_diff": 0.00010502208453501878,
+    "wilcoxon_p": 0.9453125,
+    "wilcoxon_p_holm": 1.0
+  },
+  {
+    "backbone": "deepseekmoe",
+    "comparison": "dipen_anchor-ce",
+    "metric": "brier",
+    "n_pairs": 9,
+    "proposed_wins": 7,
+    "mean_diff": -0.0017056792467223863,
+    "wilcoxon_p": 0.12890625,
+    "wilcoxon_p_holm": 1.0
+  },
+  {
+    "backbone": "deepseekmoe",
+    "comparison": "dipen_anchor-ce",
+    "metric": "ece",
+    "n_pairs": 9,
+    "proposed_wins": 7,
+    "mean_diff": -0.00312628202028113,
+    "wilcoxon_p": 0.0546875,
+    "wilcoxon_p_holm": 0.65625
+  },
+  {
+    "backbone": "deepseekmoe",
+    "comparison": "dipen_anchor-switch",
+    "metric": "accuracy",
+    "n_pairs": 9,
+    "proposed_wins": 2,
+    "mean_diff": -0.001358459236441365,
+    "wilcoxon_p": 0.3828125,
+    "wilcoxon_p_holm": 1.0
+  },
+  {
+    "backbone": "deepseekmoe",
+    "comparison": "dipen_anchor-switch",
+    "metric": "brier",
+    "n_pairs": 9,
+    "proposed_wins": 3,
+    "mean_diff": 0.0009471696250542313,
+    "wilcoxon_p": 0.65234375,
+    "wilcoxon_p_holm": 1.0
+  },
+  {
+    "backbone": "deepseekmoe",
+    "comparison": "dipen_anchor-switch",
+    "metric": "ece",
+    "n_pairs": 9,
+    "proposed_wins": 7,
+    "mean_diff": -0.0023288705100030067,
+    "wilcoxon_p": 0.09765625,
+    "wilcoxon_p_holm": 1.0
+  },
+  {
+    "backbone": "qwen",
+    "comparison": "dipen_anchor-ce",
+    "metric": "accuracy",
+    "n_pairs": 9,
+    "proposed_wins": 7,
+    "mean_diff": -0.00019728614708057016,
+    "wilcoxon_p": 0.359375,
+    "wilcoxon_p_holm": 1.0
+  },
+  {
+    "backbone": "qwen",
+    "comparison": "dipen_anchor-ce",
+    "metric": "brier",
+    "n_pairs": 9,
+    "proposed_wins": 4,
+    "mean_diff": 0.0006531206448771741,
+    "wilcoxon_p": 0.49609375,
+    "wilcoxon_p_holm": 1.0
+  },
+  {
+    "backbone": "qwen",
+    "comparison": "dipen_anchor-ce",
+    "metric": "ece",
+    "n_pairs": 9,
+    "proposed_wins": 2,
+    "mean_diff": 0.0008108851340441406,
+    "wilcoxon_p": 0.1640625,
+    "wilcoxon_p_holm": 1.0
+  },
+  {
+    "backbone": "qwen",
+    "comparison": "dipen_anchor-switch",
+    "metric": "accuracy",
+    "n_pairs": 9,
+    "proposed_wins": 3,
+    "mean_diff": -0.001192170927538008,
+    "wilcoxon_p": 0.5703125,
+    "wilcoxon_p_holm": 1.0
+  },
+  {
+    "backbone": "qwen",
+    "comparison": "dipen_anchor-switch",
+    "metric": "brier",
+    "n_pairs": 9,
+    "proposed_wins": 3,
+    "mean_diff": 0.0011071931311976424,
+    "wilcoxon_p": 0.25,
+    "wilcoxon_p_holm": 1.0
+  },
+  {
+    "backbone": "qwen",
+    "comparison": "dipen_anchor-switch",
+    "metric": "ece",
+    "n_pairs": 9,
+    "proposed_wins": 3,
+    "mean_diff": 0.0010206865234556304,
+    "wilcoxon_p": 0.25,
+    "wilcoxon_p_holm": 1.0
+  }
+]

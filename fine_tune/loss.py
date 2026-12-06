@@ -42,9 +42,25 @@ if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 from moe_backbone_utils import is_router_gate_module, supports_output_router_logits  # noqa: E402
 
-LOSS_MODES = ("ce", "switch", "dipen_uniform", "dipen_anchor", "dipen_token")
-ROUTER_MODES = ("switch", "dipen_uniform", "dipen_anchor", "dipen_token")
+LOSS_MODES = ("ce", "switch", "dipen_uniform", "dipen_anchor", "dipen_token",
+              "kl_anchor", "l2_anchor", "l2sp_router", "distill", "frozen_router", "klrev_anchor")
+ROUTER_MODES = ("switch", "dipen_uniform", "dipen_anchor", "dipen_token",
+                "kl_anchor", "l2_anchor", "distill", "klrev_anchor")
 DIPEN_MODES = ("dipen_uniform", "dipen_anchor", "dipen_token")
+# Pretrained-centred baselines (round-2 review, R2-4). Every one shares the CE term, the
+# lambda ramp, and (for the usage penalties) the windowed estimator and the anchor prior m_l
+# of dipen_anchor, so they differ from Di-Pen only in the divergence / anchoring space:
+#   kl_anchor      lambda(s) * mean_l KL( pbar_l || m_l )            categorical KL on usage
+#   l2_anchor      lambda(s) * mean_l || pbar_l - m_l ||^2           squared error on usage
+#   l2sp_router    lambda(s) * mean_l || Delta W_router,l ||_F^2     L2-SP on the router adapter
+#   distill        lambda(s) * mean_l mean_i KL( p0_i || p_i )       router-output distillation
+#   frozen_router  L_CE with the router adapter frozen at zero (router weights = pretrained)
+#   klrev_anchor   lambda(s) * mean_l KL( m_l || pbar_l )            reverse KL: the large-alpha limit
+#                  of Di-Pen is alpha * KL(m || pbar) + an alpha-free barrier (Appendix A)
+BASELINE_MODES = ("kl_anchor", "l2_anchor", "l2sp_router", "distill", "frozen_router", "klrev_anchor")
+PRIOR_MODES = ("dipen_anchor", "kl_anchor", "l2_anchor", "klrev_anchor")
+RAMPED_MODES = DIPEN_MODES + ("kl_anchor", "l2_anchor", "l2sp_router", "distill", "klrev_anchor")
+NO_LAM_MODES = ("ce", "frozen_router")
 _PROB_FLOOR = 1e-8
 
 
@@ -301,6 +317,105 @@ def dipen_token_loss(
     return val
 
 
+def anchor_usage_loss(
+    router_logits, prior: torch.Tensor, kind: str, attention_mask: Optional[torch.Tensor] = None,
+    window: Optional[UsageWindow] = None,
+) -> torch.Tensor:
+    """mean_l D(pbar_l, m_l) with D = KL(pbar || m) ('kl') or ||pbar - m||^2 ('l2').
+
+    Same windowed usage estimator and the same prior m_l as dipen_anchor."""
+    if kind not in ("kl", "l2", "klrev"):
+        raise ValueError("kind must be 'kl', 'klrev' or 'l2'")
+    layers = _as_layer_list(router_logits)
+    if not layers:
+        raise RuntimeError("anchor penalty received no router logits")
+    win = window if window is not None else UsageWindow(1)
+    flat_mask = attention_mask.reshape(-1).bool() if attention_mask is not None else None
+    out = []
+    for l, logits in enumerate(layers):
+        probs = _valid_probs(logits, flat_mask)
+        if probs.shape[0] == 0:
+            continue
+        pbar, _, _ = win.estimate(l, probs, None)
+        m = prior[l].to(pbar.device).float()
+        if kind == "kl":
+            pc = pbar.clamp_min(_PROB_FLOOR)
+            out.append((pc * (pc.log() - m.clamp_min(_PROB_FLOOR).log())).sum())
+        elif kind == "klrev":
+            mc = m.clamp_min(_PROB_FLOOR)
+            out.append((mc * (mc.log() - pbar.clamp_min(_PROB_FLOOR).log())).sum())
+        else:
+            out.append(((pbar - m) ** 2).sum())
+    if not out:
+        raise RuntimeError("anchor penalty had no valid non-padding router tokens")
+    if window is None:
+        win.commit()
+    val = torch.stack(out).mean()
+    if not torch.isfinite(val):
+        raise FloatingPointError("anchor penalty is not finite: {}".format(val.item()))
+    return val
+
+
+def router_distill_loss(
+    router_logits, ref_logits, attention_mask: Optional[torch.Tensor] = None,
+) -> torch.Tensor:
+    """mean_l mean_i KL( p0_i || p_i ): distillation of the pretrained router's per-token
+    routing distribution p0_i (adapter disabled, same input) into the fine-tuned router."""
+    layers = _as_layer_list(router_logits)
+    refs = _as_layer_list(ref_logits)
+    if len(layers) != len(refs) or not layers:
+        raise RuntimeError(
+            "distillation needs matching router/reference layers ({} vs {})".format(len(layers), len(refs))
+        )
+    flat_mask = attention_mask.reshape(-1).bool() if attention_mask is not None else None
+    out = []
+    for logits, ref in zip(layers, refs):
+        n = int(logits.shape[-1])
+        lp = logits.float().reshape(-1, n)
+        lp0 = ref.detach().float().reshape(-1, n)
+        if flat_mask is not None:
+            lp, lp0 = lp[flat_mask.to(lp.device)], lp0[flat_mask.to(lp0.device)]
+        if lp.shape[0] == 0:
+            continue
+        lp = F.log_softmax(lp, dim=-1)
+        lp0 = F.log_softmax(lp0, dim=-1)
+        out.append((lp0.exp() * (lp0 - lp)).sum(-1).mean())
+    val = torch.stack(out).mean()
+    if not torch.isfinite(val):
+        raise FloatingPointError("router distillation KL is not finite: {}".format(val.item()))
+    return val
+
+
+def router_lora_modules(model) -> list:
+    """LoRA-wrapped router Linears ('gate' on Qwen, 'gate_linear' on DeepSeek), cached."""
+    mods = getattr(model, "_dipen_router_lora_modules", None)
+    if mods is None:
+        mods = [m for name, m in model.named_modules()
+                if name.split(".")[-1] in ("gate", "gate_linear") and hasattr(m, "lora_A")
+                and "default" in getattr(m, "lora_A", {})]
+        try:
+            object.__setattr__(model, "_dipen_router_lora_modules", mods)
+        except Exception:  # pragma: no cover
+            pass
+    return mods
+
+
+def router_l2sp_penalty(model, expected_layers: Optional[int] = None) -> torch.Tensor:
+    """mean_l || s * B_l A_l ||_F^2: squared distance of each router's effective weight from
+    its pretrained value (L2-SP of Li et al., restricted to the router)."""
+    mods = router_lora_modules(model)
+    if not mods:
+        raise RuntimeError("l2sp_router found no router LoRA modules")
+    if expected_layers is not None and len(mods) != int(expected_layers):
+        raise RuntimeError("l2sp_router: {} router LoRA modules, expected {}".format(len(mods), expected_layers))
+    vals = []
+    for m in mods:
+        a = m.lora_A["default"].weight.float()
+        b = m.lora_B["default"].weight.float()
+        vals.append(((float(m.scaling["default"]) * (b @ a)) ** 2).sum())
+    return torch.stack(vals).mean()
+
+
 @torch.no_grad()
 def usage_diagnostics(router_logits, attention_mask, top_k: int) -> Dict[str, float]:
     """Per-step routing diagnostics (mean over layers): soft-usage CV, hard-load CV,
@@ -342,7 +457,7 @@ def compute_loss(
     want_router = mode in ROUTER_MODES or diagnostics
 
     ref_logits = None
-    if mode == "dipen_token":
+    if mode in ("dipen_token", "distill"):
         with torch.no_grad(), model.disable_adapter():
             _, ref_logits = forward_with_router(model, batch, True)
         ref_logits = [r.detach() for r in ref_logits]
@@ -366,12 +481,22 @@ def compute_loss(
                 "MoE-layer mismatch: configured {} layers, captured {}".format(n_layers, len(router_logits))
             )
 
-    if mode == "ce":
+    if mode in NO_LAM_MODES:
         reg = None
         weight = 0.0
     elif mode == "switch":
         reg = switch_load_balancing_loss(router_logits, int(loss_cfg["top_k"]), mask, window)
         weight = float(loss_cfg["lambda_switch"])
+    elif mode in BASELINE_MODES:
+        weight = ramp_weight(loss_cfg["lambda_base"], global_step, int(loss_cfg["ramp_steps"]))
+        if mode in ("kl_anchor", "l2_anchor", "klrev_anchor"):
+            if prior is None:
+                raise RuntimeError("{} needs the base-usage prior tensor".format(mode))
+            reg = anchor_usage_loss(router_logits, prior, mode.split("_")[0], mask, window)
+        elif mode == "distill":
+            reg = router_distill_loss(router_logits, ref_logits, mask)
+        else:
+            reg = router_l2sp_penalty(model, loss_cfg.get("num_moe_layers"))
     else:
         weight = ramp_weight(loss_cfg["lambda_base"], global_step, int(loss_cfg["ramp_steps"]))
         alpha = float(loss_cfg["alpha"])

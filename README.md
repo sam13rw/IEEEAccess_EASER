@@ -64,21 +64,49 @@ python reliability_plot.py                                                 # 6
 
 | Step | Writes | Paper content |
 |---|---|---|
-| 1 `analyze.py` | `analysis/final/{summary.md, cells.csv, comparisons.csv, pair_level.json, router_summary.json}` | mean ± SD per cell, item-level paired bootstrap, pair-level Wilcoxon with Holm (Section III-D) |
-| 2 `retention_analysis.py` | `analysis/final/retention_summary.{md,json}` | accuracy equivalence within ±1 pp (TOST, 90% paired bootstrap), token overlap and top-1 agreement, drift, seed dispersion (Table 2) |
+| 1 `analyze.py` | `analysis/final/{summary.md, cells.csv, comparisons.csv, pair_level.json, router_summary.json}` | mean ± SD per cell, item-level paired bootstrap, pair-level Wilcoxon with Holm (Section III-D); `calib_mc.py` repeats the calibration tests over the eight multiple-choice pairs |
+| 2 `retention_analysis.py` | `analysis/final/retention_summary.{md,json}` | accuracy equivalence within ±1 pp (TOST, 90% paired bootstrap), token overlap and top-1 agreement, drift, seed dispersion (Table 2), daggers of Table 3 |
 | 3 `routing_strength.py` | `analysis/final/routing_strength.{md,json}`, `paper/fig_routing_*.pdf` | per-pair and per-layer tests, Switch vs CE drift, Figs. 3-5 |
-| 4 `paper_numbers.py` | `analysis/final/paper_numbers.json` | test tables, expert utilization (Table 5), compute cost (Section III-F), λ sensitivity (Section IV-B), overlap sensitivity (Section III-A) |
-| 5 `paper_tables.py` | `paper/revision/tab_*.tex` | Tables 1 (selected weights), 2, 3, 4, 5, 6 |
-| 6 `reliability_plot.py` | `paper/fig_reliability.pdf` | Fig. 6 (Appendix B) |
+| 4 `paper_numbers.py` | `analysis/final/paper_numbers.json` | test tables, expert utilization (Table 7), compute cost (Section III-H), λ sensitivity (Section IV-B), overlap sensitivity (Section III-A) |
+| 5 `paper_tables.py` | `paper/revision/tab_*.tex` | Tables 1 (selected weights), 2, 3, 4 (ECE and Brier on the eight multiple-choice pairs), 7, 8 |
+| 6 `reliability_plot.py` | `paper/fig_reliability.pdf` | Fig. 7 (Appendix C) |
 
 The regenerated tables in `paper/revision/` and figures in `paper/` can be compared with the
 committed versions (`git diff paper/`); they match the published paper. The manuscript itself
 is not part of this repository.
 
-The train/evaluation overlap audit (Appendix D) reads the datasets from the Hugging Face hub:
+The train/evaluation overlap audit (Appendix E) reads the datasets from the Hugging Face hub:
 
 ```bash
 cd eval && python overlap_check.py && python overlap_audit.py   # analysis/overlap/, audit_*.tex
+```
+
+### Second revision (additional analyses, CPU, from the shipped results)
+
+```bash
+cd eval
+python hier_stats.py        # clustered intervals (fine-tuning datasets -> seeds -> items), Sections III-C, III-D
+python baseline_table.py    # pretrained-centered baselines, Table 5 (paper/revision/tab_baselines.tex)
+python starve_table.py      # five-epoch regime with router LR 1e-3, Table 6
+python dose_response.py     # matched-curvature dose-response on both backbones, Fig. 6 (Section IV-D)
+python dose_zone.py         # lowest expert usage and the 1/(2 alpha) barrier zone per strength
+python alpha_analysis.py    # concentration sweep alpha in {10, 20, 70, 280} (Section IV-B)
+python extra_r2.py          # adapted routed experts, ramp, prior sample size (Sections IV-B, IV-C, Appendix B)
+python theory_checks.py && python verify_dipen_math.py   # Theorem 1 / Proposition 1 checks, gradients vs autograd
+```
+
+The GPU runs of the second revision use the same driver, one `--stage` per regime, for example:
+
+```bash
+python pipeline.py baselines --backbone qwen --gpus 0,1           # KL / squared error / L2-SP / distillation / frozen router
+python pipeline.py stress --backbone qwen --stage stress_e5r10 --datasets openbookqa --seeds 40,41,42 \
+    --runs ce,dipen_anchor:0.1,kl_anchor:10.0 --epochs 5 --router_lr_mult 10.0
+python pipeline.py stress --backbone qwen --stage realistic --datasets openbookqa --seeds 40,41,42 \
+    --runs ce,dipen_anchor:0.01,kl_anchor:10.0 --epochs 2 --train_routed_experts True --native_aux 0.001
+python pipeline.py stress --backbone qwen --stage ramp --datasets openbookqa --seeds 40,41,42 \
+    --runs dipen_anchor:0.01::0,dipen_anchor:0.01::0.5                 # loss:lam:alpha:ramp
+python pipeline.py alpha_sweep --backbone qwen --gpus 0,1
+cd fine_tune && python prior_sensitivity.py --backbone qwen --datasets openbookqa,arc_easy,boolq,math   # prior from k in {25, 50, 100, 200} microbatches
 ```
 
 ## Reproducing the experiments (GPU)
@@ -141,8 +169,14 @@ Set `HF_DATASETS_OFFLINE=1` once the datasets are cached.
 | `dipen_anchor` (**Di-Pen**) | CE + λ(s) · mean_l KL[Dir(α p̄_l) ‖ Dir(α m_l)], m_l = pretrained usage on the fine-tuning data |
 | `dipen_uniform` | same with m_l = uniform (ablation) |
 | `dipen_token` | per-token KL to the pretrained model's routing (ablation) |
+| `kl_anchor` | CE + λ(s) · mean_l KL(p̄_l ‖ m_l) (forward KL to the same prior) |
+| `klrev_anchor` | CE + λ(s) · mean_l KL(m_l ‖ p̄_l) (reverse KL, the large-α limit of Di-Pen) |
+| `l2_anchor` | CE + λ(s) · mean_l ‖p̄_l − m_l‖² |
+| `l2sp_router` | CE + λ(s) · ‖ΔW_router‖²_F (L2-SP on the router adapter) |
+| `distill` | CE + λ(s) · mean_l mean_i KL(p0_i ‖ p_i) (router-output distillation from the pretrained model) |
+| `frozen_router` | CE with the router adapter frozen (router = pretrained) |
 
-Unit tests: `cd fine_tune && python -m unittest tests.test_loss`.
+Unit tests: `cd fine_tune && python -m unittest tests.test_loss tests.test_baselines`.
 
 ## Citation
 

@@ -1,0 +1,161 @@
+{
+  "gradients": {
+    "n_trials": 200,
+    "grad_closed_form_vs_autograd_float32_max_rel_err": 7.052078639777189e-07,
+    "hessian_closed_form_vs_autograd_float64_max_rel_err": 1.3269049549288432e-10,
+    "chain_softmax_usage_kl_vs_finite_diff_float64_max_rel_err": 1.687470928415699e-07,
+    "training_wrapper_vs_direct_abs_diff": 6.357828787884046e-07
+  },
+  "bounds": {
+    "psi1_lower_bound_holds": true,
+    "minus_psi2_upper_bound_holds": true,
+    "min_of_4y4_h_half_for_y_gt_half": 1.235426561333947,
+    "grid": "401 log-spaced points on [1e-4, 1e6], 50 digits"
+  },
+  "priors": {
+    "deepseekmoe_arc_challenge": {
+      "n_coords": 1728,
+      "n_below_half": 17,
+      "share_below_half": 0.009837962962962963,
+      "min_alpha_m": 0.3745608404278755,
+      "min_x_star": 0.021863129216900444,
+      "ratio_min_x_star_to_m": 4.08590242224674,
+      "n_observed_usage_above_x_star": 0,
+      "max_observed_over_x_star": 0.2686332183645456
+    },
+    "deepseekmoe_arc_easy": {
+      "n_coords": 1728,
+      "n_below_half": 31,
+      "share_below_half": 0.017939814814814815,
+      "min_alpha_m": 0.3528007632121444,
+      "min_x_star": 0.0184653003889421,
+      "ratio_min_x_star_to_m": 2.6653951095662003,
+      "n_observed_usage_above_x_star": 0,
+      "max_observed_over_x_star": 0.37717829628378574
+    },
+    "deepseekmoe_boolq": {
+      "n_coords": 1728,
+      "n_below_half": 2,
+      "share_below_half": 0.0011574074074074073,
+      "min_alpha_m": 0.37344898097217083,
+      "min_x_star": 0.021665198526492728,
+      "ratio_min_x_star_to_m": 4.060966756172523,
+      "n_observed_usage_above_x_star": 0,
+      "max_observed_over_x_star": 0.7288814025658873
+    },
+    "deepseekmoe_math": {
+      "n_coords": 1728,
+      "n_below_half": 6,
+      "share_below_half": 0.003472222222222222,
+      "min_alpha_m": 0.34617625176906586,
+      "min_x_star": 0.017595650547852365,
+      "ratio_min_x_star_to_m": 3.55800125530081,
+      "n_observed_usage_above_x_star": 0,
+      "max_observed_over_x_star": 0.32521145469476553
+    },
+    "deepseekmoe_openbookqa": {
+      "n_coords": 1728,
+      "n_below_half": 26,
+      "share_below_half": 0.015046296296296295,
+      "min_alpha_m": 0.33394680824130774,
+      "min_x_star": 0.016144245603951352,
+      "ratio_min_x_star_to_m": 3.3840634627655852,
+      "n_observed_usage_above_x_star": 0,
+      "max_observed_over_x_star": 0.4574869964814833
+    },
+    "deepseekmoe_race_high": {
+      "n_coords": 1728,
+      "n_below_half": 0,
+      "share_below_half": 0.0,
+      "min_alpha_m": 0.5425775703042746,
+      "min_x_star": null,
+      "ratio_min_x_star_to_m": null,
+      "n_observed_usage_above_x_star": 0,
+      "max_observed_over_x_star": null
+    },
+    "deepseekmoe_race_middle": {
+      "n_coords": 1728,
+      "n_below_half": 5,
+      "share_below_half": 0.0028935185185185184,
+      "min_alpha_m": 0.46289571095258,
+      "min_x_star": 0.0699051113788859,
+      "ratio_min_x_star_to_m": 10.571188457227462,
+      "n_observed_usage_above_x_star": 0,
+      "max_observed_over_x_star": 0.13706068839615804
+    },
+    "qwen_arc_challenge": {
+      "n_coords": 1440,
+      "n_below_half": 2,
+      "share_below_half": 0.001388888888888889,
+      "min_alpha_m": 0.4718689154833555,
+      "min_x_star": 0.09070649106056285,
+      "ratio_min_x_star_to_m": 13.45597085524352,
+      "n_observed_usage_above_x_star": 0,
+      "max_observed_over_x_star": 0.08891508392369435
+    },
+    "qwen_arc_easy": {
+      "n_coords": 1440,
+      "n_below_half": 2,
+      "share_below_half": 0.001388888888888889,
+      "min_alpha_m": 0.4292919998988509,
+      "min_x_star": 0.038230461340864684,
+      "ratio_min_x_star_to_m": 6.233827545100011,
+      "n_observed_usage_above_x_star": 0,
+      "max_observed_over_x_star": 0.27295724287407575
+    },
+    "qwen_boolq": {
+      "n_coords": 1440,
+      "n_below_half": 1,
+      "share_below_half": 0.0006944444444444445,
+      "min_alpha_m": 0.4627492232248187,
+      "min_x_star": 0.06964739078444285,
+      "ratio_min_x_star_to_m": 10.535549516292566,
+      "n_observed_usage_above_x_star": 0,
+      "max_observed_over_x_star": 0.20761168056889445
+    },
+    "qwen_math": {
+      "n_coords": 1440,
+      "n_below_half": 0,
+      "share_below_half": 0.0,
+      "min_alpha_m": 0.5805600062012672,
+      "min_x_star": null,
+      "ratio_min_x_star_to_m": null,
+      "n_observed_usage_above_x_star": 0,
+      "max_observed_over_x_star": null
+    },
+    "qwen_openbookqa": {
+      "n_coords": 1440,
+      "n_below_half": 5,
+      "share_below_half": 0.003472222222222222,
+      "min_alpha_m": 0.4255236079916358,
+      "min_x_star": 0.03640176627888155,
+      "ratio_min_x_star_to_m": 5.988207449988991,
+      "n_observed_usage_above_x_star": 0,
+      "max_observed_over_x_star": 0.21874188614363874
+    },
+    "qwen_race_high": {
+      "n_coords": 1440,
+      "n_below_half": 0,
+      "share_below_half": 0.0,
+      "min_alpha_m": 0.5334457848221064,
+      "min_x_star": null,
+      "ratio_min_x_star_to_m": null,
+      "n_observed_usage_above_x_star": 0,
+      "max_observed_over_x_star": null
+    },
+    "qwen_race_middle": {
+      "n_coords": 1440,
+      "n_below_half": 0,
+      "share_below_half": 0.0,
+      "min_alpha_m": 0.5181571468710899,
+      "min_x_star": null,
+      "ratio_min_x_star_to_m": null,
+      "n_observed_usage_above_x_star": 0,
+      "max_observed_over_x_star": null
+    }
+  },
+  "max_observed_usage": {
+    "qwen": 0.04933543503284454,
+    "deepseekmoe": 0.07817496359348297
+  }
+}

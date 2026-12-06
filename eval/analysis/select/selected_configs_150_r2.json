@@ -1,0 +1,1488 @@
+{
+  "deepseekmoe": {
+    "arc_challenge": {
+      "dipen_anchor": {
+        "config_id": "lam0.001",
+        "lam": 0.001,
+        "transfer_val_accuracy": 0.774,
+        "transfer_val_ece": 0.04622362363960993,
+        "transfer_val_brier": 0.3429510144399153,
+        "in_domain_val_accuracy": 0.5986622073578596,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.001",
+            "lam": 0.001,
+            "transfer_val_accuracy": 0.774,
+            "transfer_val_ece": 0.04622362363960993,
+            "transfer_val_brier": 0.3429510144399153,
+            "in_domain_val_accuracy": 0.5986622073578596
+          },
+          {
+            "config_id": "lam0.01",
+            "lam": 0.01,
+            "transfer_val_accuracy": 0.756,
+            "transfer_val_ece": 0.04689425938059174,
+            "transfer_val_brier": 0.3500257597477207,
+            "in_domain_val_accuracy": 0.5886287625418061
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.738,
+            "transfer_val_ece": 0.07883602086752631,
+            "transfer_val_brier": 0.3912117885375405,
+            "in_domain_val_accuracy": 0.5484949832775919
+          }
+        ]
+      },
+      "distill": {
+        "config_id": "lam0.1",
+        "lam": 0.1,
+        "transfer_val_accuracy": 0.766,
+        "transfer_val_ece": 0.04345561713152101,
+        "transfer_val_brier": 0.34774018217369984,
+        "in_domain_val_accuracy": 0.5886287625418061,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.766,
+            "transfer_val_ece": 0.04345561713152101,
+            "transfer_val_brier": 0.34774018217369984,
+            "in_domain_val_accuracy": 0.5886287625418061
+          },
+          {
+            "config_id": "lam1",
+            "lam": 1.0,
+            "transfer_val_accuracy": 0.748,
+            "transfer_val_ece": 0.07259056205650656,
+            "transfer_val_brier": 0.36955758243923814,
+            "in_domain_val_accuracy": 0.5484949832775919
+          },
+          {
+            "config_id": "lam10",
+            "lam": 10.0,
+            "transfer_val_accuracy": 0.662,
+            "transfer_val_ece": 0.12227548279214773,
+            "transfer_val_brier": 0.44722598796706814,
+            "in_domain_val_accuracy": 0.47157190635451507
+          }
+        ]
+      },
+      "kl_anchor": {
+        "config_id": "lam0.1",
+        "lam": 0.1,
+        "transfer_val_accuracy": 0.758,
+        "transfer_val_ece": 0.041250795557693745,
+        "transfer_val_brier": 0.34833362629029546,
+        "in_domain_val_accuracy": 0.5886287625418061,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam1",
+            "lam": 1.0,
+            "transfer_val_accuracy": 0.762,
+            "transfer_val_ece": 0.055977456002075446,
+            "transfer_val_brier": 0.35058491992027163,
+            "in_domain_val_accuracy": 0.5819397993311036
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.758,
+            "transfer_val_ece": 0.041250795557693745,
+            "transfer_val_brier": 0.34833362629029546,
+            "in_domain_val_accuracy": 0.5886287625418061
+          },
+          {
+            "config_id": "lam10",
+            "lam": 10.0,
+            "transfer_val_accuracy": 0.736,
+            "transfer_val_ece": 0.07751510070714222,
+            "transfer_val_brier": 0.3842524931394793,
+            "in_domain_val_accuracy": 0.5418060200668896
+          }
+        ]
+      },
+      "l2_anchor": {
+        "config_id": "lam3",
+        "lam": 3.0,
+        "transfer_val_accuracy": 0.766,
+        "transfer_val_ece": 0.04507949600938646,
+        "transfer_val_brier": 0.3468781537913244,
+        "in_domain_val_accuracy": 0.5986622073578596,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam3",
+            "lam": 3.0,
+            "transfer_val_accuracy": 0.766,
+            "transfer_val_ece": 0.04507949600938646,
+            "transfer_val_brier": 0.3468781537913244,
+            "in_domain_val_accuracy": 0.5986622073578596
+          },
+          {
+            "config_id": "lam30",
+            "lam": 30.0,
+            "transfer_val_accuracy": 0.744,
+            "transfer_val_ece": 0.034357284122643134,
+            "transfer_val_brier": 0.3533149546348711,
+            "in_domain_val_accuracy": 0.5886287625418061
+          },
+          {
+            "config_id": "lam300",
+            "lam": 300.0,
+            "transfer_val_accuracy": 0.718,
+            "transfer_val_ece": 0.0834273556762636,
+            "transfer_val_brier": 0.3926003466423887,
+            "in_domain_val_accuracy": 0.5451505016722408
+          }
+        ]
+      },
+      "l2sp_router": {
+        "config_id": "lam30",
+        "lam": 30.0,
+        "transfer_val_accuracy": 0.772,
+        "transfer_val_ece": 0.0480030256127505,
+        "transfer_val_brier": 0.3446957592632048,
+        "in_domain_val_accuracy": 0.5919732441471572,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam30",
+            "lam": 30.0,
+            "transfer_val_accuracy": 0.772,
+            "transfer_val_ece": 0.0480030256127505,
+            "transfer_val_brier": 0.3446957592632048,
+            "in_domain_val_accuracy": 0.5919732441471572
+          },
+          {
+            "config_id": "lam3000",
+            "lam": 3000.0,
+            "transfer_val_accuracy": 0.77,
+            "transfer_val_ece": 0.053089456732402555,
+            "transfer_val_brier": 0.3450930466237057,
+            "in_domain_val_accuracy": 0.5953177257525084
+          },
+          {
+            "config_id": "lam300",
+            "lam": 300.0,
+            "transfer_val_accuracy": 0.766,
+            "transfer_val_ece": 0.051421080805049986,
+            "transfer_val_brier": 0.3459080357608684,
+            "in_domain_val_accuracy": 0.5886287625418061
+          }
+        ]
+      },
+      "switch": {
+        "config_id": "lam0.1",
+        "lam": 0.1,
+        "transfer_val_accuracy": 0.758,
+        "transfer_val_ece": 0.030228685409832208,
+        "transfer_val_brier": 0.3455970869880277,
+        "in_domain_val_accuracy": 0.5919732441471572,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.01",
+            "lam": 0.01,
+            "transfer_val_accuracy": 0.76,
+            "transfer_val_ece": 0.03893549016540202,
+            "transfer_val_brier": 0.3490329312130804,
+            "in_domain_val_accuracy": 0.5886287625418061
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.758,
+            "transfer_val_ece": 0.030228685409832208,
+            "transfer_val_brier": 0.3455970869880277,
+            "in_domain_val_accuracy": 0.5919732441471572
+          },
+          {
+            "config_id": "lam0.001",
+            "lam": 0.001,
+            "transfer_val_accuracy": 0.756,
+            "transfer_val_ece": 0.036786187709868697,
+            "transfer_val_brier": 0.348776666900795,
+            "in_domain_val_accuracy": 0.5852842809364549
+          }
+        ]
+      }
+    },
+    "arc_easy": {
+      "dipen_anchor": {
+        "config_id": "lam0.01",
+        "lam": 0.01,
+        "transfer_val_accuracy": 0.6923076923076923,
+        "transfer_val_ece": 0.09843539203311963,
+        "transfer_val_brier": 0.45745983943701896,
+        "in_domain_val_accuracy": 0.812,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.01",
+            "lam": 0.01,
+            "transfer_val_accuracy": 0.6923076923076923,
+            "transfer_val_ece": 0.09843539203311963,
+            "transfer_val_brier": 0.45745983943701896,
+            "in_domain_val_accuracy": 0.812
+          },
+          {
+            "config_id": "lam0.001",
+            "lam": 0.001,
+            "transfer_val_accuracy": 0.6822742474916388,
+            "transfer_val_ece": 0.10116045721657327,
+            "transfer_val_brier": 0.4526304024562682,
+            "in_domain_val_accuracy": 0.814
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.6187290969899666,
+            "transfer_val_ece": 0.11378033833041068,
+            "transfer_val_brier": 0.5187349346307311,
+            "in_domain_val_accuracy": 0.812
+          }
+        ]
+      },
+      "distill": {
+        "config_id": "lam0.1",
+        "lam": 0.1,
+        "transfer_val_accuracy": 0.6722408026755853,
+        "transfer_val_ece": 0.11047454321263644,
+        "transfer_val_brier": 0.45475868130396474,
+        "in_domain_val_accuracy": 0.814,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.6722408026755853,
+            "transfer_val_ece": 0.11047454321263644,
+            "transfer_val_brier": 0.45475868130396474,
+            "in_domain_val_accuracy": 0.814
+          },
+          {
+            "config_id": "lam1",
+            "lam": 1.0,
+            "transfer_val_accuracy": 0.6153846153846154,
+            "transfer_val_ece": 0.12066616239809957,
+            "transfer_val_brier": 0.5329505913463712,
+            "in_domain_val_accuracy": 0.818
+          },
+          {
+            "config_id": "lam10",
+            "lam": 10.0,
+            "transfer_val_accuracy": 0.5484949832775919,
+            "transfer_val_ece": 0.1173156683178159,
+            "transfer_val_brier": 0.5991668257912102,
+            "in_domain_val_accuracy": 0.784
+          }
+        ]
+      },
+      "kl_anchor": {
+        "config_id": "lam1",
+        "lam": 1.0,
+        "transfer_val_accuracy": 0.68561872909699,
+        "transfer_val_ece": 0.08002584907105986,
+        "transfer_val_brier": 0.454671020745343,
+        "in_domain_val_accuracy": 0.806,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam1",
+            "lam": 1.0,
+            "transfer_val_accuracy": 0.68561872909699,
+            "transfer_val_ece": 0.08002584907105986,
+            "transfer_val_brier": 0.454671020745343,
+            "in_domain_val_accuracy": 0.806
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.6755852842809364,
+            "transfer_val_ece": 0.08342955704346855,
+            "transfer_val_brier": 0.44728874757149745,
+            "in_domain_val_accuracy": 0.818
+          },
+          {
+            "config_id": "lam10",
+            "lam": 10.0,
+            "transfer_val_accuracy": 0.6120401337792643,
+            "transfer_val_ece": 0.11698102098748807,
+            "transfer_val_brier": 0.5299990201624891,
+            "in_domain_val_accuracy": 0.816
+          }
+        ]
+      },
+      "l2_anchor": {
+        "config_id": "lam3",
+        "lam": 3.0,
+        "transfer_val_accuracy": 0.6755852842809364,
+        "transfer_val_ece": 0.08505987603400125,
+        "transfer_val_brier": 0.4487471646768328,
+        "in_domain_val_accuracy": 0.816,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam30",
+            "lam": 30.0,
+            "transfer_val_accuracy": 0.6755852842809364,
+            "transfer_val_ece": 0.08648442138124435,
+            "transfer_val_brier": 0.4603455352984616,
+            "in_domain_val_accuracy": 0.82
+          },
+          {
+            "config_id": "lam3",
+            "lam": 3.0,
+            "transfer_val_accuracy": 0.6755852842809364,
+            "transfer_val_ece": 0.08505987603400125,
+            "transfer_val_brier": 0.4487471646768328,
+            "in_domain_val_accuracy": 0.816
+          },
+          {
+            "config_id": "lam300",
+            "lam": 300.0,
+            "transfer_val_accuracy": 0.6120401337792643,
+            "transfer_val_ece": 0.1460022409211738,
+            "transfer_val_brier": 0.537604862164319,
+            "in_domain_val_accuracy": 0.82
+          }
+        ]
+      },
+      "l2sp_router": {
+        "config_id": "lam300",
+        "lam": 300.0,
+        "transfer_val_accuracy": 0.6755852842809364,
+        "transfer_val_ece": 0.09467713716249113,
+        "transfer_val_brier": 0.45262509119950445,
+        "in_domain_val_accuracy": 0.826,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam300",
+            "lam": 300.0,
+            "transfer_val_accuracy": 0.6755852842809364,
+            "transfer_val_ece": 0.09467713716249113,
+            "transfer_val_brier": 0.45262509119950445,
+            "in_domain_val_accuracy": 0.826
+          },
+          {
+            "config_id": "lam3000",
+            "lam": 3000.0,
+            "transfer_val_accuracy": 0.6755852842809364,
+            "transfer_val_ece": 0.10559016032300686,
+            "transfer_val_brier": 0.44796998588998027,
+            "in_domain_val_accuracy": 0.82
+          },
+          {
+            "config_id": "lam30",
+            "lam": 30.0,
+            "transfer_val_accuracy": 0.6722408026755853,
+            "transfer_val_ece": 0.10276619522721443,
+            "transfer_val_brier": 0.44546309974321674,
+            "in_domain_val_accuracy": 0.816
+          }
+        ]
+      },
+      "switch": {
+        "config_id": "lam0.1",
+        "lam": 0.1,
+        "transfer_val_accuracy": 0.68561872909699,
+        "transfer_val_ece": 0.09484526981493674,
+        "transfer_val_brier": 0.4545679905715829,
+        "in_domain_val_accuracy": 0.818,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.68561872909699,
+            "transfer_val_ece": 0.09484526981493674,
+            "transfer_val_brier": 0.4545679905715829,
+            "in_domain_val_accuracy": 0.818
+          },
+          {
+            "config_id": "lam0.01",
+            "lam": 0.01,
+            "transfer_val_accuracy": 0.6722408026755853,
+            "transfer_val_ece": 0.08030219797304387,
+            "transfer_val_brier": 0.44748115233224756,
+            "in_domain_val_accuracy": 0.822
+          },
+          {
+            "config_id": "lam0.001",
+            "lam": 0.001,
+            "transfer_val_accuracy": 0.6622073578595318,
+            "transfer_val_ece": 0.10794088890011654,
+            "transfer_val_brier": 0.449717917225708,
+            "in_domain_val_accuracy": 0.82
+          }
+        ]
+      }
+    },
+    "boolq": {
+      "dipen_anchor": {
+        "config_id": "lam0.001",
+        "lam": 0.001,
+        "transfer_val_accuracy": 0.42100000000000004,
+        "transfer_val_ece": 0.09053737320438299,
+        "transfer_val_brier": 0.7091700703527545,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.001",
+            "lam": 0.001,
+            "transfer_val_accuracy": 0.42100000000000004,
+            "transfer_val_ece": 0.09053737320438299,
+            "transfer_val_brier": 0.7091700703527545,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam0.01",
+            "lam": 0.01,
+            "transfer_val_accuracy": 0.41200000000000003,
+            "transfer_val_ece": 0.09938794274831605,
+            "transfer_val_brier": 0.7123674312838715,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.41100000000000003,
+            "transfer_val_ece": 0.09039854890539194,
+            "transfer_val_brier": 0.7097328546096866,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "distill": {
+        "config_id": "lam0.1",
+        "lam": 0.1,
+        "transfer_val_accuracy": 0.42300000000000004,
+        "transfer_val_ece": 0.08968225847206987,
+        "transfer_val_brier": 0.712137552822531,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.42300000000000004,
+            "transfer_val_ece": 0.08968225847206987,
+            "transfer_val_brier": 0.712137552822531,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam1",
+            "lam": 1.0,
+            "transfer_val_accuracy": 0.41300000000000003,
+            "transfer_val_ece": 0.0788641341490231,
+            "transfer_val_brier": 0.7133582930422957,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam10",
+            "lam": 10.0,
+            "transfer_val_accuracy": 0.396,
+            "transfer_val_ece": 0.06217311850192569,
+            "transfer_val_brier": 0.7062735078965694,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "kl_anchor": {
+        "config_id": "lam1",
+        "lam": 1.0,
+        "transfer_val_accuracy": 0.42100000000000004,
+        "transfer_val_ece": 0.07958975373328146,
+        "transfer_val_brier": 0.7124710639199718,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam10",
+            "lam": 10.0,
+            "transfer_val_accuracy": 0.42200000000000004,
+            "transfer_val_ece": 0.08110780258025779,
+            "transfer_val_brier": 0.7008096860935995,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam1",
+            "lam": 1.0,
+            "transfer_val_accuracy": 0.42100000000000004,
+            "transfer_val_ece": 0.07958975373328146,
+            "transfer_val_brier": 0.7124710639199718,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.421,
+            "transfer_val_ece": 0.08362590074420162,
+            "transfer_val_brier": 0.7107569020034799,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "l2_anchor": {
+        "config_id": "lam3",
+        "lam": 3.0,
+        "transfer_val_accuracy": 0.41900000000000004,
+        "transfer_val_ece": 0.10759088013508833,
+        "transfer_val_brier": 0.7134858177571193,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam3",
+            "lam": 3.0,
+            "transfer_val_accuracy": 0.41900000000000004,
+            "transfer_val_ece": 0.10759088013508833,
+            "transfer_val_brier": 0.7134858177571193,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam30",
+            "lam": 30.0,
+            "transfer_val_accuracy": 0.41300000000000003,
+            "transfer_val_ece": 0.11285380965571618,
+            "transfer_val_brier": 0.7143656043492339,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam300",
+            "lam": 300.0,
+            "transfer_val_accuracy": 0.41000000000000003,
+            "transfer_val_ece": 0.09071918789134635,
+            "transfer_val_brier": 0.7103792353698406,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "l2sp_router": {
+        "config_id": "lam30",
+        "lam": 30.0,
+        "transfer_val_accuracy": 0.431,
+        "transfer_val_ece": 0.07798639074127227,
+        "transfer_val_brier": 0.7002427068713214,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam30",
+            "lam": 30.0,
+            "transfer_val_accuracy": 0.431,
+            "transfer_val_ece": 0.07798639074127227,
+            "transfer_val_brier": 0.7002427068713214,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam300",
+            "lam": 300.0,
+            "transfer_val_accuracy": 0.42000000000000004,
+            "transfer_val_ece": 0.0951365580063343,
+            "transfer_val_brier": 0.7078548941905365,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam3000",
+            "lam": 3000.0,
+            "transfer_val_accuracy": 0.41500000000000004,
+            "transfer_val_ece": 0.0862085538736215,
+            "transfer_val_brier": 0.7068112174336868,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "switch": {
+        "config_id": "lam0.1",
+        "lam": 0.1,
+        "transfer_val_accuracy": 0.441,
+        "transfer_val_ece": 0.08963866716427984,
+        "transfer_val_brier": 0.6940820708576227,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.441,
+            "transfer_val_ece": 0.08963866716427984,
+            "transfer_val_brier": 0.6940820708576227,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam0.001",
+            "lam": 0.001,
+            "transfer_val_accuracy": 0.429,
+            "transfer_val_ece": 0.10263407364328707,
+            "transfer_val_brier": 0.7102397062200807,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam0.01",
+            "lam": 0.01,
+            "transfer_val_accuracy": 0.41500000000000004,
+            "transfer_val_ece": 0.09437581560334815,
+            "transfer_val_brier": 0.7112379700228925,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      }
+    },
+    "math": {
+      "dipen_anchor": {
+        "config_id": "lam0.001",
+        "lam": 0.001,
+        "transfer_val_accuracy": 0.084,
+        "transfer_val_ece": 0.8250455549955368,
+        "transfer_val_brier": 0.7567189106616066,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.001",
+            "lam": 0.001,
+            "transfer_val_accuracy": 0.084,
+            "transfer_val_ece": 0.8250455549955368,
+            "transfer_val_brier": 0.7567189106616066,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam0.01",
+            "lam": 0.01,
+            "transfer_val_accuracy": 0.08,
+            "transfer_val_ece": 0.8316352832317352,
+            "transfer_val_brier": 0.762830059043699,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.066,
+            "transfer_val_ece": 0.8413398027420044,
+            "transfer_val_brier": 0.7674175631734186,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "distill": {
+        "config_id": "lam0.1",
+        "lam": 0.1,
+        "transfer_val_accuracy": 0.076,
+        "transfer_val_ece": 0.8358302299976349,
+        "transfer_val_brier": 0.7674231428752099,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.076,
+            "transfer_val_ece": 0.8358302299976349,
+            "transfer_val_brier": 0.7674231428752099,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam1",
+            "lam": 1.0,
+            "transfer_val_accuracy": 0.074,
+            "transfer_val_ece": 0.8375912823677063,
+            "transfer_val_brier": 0.7680442110736353,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam10",
+            "lam": 10.0,
+            "transfer_val_accuracy": 0.056,
+            "transfer_val_ece": 0.8573776519298553,
+            "transfer_val_brier": 0.7881640223072034,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "kl_anchor": {
+        "config_id": "lam0.1",
+        "lam": 0.1,
+        "transfer_val_accuracy": 0.08,
+        "transfer_val_ece": 0.8328616473674774,
+        "transfer_val_brier": 0.7662753327553755,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.08,
+            "transfer_val_ece": 0.8328616473674774,
+            "transfer_val_brier": 0.7662753327553755,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam1",
+            "lam": 1.0,
+            "transfer_val_accuracy": 0.078,
+            "transfer_val_ece": 0.8343179966211318,
+            "transfer_val_brier": 0.7665366513203286,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam10",
+            "lam": 10.0,
+            "transfer_val_accuracy": 0.072,
+            "transfer_val_ece": 0.8403116843700409,
+            "transfer_val_brier": 0.7711183948975187,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "l2_anchor": {
+        "config_id": "lam3",
+        "lam": 3.0,
+        "transfer_val_accuracy": 0.086,
+        "transfer_val_ece": 0.8257290297746658,
+        "transfer_val_brier": 0.7583607070372119,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam3",
+            "lam": 3.0,
+            "transfer_val_accuracy": 0.086,
+            "transfer_val_ece": 0.8257290297746658,
+            "transfer_val_brier": 0.7583607070372119,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam30",
+            "lam": 30.0,
+            "transfer_val_accuracy": 0.08,
+            "transfer_val_ece": 0.8315969783067704,
+            "transfer_val_brier": 0.7626784131125283,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam300",
+            "lam": 300.0,
+            "transfer_val_accuracy": 0.076,
+            "transfer_val_ece": 0.8376587530374529,
+            "transfer_val_brier": 0.7695920888324818,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "l2sp_router": {
+        "config_id": "lam30",
+        "lam": 30.0,
+        "transfer_val_accuracy": 0.08,
+        "transfer_val_ece": 0.8303625663518905,
+        "transfer_val_brier": 0.760543184006401,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam30",
+            "lam": 30.0,
+            "transfer_val_accuracy": 0.08,
+            "transfer_val_ece": 0.8303625663518905,
+            "transfer_val_brier": 0.760543184006401,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam3000",
+            "lam": 3000.0,
+            "transfer_val_accuracy": 0.076,
+            "transfer_val_ece": 0.83623233127594,
+            "transfer_val_brier": 0.7676388570801818,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam300",
+            "lam": 300.0,
+            "transfer_val_accuracy": 0.074,
+            "transfer_val_ece": 0.8375509030818938,
+            "transfer_val_brier": 0.7697542554640272,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "switch": {
+        "config_id": "lam0.001",
+        "lam": 0.001,
+        "transfer_val_accuracy": 0.084,
+        "transfer_val_ece": 0.8294441357851028,
+        "transfer_val_brier": 0.7643149723541549,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.001",
+            "lam": 0.001,
+            "transfer_val_accuracy": 0.084,
+            "transfer_val_ece": 0.8294441357851028,
+            "transfer_val_brier": 0.7643149723541549,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam0.01",
+            "lam": 0.01,
+            "transfer_val_accuracy": 0.08,
+            "transfer_val_ece": 0.8333631047010422,
+            "transfer_val_brier": 0.7668471056016904,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.072,
+            "transfer_val_ece": 0.8397795262336731,
+            "transfer_val_brier": 0.7696574056680133,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      }
+    },
+    "openbookqa": {
+      "dipen_anchor": {
+        "config_id": "lam0.01",
+        "lam": 0.01,
+        "transfer_val_accuracy": 0.6623645484949833,
+        "transfer_val_ece": 0.09469866733632326,
+        "transfer_val_brier": 0.4615772345473941,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.01",
+            "lam": 0.01,
+            "transfer_val_accuracy": 0.6623645484949833,
+            "transfer_val_ece": 0.09469866733632326,
+            "transfer_val_brier": 0.4615772345473941,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.6546588628762542,
+            "transfer_val_ece": 0.06571913850795881,
+            "transfer_val_brier": 0.46984885209498034,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam0.001",
+            "lam": 0.001,
+            "transfer_val_accuracy": 0.6486421404682274,
+            "transfer_val_ece": 0.07061822950597407,
+            "transfer_val_brier": 0.4550089631861759,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "distill": {
+        "config_id": "lam1",
+        "lam": 1.0,
+        "transfer_val_accuracy": 0.6426421404682274,
+        "transfer_val_ece": 0.06712157248775194,
+        "transfer_val_brier": 0.4729152576358159,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.6442809364548494,
+            "transfer_val_ece": 0.09167406674939543,
+            "transfer_val_brier": 0.46264692082943426,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam1",
+            "lam": 1.0,
+            "transfer_val_accuracy": 0.6426421404682274,
+            "transfer_val_ece": 0.06712157248775194,
+            "transfer_val_brier": 0.4729152576358159,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam10",
+            "lam": 10.0,
+            "transfer_val_accuracy": 0.6242642140468226,
+            "transfer_val_ece": 0.07805267996277662,
+            "transfer_val_brier": 0.5119663728630465,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "kl_anchor": {
+        "config_id": "lam1",
+        "lam": 1.0,
+        "transfer_val_accuracy": 0.6526588628762542,
+        "transfer_val_ece": 0.06515103391740501,
+        "transfer_val_brier": 0.464280431284421,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.6566755852842809,
+            "transfer_val_ece": 0.0721797156842563,
+            "transfer_val_brier": 0.44857053007017167,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam1",
+            "lam": 1.0,
+            "transfer_val_accuracy": 0.6526588628762542,
+            "transfer_val_ece": 0.06515103391740501,
+            "transfer_val_brier": 0.464280431284421,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam10",
+            "lam": 10.0,
+            "transfer_val_accuracy": 0.638953177257525,
+            "transfer_val_ece": 0.07909741423197232,
+            "transfer_val_brier": 0.4766827809497547,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "l2_anchor": {
+        "config_id": "lam3",
+        "lam": 3.0,
+        "transfer_val_accuracy": 0.6546755852842809,
+        "transfer_val_ece": 0.06666633298299868,
+        "transfer_val_brier": 0.44618855524926293,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam30",
+            "lam": 30.0,
+            "transfer_val_accuracy": 0.6556755852842809,
+            "transfer_val_ece": 0.0791199138816169,
+            "transfer_val_brier": 0.47527436923652877,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam3",
+            "lam": 3.0,
+            "transfer_val_accuracy": 0.6546755852842809,
+            "transfer_val_ece": 0.06666633298299868,
+            "transfer_val_brier": 0.44618855524926293,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam300",
+            "lam": 300.0,
+            "transfer_val_accuracy": 0.6489698996655517,
+            "transfer_val_ece": 0.057488413041518874,
+            "transfer_val_brier": 0.46888385120562,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "l2sp_router": {
+        "config_id": "lam3000",
+        "lam": 3000.0,
+        "transfer_val_accuracy": 0.6750535117056856,
+        "transfer_val_ece": 0.06610646399619498,
+        "transfer_val_brier": 0.4400200214927942,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam3000",
+            "lam": 3000.0,
+            "transfer_val_accuracy": 0.6750535117056856,
+            "transfer_val_ece": 0.06610646399619498,
+            "transfer_val_brier": 0.4400200214927942,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam30",
+            "lam": 30.0,
+            "transfer_val_accuracy": 0.6626755852842809,
+            "transfer_val_ece": 0.07602757337969503,
+            "transfer_val_brier": 0.4475574026232477,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam300",
+            "lam": 300.0,
+            "transfer_val_accuracy": 0.6489866220735786,
+            "transfer_val_ece": 0.08245087602511188,
+            "transfer_val_brier": 0.45956621643704537,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      },
+      "switch": {
+        "config_id": "lam0.1",
+        "lam": 0.1,
+        "transfer_val_accuracy": 0.6696923076923077,
+        "transfer_val_ece": 0.07378521571829698,
+        "transfer_val_brier": 0.4509344371498164,
+        "in_domain_val_accuracy": null,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.6696923076923077,
+            "transfer_val_ece": 0.07378521571829698,
+            "transfer_val_brier": 0.4509344371498164,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam0.01",
+            "lam": 0.01,
+            "transfer_val_accuracy": 0.6636755852842809,
+            "transfer_val_ece": 0.0745613572719453,
+            "transfer_val_brier": 0.4386815920728004,
+            "in_domain_val_accuracy": null
+          },
+          {
+            "config_id": "lam0.001",
+            "lam": 0.001,
+            "transfer_val_accuracy": 0.6563311036789298,
+            "transfer_val_ece": 0.07541852905586213,
+            "transfer_val_brier": 0.45124424586104106,
+            "in_domain_val_accuracy": null
+          }
+        ]
+      }
+    },
+    "race_high": {
+      "dipen_anchor": {
+        "config_id": "lam0.01",
+        "lam": 0.01,
+        "transfer_val_accuracy": 0.774,
+        "transfer_val_ece": 0.049782341458950816,
+        "transfer_val_brier": 0.3211308011152222,
+        "in_domain_val_accuracy": 0.76,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.01",
+            "lam": 0.01,
+            "transfer_val_accuracy": 0.774,
+            "transfer_val_ece": 0.049782341458950816,
+            "transfer_val_brier": 0.3211308011152222,
+            "in_domain_val_accuracy": 0.76
+          },
+          {
+            "config_id": "lam0.001",
+            "lam": 0.001,
+            "transfer_val_accuracy": 0.766,
+            "transfer_val_ece": 0.056885458301967375,
+            "transfer_val_brier": 0.33370149371761115,
+            "in_domain_val_accuracy": 0.784
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.764,
+            "transfer_val_ece": 0.053546457561785415,
+            "transfer_val_brier": 0.3262100084044126,
+            "in_domain_val_accuracy": 0.768
+          }
+        ]
+      },
+      "distill": {
+        "config_id": "lam0.1",
+        "lam": 0.1,
+        "transfer_val_accuracy": 0.76,
+        "transfer_val_ece": 0.04229578944412956,
+        "transfer_val_brier": 0.3315560955109216,
+        "in_domain_val_accuracy": 0.772,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam1",
+            "lam": 1.0,
+            "transfer_val_accuracy": 0.764,
+            "transfer_val_ece": 0.045284267986132005,
+            "transfer_val_brier": 0.3249445591586123,
+            "in_domain_val_accuracy": 0.764
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.76,
+            "transfer_val_ece": 0.04229578944412956,
+            "transfer_val_brier": 0.3315560955109216,
+            "in_domain_val_accuracy": 0.772
+          },
+          {
+            "config_id": "lam10",
+            "lam": 10.0,
+            "transfer_val_accuracy": 0.702,
+            "transfer_val_ece": 0.04447650988863887,
+            "transfer_val_brier": 0.38614111821290925,
+            "in_domain_val_accuracy": 0.678
+          }
+        ]
+      },
+      "kl_anchor": {
+        "config_id": "lam0.1",
+        "lam": 0.1,
+        "transfer_val_accuracy": 0.776,
+        "transfer_val_ece": 0.05221931311175074,
+        "transfer_val_brier": 0.3219427667651685,
+        "in_domain_val_accuracy": 0.782,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.776,
+            "transfer_val_ece": 0.05221931311175074,
+            "transfer_val_brier": 0.3219427667651685,
+            "in_domain_val_accuracy": 0.782
+          },
+          {
+            "config_id": "lam1",
+            "lam": 1.0,
+            "transfer_val_accuracy": 0.76,
+            "transfer_val_ece": 0.05267978403321887,
+            "transfer_val_brier": 0.3280476518288035,
+            "in_domain_val_accuracy": 0.772
+          },
+          {
+            "config_id": "lam10",
+            "lam": 10.0,
+            "transfer_val_accuracy": 0.76,
+            "transfer_val_ece": 0.057727755339201346,
+            "transfer_val_brier": 0.31964474612316257,
+            "in_domain_val_accuracy": 0.76
+          }
+        ]
+      },
+      "l2_anchor": {
+        "config_id": "lam30",
+        "lam": 30.0,
+        "transfer_val_accuracy": 0.77,
+        "transfer_val_ece": 0.037205419770395494,
+        "transfer_val_brier": 0.32310906237254416,
+        "in_domain_val_accuracy": 0.772,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam300",
+            "lam": 300.0,
+            "transfer_val_accuracy": 0.772,
+            "transfer_val_ece": 0.05439156068606825,
+            "transfer_val_brier": 0.32351785737373817,
+            "in_domain_val_accuracy": 0.77
+          },
+          {
+            "config_id": "lam3",
+            "lam": 3.0,
+            "transfer_val_accuracy": 0.772,
+            "transfer_val_ece": 0.05667861311273972,
+            "transfer_val_brier": 0.3227193967392092,
+            "in_domain_val_accuracy": 0.786
+          },
+          {
+            "config_id": "lam30",
+            "lam": 30.0,
+            "transfer_val_accuracy": 0.77,
+            "transfer_val_ece": 0.037205419770395494,
+            "transfer_val_brier": 0.32310906237254416,
+            "in_domain_val_accuracy": 0.772
+          }
+        ]
+      },
+      "l2sp_router": {
+        "config_id": "lam300",
+        "lam": 300.0,
+        "transfer_val_accuracy": 0.774,
+        "transfer_val_ece": 0.05068170659766489,
+        "transfer_val_brier": 0.3275593312413866,
+        "in_domain_val_accuracy": 0.78,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam300",
+            "lam": 300.0,
+            "transfer_val_accuracy": 0.774,
+            "transfer_val_ece": 0.05068170659766489,
+            "transfer_val_brier": 0.3275593312413866,
+            "in_domain_val_accuracy": 0.78
+          },
+          {
+            "config_id": "lam3000",
+            "lam": 3000.0,
+            "transfer_val_accuracy": 0.772,
+            "transfer_val_ece": 0.06152764827204916,
+            "transfer_val_brier": 0.33241036724662226,
+            "in_domain_val_accuracy": 0.776
+          },
+          {
+            "config_id": "lam30",
+            "lam": 30.0,
+            "transfer_val_accuracy": 0.766,
+            "transfer_val_ece": 0.04525891008264986,
+            "transfer_val_brier": 0.3296305444086491,
+            "in_domain_val_accuracy": 0.756
+          }
+        ]
+      },
+      "switch": {
+        "config_id": "lam0.01",
+        "lam": 0.01,
+        "transfer_val_accuracy": 0.788,
+        "transfer_val_ece": 0.054968378096897356,
+        "transfer_val_brier": 0.31489017276695436,
+        "in_domain_val_accuracy": 0.78,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.01",
+            "lam": 0.01,
+            "transfer_val_accuracy": 0.788,
+            "transfer_val_ece": 0.054968378096897356,
+            "transfer_val_brier": 0.31489017276695436,
+            "in_domain_val_accuracy": 0.78
+          },
+          {
+            "config_id": "lam0.001",
+            "lam": 0.001,
+            "transfer_val_accuracy": 0.78,
+            "transfer_val_ece": 0.05929731759647719,
+            "transfer_val_brier": 0.32864347874619887,
+            "in_domain_val_accuracy": 0.764
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.774,
+            "transfer_val_ece": 0.055388092303527356,
+            "transfer_val_brier": 0.32099252420889424,
+            "in_domain_val_accuracy": 0.774
+          }
+        ]
+      }
+    },
+    "race_middle": {
+      "dipen_anchor": {
+        "config_id": "lam0.01",
+        "lam": 0.01,
+        "transfer_val_accuracy": 0.728,
+        "transfer_val_ece": 0.03979751050785242,
+        "transfer_val_brier": 0.38449220783692145,
+        "in_domain_val_accuracy": 0.79,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.01",
+            "lam": 0.01,
+            "transfer_val_accuracy": 0.728,
+            "transfer_val_ece": 0.03979751050785242,
+            "transfer_val_brier": 0.38449220783692145,
+            "in_domain_val_accuracy": 0.79
+          },
+          {
+            "config_id": "lam0.001",
+            "lam": 0.001,
+            "transfer_val_accuracy": 0.722,
+            "transfer_val_ece": 0.05715623581819368,
+            "transfer_val_brier": 0.39240681669837274,
+            "in_domain_val_accuracy": 0.792
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.714,
+            "transfer_val_ece": 0.05427065605388776,
+            "transfer_val_brier": 0.3986964691656581,
+            "in_domain_val_accuracy": 0.79
+          }
+        ]
+      },
+      "distill": {
+        "config_id": "lam0.1",
+        "lam": 0.1,
+        "transfer_val_accuracy": 0.732,
+        "transfer_val_ece": 0.061218011774173894,
+        "transfer_val_brier": 0.39286255950627696,
+        "in_domain_val_accuracy": 0.774,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.732,
+            "transfer_val_ece": 0.061218011774173894,
+            "transfer_val_brier": 0.39286255950627696,
+            "in_domain_val_accuracy": 0.774
+          },
+          {
+            "config_id": "lam1",
+            "lam": 1.0,
+            "transfer_val_accuracy": 0.694,
+            "transfer_val_ece": 0.05953387990194819,
+            "transfer_val_brier": 0.4136378385662022,
+            "in_domain_val_accuracy": 0.786
+          },
+          {
+            "config_id": "lam10",
+            "lam": 10.0,
+            "transfer_val_accuracy": 0.692,
+            "transfer_val_ece": 0.05514014222473954,
+            "transfer_val_brier": 0.4223572159400875,
+            "in_domain_val_accuracy": 0.746
+          }
+        ]
+      },
+      "kl_anchor": {
+        "config_id": "lam0.1",
+        "lam": 0.1,
+        "transfer_val_accuracy": 0.732,
+        "transfer_val_ece": 0.04950595353375327,
+        "transfer_val_brier": 0.38554436418961274,
+        "in_domain_val_accuracy": 0.77,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam1",
+            "lam": 1.0,
+            "transfer_val_accuracy": 0.736,
+            "transfer_val_ece": 0.05157667362346928,
+            "transfer_val_brier": 0.379722140473514,
+            "in_domain_val_accuracy": 0.784
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.732,
+            "transfer_val_ece": 0.04950595353375327,
+            "transfer_val_brier": 0.38554436418961274,
+            "in_domain_val_accuracy": 0.77
+          },
+          {
+            "config_id": "lam10",
+            "lam": 10.0,
+            "transfer_val_accuracy": 0.726,
+            "transfer_val_ece": 0.06169981534547956,
+            "transfer_val_brier": 0.39671941955491785,
+            "in_domain_val_accuracy": 0.794
+          }
+        ]
+      },
+      "l2_anchor": {
+        "config_id": "lam300",
+        "lam": 300.0,
+        "transfer_val_accuracy": 0.724,
+        "transfer_val_ece": 0.04375606038517035,
+        "transfer_val_brier": 0.3905326711355424,
+        "in_domain_val_accuracy": 0.796,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam300",
+            "lam": 300.0,
+            "transfer_val_accuracy": 0.724,
+            "transfer_val_ece": 0.04375606038517035,
+            "transfer_val_brier": 0.3905326711355424,
+            "in_domain_val_accuracy": 0.796
+          },
+          {
+            "config_id": "lam30",
+            "lam": 30.0,
+            "transfer_val_accuracy": 0.718,
+            "transfer_val_ece": 0.0542731995789659,
+            "transfer_val_brier": 0.4009554381255474,
+            "in_domain_val_accuracy": 0.784
+          },
+          {
+            "config_id": "lam3",
+            "lam": 3.0,
+            "transfer_val_accuracy": 0.714,
+            "transfer_val_ece": 0.056174114889572205,
+            "transfer_val_brier": 0.39981299743646564,
+            "in_domain_val_accuracy": 0.788
+          }
+        ]
+      },
+      "l2sp_router": {
+        "config_id": "lam30",
+        "lam": 30.0,
+        "transfer_val_accuracy": 0.738,
+        "transfer_val_ece": 0.04508280767155696,
+        "transfer_val_brier": 0.3835246521856302,
+        "in_domain_val_accuracy": 0.794,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam30",
+            "lam": 30.0,
+            "transfer_val_accuracy": 0.738,
+            "transfer_val_ece": 0.04508280767155696,
+            "transfer_val_brier": 0.3835246521856302,
+            "in_domain_val_accuracy": 0.794
+          },
+          {
+            "config_id": "lam3000",
+            "lam": 3000.0,
+            "transfer_val_accuracy": 0.732,
+            "transfer_val_ece": 0.045649151076135215,
+            "transfer_val_brier": 0.387936825458563,
+            "in_domain_val_accuracy": 0.778
+          },
+          {
+            "config_id": "lam300",
+            "lam": 300.0,
+            "transfer_val_accuracy": 0.728,
+            "transfer_val_ece": 0.056886290256253,
+            "transfer_val_brier": 0.3971763136485289,
+            "in_domain_val_accuracy": 0.782
+          }
+        ]
+      },
+      "switch": {
+        "config_id": "lam0.01",
+        "lam": 0.01,
+        "transfer_val_accuracy": 0.738,
+        "transfer_val_ece": 0.06256510215432039,
+        "transfer_val_brier": 0.38936920066977393,
+        "in_domain_val_accuracy": 0.776,
+        "n_candidates": 3,
+        "candidates": [
+          {
+            "config_id": "lam0.01",
+            "lam": 0.01,
+            "transfer_val_accuracy": 0.738,
+            "transfer_val_ece": 0.06256510215432039,
+            "transfer_val_brier": 0.38936920066977393,
+            "in_domain_val_accuracy": 0.776
+          },
+          {
+            "config_id": "lam0.001",
+            "lam": 0.001,
+            "transfer_val_accuracy": 0.714,
+            "transfer_val_ece": 0.058221580720645816,
+            "transfer_val_brier": 0.3901647091779905,
+            "in_domain_val_accuracy": 0.784
+          },
+          {
+            "config_id": "lam0.1",
+            "lam": 0.1,
+            "transfer_val_accuracy": 0.714,
+            "transfer_val_ece": 0.060487336106039145,
+            "transfer_val_brier": 0.39614810004479806,
+            "in_domain_val_accuracy": 0.796
+          }
+        ]
+      }
+    }
+  }
+}

@@ -157,8 +157,9 @@ def main(backbone, condition, fine_tune_dataset=None, config_id=None, seed=None,
         adapter = os.path.join(RUNS_ROOT, stage, backbone, fine_tune_dataset, condition, config_id,
                                "seed{}".format(seed))
         with open(os.path.join(adapter, "run_meta.json")) as f:
-            if json.load(f).get("status") != "completed":
-                raise RuntimeError("adapter run not completed: {}".format(adapter))
+            run_meta = json.load(f)
+        if run_meta.get("status") != "completed":
+            raise RuntimeError("adapter run not completed: {}".format(adapter))
     torch.manual_seed(int(ecfg["decoding_seed"]))
     transformers.logging.set_verbosity_error()
     # One model load per GPU at a time: loading peaks above the steady footprint, and two
@@ -166,7 +167,10 @@ def main(backbone, condition, fine_tune_dataset=None, config_id=None, seed=None,
     lock = open("/tmp/retention_load_gpu{}.lock".format(os.environ.get("CUDA_VISIBLE_DEVICES", "0")), "w")
     fcntl.flock(lock, fcntl.LOCK_EX)
     try:
-        model, tok = load_for_eval(bcfg["model_name"], adapter, fast_moe=bool(cfg["training"].get("fast_moe", False)))
+        fast = bool(cfg["training"].get("fast_moe", False))
+        if adapter is not None and "fast_moe" in run_meta.get("recipe", {}):
+            fast = bool(run_meta["recipe"]["fast_moe"])  # runs with adapted routed experts: False
+        model, tok = load_for_eval(bcfg["model_name"], adapter, fast_moe=fast)
         torch.cuda.empty_cache()
     finally:
         fcntl.flock(lock, fcntl.LOCK_UN)

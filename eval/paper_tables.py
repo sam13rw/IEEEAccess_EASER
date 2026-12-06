@@ -1,7 +1,7 @@
 """LaTeX rows for the revised paper, generated from the analysis outputs (no hand-copied numbers).
 
 Reads eval/analysis/final/{paper_numbers,routing_strength,retention_summary}.json and writes
-paper/revision/*.tex, which access_revised.tex inputs.
+paper/generated/*.tex, which access_revised.tex inputs.
 """
 from __future__ import annotations
 
@@ -29,13 +29,13 @@ def equivalent(ret, bb, ft, ev, ref="ce"):
     raise KeyError((bb, ft, ev, ref))
 
 
-def metric_block(num, ret, metric, dagger):
+def metric_block(num, ret, metric, dagger, cols=COLS):
     out = []
     for bb, name in BB:
         t = num[bb]["tables"]
         for k, (m, label) in enumerate(ROWS):
             cells = []
-            for ft, ev in COLS:
+            for ft, ev in cols:
                 r = t["{}->{}".format(ft, ev)][m]
                 c = cell(100 * r[metric], None if m == "base" else 100 * r[metric + "_sd"])
                 if dagger and m == "dipen_anchor" and equivalent(ret, bb, ft, ev):
@@ -106,8 +106,9 @@ def main():
     ret = json.load(open(os.path.join(AN, "retention_summary.json")))
     os.makedirs(GEN, exist_ok=True)
     files = {"tab_accuracy.tex": metric_block(num, ret, "accuracy", True),
-             "tab_ece.tex": metric_block(num, ret, "ece", False),
-             "tab_brier.tex": metric_block(num, ret, "brier", False),
+             # GSM8K confidence is not a correctness probability (R2-8): calibration over the multiple-choice pairs only
+             "tab_ece.tex": metric_block(num, ret, "ece", False, COLS[:-1]),
+             "tab_brier.tex": metric_block(num, ret, "brier", False, COLS[:-1]),
              "tab_routing.tex": routing_table(rs, ret),
              "tab_utilization.tex": util_table(num),
              "tab_val_accuracy.tex": val_table(),

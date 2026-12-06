@@ -44,7 +44,12 @@ def main(stage: str = "select", seed: int = None):
             r = json.load(f)
         if r.get("seed") != seed:
             continue
-        key = (r["backbone"], r["fine_tune_dataset"], r["condition"], r["config_id"])
+        # A non-default Di-Pen concentration (config id '..._a<alpha>') is selected as its own
+        # method, so lambda is never chosen across different alphas.
+        cond = r["condition"]
+        if "_a" in str(r["config_id"]):
+            cond = "{}_a{}".format(cond, str(r["config_id"]).split("_a", 1)[1])
+        key = (r["backbone"], r["fine_tune_dataset"], cond, r["config_id"])
         val[key][r["eval_dataset"]] = r["metrics"]
         lam_of[key] = r["provenance"].get("lam")
 
